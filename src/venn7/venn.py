@@ -1,5 +1,4 @@
 import json
-import logging
 import math
 import os
 import pathlib
@@ -114,7 +113,7 @@ class VennDiagram:
 
     def get_spline(self, index=0):
         renderer = VennDiagramRenderer(self, **self.renderer_args)
-        return renderer.get_spline()
+        return renderer.get_spline(index)
 
     def get_polygon(self, index=0):
         """Get the shape of a single curve as a polygon."""
@@ -192,7 +191,7 @@ class VennDiagram:
 
         fig, ax = plt.subplots()
         polygons = [
-            matplotlib.patches.Polygon(self.get_polygon(i)) for i in range(diagram.n)
+            matplotlib.patches.Polygon(self.get_polygon(i)) for i in range(self.n)
         ]
         patches = matplotlib.collections.PatchCollection(polygons, alpha=0.2)
         ax.add_collection(patches)

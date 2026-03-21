@@ -93,6 +93,16 @@ const COLOR_SCHEMES = {
         order: 5
     })
 };
+// Generate default color schemes for diagrams without one
+function makeDefaultColorScheme(n) {
+    return makeColorScheme({
+        background: [210, 20, 90],
+        center: [260, 30, 30],
+        foreground: [190, 20, 40],
+        sound: null,
+        order: n
+    });
+}
 COLOR_SCHEMES.default = COLOR_SCHEMES.victoria;
 
 class VennDiagramApp {
@@ -145,7 +155,7 @@ class VennDiagramApp {
         const name = this.vennDiagrams.diagrams_list[this.diagramIndex];
         const diagram = this.vennDiagrams[name];
         document.querySelector("#diagram-name").innerText = diagram.name;
-        const colorScheme = COLOR_SCHEMES[name] || COLOR_SCHEMES.default;
+        const colorScheme = COLOR_SCHEMES[name] || makeDefaultColorScheme(diagram.n);
         this.applyColorScheme(colorScheme);
         this.diagram = new VennDiagram(diagram, colorScheme, this.bufferLoader);
     }
@@ -196,13 +206,18 @@ class VennDiagram {
         this.draw.node.classList.add("hidden");
         this.scale = 350 / 50;
 
-        this.player = new VennPlayer(
-            this.n, `sounds/${colorScheme.sound}`, this.bufferLoader
-        );
-        this.player.load().then(() => {
+        if (colorScheme.sound) {
+            this.player = new VennPlayer(
+                this.n, `sounds/${colorScheme.sound}`, this.bufferLoader
+            );
+            this.player.load().then(() => {
+                this.loadStatus.audio = true;
+                this.onUpdateLoadStatus();
+            });
+        } else {
+            this.player = null;
             this.loadStatus.audio = true;
-            this.onUpdateLoadStatus();
-        });
+        }
 
         this.updateSize();
         this.resizeListener = window.addEventListener("resize", () => {
@@ -275,11 +290,22 @@ class VennDiagram {
     }
 
     makeVennCurve(i) {
-        return this.draw.path(this.venn_diagram.curve)
+        // New format: individual curve paths in `curves` array (no rotation needed)
+        // Old format: single `curve` path rotated by index
+        const curvePath = this.venn_diagram.curves
+            ? this.venn_diagram.curves[i]
+            : this.venn_diagram.curve;
+
+        const path = this.draw.path(curvePath)
             .attr({ "pointer-events": "none" })
             .fill({ color: "black", opacity: 0 })
-            .stroke({ opacity: 0, color: this.colorScheme.center, width: 1.5 / this.scale })
-            .rotate(360 / this.venn_diagram.n * i, 0, 0)
+            .stroke({ opacity: 0, color: this.colorScheme.center, width: 1.5 / this.scale });
+
+        if (!this.venn_diagram.curves) {
+            path.rotate(360 / this.venn_diagram.n * i, 0, 0);
+        }
+
+        return path
             .scale(this.scale, 0, 0)
             .translate(this.canvas_size / 2, this.canvas_size / 2);
     }
@@ -355,6 +381,7 @@ class VennDiagram {
     }
 
     clickRegion(regionIndex) {
+        if (!this.player) return;
         const sets = get_venn_sets(regionIndex, this.n);
         this.player.playChord(sets);
     }
@@ -364,7 +391,7 @@ class VennDiagram {
         const node = this.draw.node;
         node.parentElement.removeChild(node);
 
-        this.player.cleanUp();
+        if (this.player) this.player.cleanUp();
 
         window.removeEventListener("resize", this.resizeListener);
     }
@@ -456,6 +483,16 @@ class VennPlayer {
             for (let synth of note) {
                 synth.dispose();
             }
+        }
+    }
+}
+
+// Merge generated SVG diagrams into the main diagrams object
+if (typeof all_venn_diagrams !== "undefined") {
+    for (const name of all_venn_diagrams.diagrams_list) {
+        if (!venn_diagrams[name]) {
+            venn_diagrams[name] = all_venn_diagrams[name];
+            venn_diagrams.diagrams_list.push(name);
         }
     }
 }

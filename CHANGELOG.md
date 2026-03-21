@@ -1,0 +1,58 @@
+# Changelog
+
+All notable changes since forking from [nhthn/venn7](https://github.com/nhthn/venn7).
+
+## [Unreleased] - 2026-03-21
+
+### Added
+
+- **SVG Diagram Loader** (`src/venn7/svg_loader.py`)
+  - New `SVGVennDiagram` class that loads Venn diagrams from SVG files
+  - Supports `<circle>`, `<ellipse>`, `<rect>`, and `<path>` SVG elements
+  - Parses diagram metadata: title, set names, region labels, colors
+  - `check_regions()` validates all 2^n - 1 regions exist via Shapely Boolean ops
+  - `compute_regions()` computes region polygons and exports as SVG path strings
+  - `export_webapp_json()` produces web-app-compatible JSON with normalized coordinates
+  - `discover_models()` auto-discovers all SVG files in a directory
+
+- **Region Generator Script** (`src/venn7/generate_region_js.py`)
+  - Batch-processes all SVG diagrams in `models/`
+  - Generates individual `.js` files per diagram in `models/generated/`
+  - Generates combined `all_venn_diagrams.js` with all 32 diagrams
+  - Auto-copies combined file to `app/` for web app use
+
+- **SVG Diagram Collection** (`models/`)
+  - 32 SVG Venn diagrams from 2-set to 8-set
+  - Standard, Edwards, Anderson, Bannier, Grunbaum, and Euler variants
+  - All 6 symmetric 7-set diagrams (Adelaide, Hamilton, Manawatu, Massey, Palmerston North, Victoria)
+  - Archive of older SVG versions in `models/archive/`
+
+- **SVG Loader Tests** (`test/test_svg_loader.py`)
+  - 20 tests covering circle, ellipse, rect, and path parsing
+  - Region validation for 2-set through 5-set diagrams
+  - Metadata and color extraction tests
+  - `discover_models()` tests with archive inclusion
+
+### Changed
+
+- **SVG Path Parser** (`src/venn7/bezier.py`)
+  - Added absolute SVG commands: `C`, `L`, `H`, `h`, `V`, `v`, `S`, `s`
+  - Added implicit command repetition (numbers without command letter repeat previous command)
+  - Fixed `RE_FLOAT` regex to handle `.6` format (numbers starting with decimal point)
+  - Fixed handling of negative numbers directly following previous numbers without separator
+
+- **Web App** (`app/app.js`, `app/index.html`)
+  - App now loads and merges SVG-based diagrams alongside original matrix-encoded diagrams
+  - `makeVennCurve()` supports both single-curve-with-rotation (original) and multi-curve (SVG) formats
+  - Audio is now optional: diagrams without sound files display silently
+  - Added `makeDefaultColorScheme(n)` for auto-generating color themes based on set count
+  - Total diagrams available: 39 (7 original + 32 SVG-based)
+
+- **README.md**
+  - Complete rewrite with project structure, SVG loader documentation, and API examples
+
+### Technical Notes
+
+- SVG diagrams use coordinate normalization: all geometries are transformed to center (0,0) with +/-50 extent to match the original app's coordinate system
+- Region computation uses Shapely (Python) instead of Paper.js (Node.js), removing the Node.js subprocess dependency for SVG-based diagrams
+- The SVG path parser now supports the full subset of SVG path commands used across all 32 diagram files

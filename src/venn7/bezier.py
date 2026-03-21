@@ -139,7 +139,7 @@ class MetafontBezier(CubicBezier):
         return (x, y)
 
 
-RE_FLOAT = re.compile(r"-?\d+(\.\d+)?")
+RE_FLOAT = re.compile(r"-?(\d+(\.\d+)?|\.\d+)")
 RE_IGNORE = re.compile(r"[,\s]*")
 
 
@@ -156,6 +156,7 @@ class SVGPathParser:
         self.text_position = 0
         self.position = np.array([0.0, 0.0])
         self.beziers = []
+        self._last_code = None
 
     def start_token(self):
         match = RE_IGNORE.match(self.text, pos=self.text_position)
@@ -177,13 +178,33 @@ class SVGPathParser:
     def done(self):
         return self.text_position >= len(self.text)
 
+    def _peek_is_number(self):
+        """Check if the next token is a number (for implicit command repetition)."""
+        try:
+            pos = self.text_position
+            match = RE_IGNORE.match(self.text, pos=pos)
+            pos = match.end()
+            if pos >= len(self.text):
+                return False
+            return RE_FLOAT.match(self.text, pos=pos) is not None
+        except Exception:
+            return False
+
     def step(self):
         try:
             self.start_token()
         except ParsingDone:
             return
-        code = self.text[self.text_position]
-        self.text_position += 1
+        # Support implicit command repetition: if next token is a number
+        # (including negative numbers starting with '-'), repeat the last command.
+        ch = self.text[self.text_position]
+        if self._last_code and (ch.isdigit() or ch == '-' or ch == '.'):
+            code = self._last_code
+        elif ch.isalpha():
+            code = ch
+            self.text_position += 1
+        else:
+            raise ValueError(f"Unexpected '{ch}'")
         if code == "M":
             self.position = np.array(self.floats(2))
         elif code == "c":
@@ -198,6 +219,17 @@ class SVGPathParser:
             bezier = CubicBezier(control_points.T)
             self.position = control_points[:, 3]
             self.beziers.append(bezier)
+        elif code == "C":
+            coords = self.floats(6)
+            control_points = np.array([
+                self.position,
+                [coords[0], coords[1]],
+                [coords[2], coords[3]],
+                [coords[4], coords[5]],
+            ])
+            bezier = CubicBezier(control_points)
+            self.position = control_points[3]
+            self.beziers.append(bezier)
         elif code == "l":
             destination = self.position + np.array(self.floats(2))
             control_points = np.array([
@@ -209,10 +241,90 @@ class SVGPathParser:
             bezier = CubicBezier(control_points)
             self.position = destination
             self.beziers.append(bezier)
-        elif code == "z":
-            pass
+        elif code == "L":
+            destination = np.array(self.floats(2))
+            control_points = np.array([
+                self.position,
+                self.position,
+                destination,
+                destination
+            ])
+            bezier = CubicBezier(control_points)
+            self.position = destination
+            self.beziers.append(bezier)
+        elif code == "H":
+            x = self.floats(1)[0]
+            destination = np.array([x, self.position[1]])
+            control_points = np.array([
+                self.position, self.position, destination, destination
+            ])
+            self.beziers.append(CubicBezier(control_points))
+            self.position = destination
+        elif code == "h":
+            dx = self.floats(1)[0]
+            destination = self.position + np.array([dx, 0.0])
+            control_points = np.array([
+                self.position, self.position, destination, destination
+            ])
+            self.beziers.append(CubicBezier(control_points))
+            self.position = destination
+        elif code == "V":
+            y = self.floats(1)[0]
+            destination = np.array([self.position[0], y])
+            control_points = np.array([
+                self.position, self.position, destination, destination
+            ])
+            self.beziers.append(CubicBezier(control_points))
+            self.position = destination
+        elif code == "v":
+            dy = self.floats(1)[0]
+            destination = self.position + np.array([0.0, dy])
+            control_points = np.array([
+                self.position, self.position, destination, destination
+            ])
+            self.beziers.append(CubicBezier(control_points))
+            self.position = destination
+        elif code == "S":
+            coords = self.floats(4)
+            # Reflect previous control point for smooth continuation
+            if self.beziers and hasattr(self.beziers[-1], 'control_points'):
+                prev_cp2 = self.beziers[-1].control_points[2]
+                cp1 = 2 * self.position - prev_cp2
+            else:
+                cp1 = self.position.copy()
+            control_points = np.array([
+                self.position,
+                cp1,
+                [coords[0], coords[1]],
+                [coords[2], coords[3]],
+            ])
+            self.beziers.append(CubicBezier(control_points))
+            self.position = control_points[3]
+        elif code == "s":
+            coords = self.floats(4)
+            if self.beziers and hasattr(self.beziers[-1], 'control_points'):
+                prev_cp2 = self.beziers[-1].control_points[2]
+                cp1 = 2 * self.position - prev_cp2
+            else:
+                cp1 = self.position.copy()
+            control_points = np.array([
+                self.position,
+                cp1,
+                self.position + np.array([coords[0], coords[1]]),
+                self.position + np.array([coords[2], coords[3]]),
+            ])
+            self.beziers.append(CubicBezier(control_points))
+            self.position = control_points[3]
+        elif code in ("z", "Z"):
+            self._last_code = None
+            return
         else:
             raise ValueError(f"Unexpected '{code}'")
+        # Remember the last drawing command for implicit repetition
+        if code not in ("M",):
+            self._last_code = code
+        else:
+            self._last_code = None
 
     def parse(self):
         while not self.done():

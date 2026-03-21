@@ -127,3 +127,5 @@ dmypy.json
 .pyre/
 
 scratch*
+.DS_Store
+venv/

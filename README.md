@@ -1,131 +1,179 @@
-Venn 7
-======
+# Venn 7 + SVG Diagram Toolkit
 
-**Try it out here: https://nathan.ho.name/venn7/**
+> Forked from [nhthn/venn7](https://github.com/nhthn/venn7) by Nathan Ho.
+> Extended by Zoltan Dul with SVG diagram loading, region computation, and support for 2-to-8-set diagrams.
+
+**Original demo: https://nathan.ho.name/venn7/**
+
+---
+
+## Overview
 
 This project consists of:
 
-- a tool for generating attractively rendered symmetric 7-Venn diagrams
-- a web app where said symmetric 7-Venn diagrams are identified with 7-note scales and used as an interface for playing chords.
+- A tool for generating attractively rendered **symmetric 7-Venn diagrams** (original)
+- A web app where Venn diagrams are mapped to **7-note scales** as a musical interface (original)
+- An **SVG loader** that imports Venn diagrams from SVG files (2-set through 8-set) and computes all regions via Shapely Boolean operations (new)
+- A **region generator** that produces web-app-compatible JS data from any SVG Venn diagram (new)
 
-Information on what symmetric 7-Venn diagrams are can be found in the app itself.
-
-Running the web app
--------------------
-
-This repository contains sound files checked in using git-lfs. To obtain them, you will need to [install git-lfs](git-lfs), and run `git lfs pull` after cloning this repo.
-
-[git-lfs]: https://git-lfs.github.com/
-
-Tone.js uses AJAX to retrieve the samples used for playback, so you will need to run a local web server. To do this, `cd` into the `app` folder and run `python3 -m http.server`, then point your browser to `http://localhost:8000/`.
-
-### Development
-
-Sorry, the Python side of this repo is a bit of a mess. To set up:
-
-- Start a virtualenv and run `pip install -e .`.
-- `cd` into `src/venn7` and run `npm install`.
-- `pip install pytest` and `pytest`.
-
-To recompile Venn diagram shape data, run `python src/venn7/venn.py app/venn_diagrams.js`.
-
-Implementation details
-----------------------
-
-The Bezier curve data is generated offline using Python + NumPy, and a bit of SymPy and Shapely. Paper.js's functions are used to compute Boolean operations on Bezier curves. The resulting data is wrapped up into a single JSON file and loaded into the web app. The sound design is rendered from synthesizer patches made in SuperCollider.
-
-All Venn diagrams are created parametrically and algorithmically with no use of a GUI, so their parameters can be adjusted. In the following sections, I'll cover technical details and challenges of each component:
-
-- Entry of Venn diagrams with a matrix encoding.
-- Combinatorial validation of diagram.
-- Conversion to cubic Bezier curves using METAFONT splines.
-- Geometric validation of diagram.
-- Boolean operations on Bezier curves using Paper.js.
-- Sound design of Shepard tones.
-- JSON export for use in JavaScript web app.
-
-### Entry of Venn diagrams
-
-The curves of a monotone *n*-Venn diagram can be characterized as *n* parallel, horizontal strands that can cross over with adjacent strands. Copied from [Ruskey and Weston](https://www.combinatorics.org/files/Surveys/ds5/nonsymm7.html), here is an ASCII version of the "strand encoding" for Adelaide:
+## Project Structure
 
 ```
------   ---------------------------------
-      X
--   -   -   -------------   -------------
-  X       X               X
--   -   -   -   -----   -   -   -----   -
-      X       X       X       X       X
--   -   -   -   -   -   -   -   -   -   -
-  X       X       X       X       X
--   -----   -   -   -   -   -----   -   -
-              X       X               X
--------------   -   -   -------------   -
-                  X
------------------   ---------------------
+.
++-- app/                         # Web application (vanilla JS)
+|   +-- index.html               # Main page
+|   +-- app.js                   # App logic (rendering, audio, interaction)
+|   +-- venn_diagrams.js         # Original 7-set diagram data (generated)
+|   +-- all_venn_diagrams.js     # SVG-based diagram data (generated)
+|   +-- sounds/                  # Shepard tone audio samples
+|   +-- images/                  # Explanation images
++-- src/venn7/                   # Python source
+|   +-- venn.py                  # Original: matrix encoding -> Bezier curves
+|   +-- bezier.py                # Bezier curves, METAFONT splines, SVG path parser
+|   +-- svg_loader.py            # SVG Venn diagram loader (circle/ellipse/rect/path)
+|   +-- generate_region_js.py    # Region computation & JS export script
+|   +-- venn_boolean.js          # Paper.js Boolean operations (Node.js)
++-- models/                      # SVG Venn diagram collection
+|   +-- venn-2-set.svg           # 2-set diagram (circles)
+|   +-- venn-3-set.svg           # 3-set diagram (circles)
+|   +-- venn-4-set.svg           # 4-set diagram (ellipses)
+|   +-- venn-5-set-grunbaum.svg  # 5-set Grunbaum diagram (ellipses)
+|   +-- venn-7e-set-adelaide.svg # 7-set Adelaide diagram (paths)
+|   +-- venn-8-set.svg           # 8-set diagram (paths)
+|   +-- ...                      # 32 diagrams total (2-set to 8-set)
+|   +-- generated/               # Generated JS files per diagram
+|   +-- archive/                 # Older SVG versions
++-- test/                        # Tests
+|   +-- test_bezier.py           # Bezier curve tests
+|   +-- test_venn.py             # Matrix-encoded Venn diagram tests
+|   +-- test_svg_loader.py       # SVG loader tests
++-- tools/                       # SuperCollider sound design
++-- setup.py                     # Python package setup
 ```
 
-Adelaide, like all the diagrams we work with in this project, is 7-fold rotational symmetric, so we display here only 1/7th of the full diagram. For the full figure, imagine seven of these chained together, and then bent into a circular loop. Noting that the crossing points fall into a grid with six rows and ten columns, we can horizontally read off each space between the seven strands, writing 1 at every crossing point and a 0 otherwise:
+## Running the Web App
 
-```
-0100000000
-1010001000
-0101010101
-1010101010
-0001010001
-0000100000
+This repository contains sound files checked in using **git-lfs**. To obtain them:
+
+```bash
+# Install git-lfs: https://git-lfs.github.com/
+git lfs pull
 ```
 
-We could call this a "compact matrix encoding." This is a generalization of the "matrix encoding" described in a paper by Cao et al. The distinction is that we allow multiple 1's in each column, whereas the matrix encoding places each 1 in its own column, producing a much more horizontally spaced-out figure. The matrix vs. compact matrix encodings are topologically identical, but the compact matrix encoding lends itself better to conversion to an attractive geometrical figure, so we prefer it for this application.
+Start the local server:
 
-### Combinatorial validation
+```bash
+cd app
+python3 -m http.server
+```
 
-Cao et al. found an algorithm that works from the (full) matrix encoding to ensure that it encodes a real Venn diagram. Their application was to ensure that the search for Venn diagrams was exhaustive, but we can also use it here as a test tool to check for mistakes. With minor modifications, this algorithm applies just as well to compact matrix encodings.
+Open http://localhost:8000/ in your browser. Use **< >** arrows to navigate between diagrams.
 
-A few quick validation steps need to get out of the way first: no two horizontally or vertically adjacent `1`'s are allowed, and 1-indexed row `i` should have exactly `binomial(n, k) / n` ones. From here we construct the *p-matrix*, which is a matrix indicating the position of each numbered strand at each column. For example, the first column of the p-matrix is [0, 1, 2, 3, 4, 5, 6]. The first column of Adelaide's compact matrix encoding tells us to swap the 2nd/3rd strands and the 4th/5th strands, so the next column is [0, 2, 1, 4, 3, 5, 6]. Repeat for the entire diagram.
+## Development Setup
 
-A key observation in the Cao et al. algorithm is that, reading left to right, every crossing starts a region, and every region is started by exactly one crossing. In other words, a crossing is a junction of four regions, and the crossing's associated region is immediately to its right. The relationship between crossings and regions is almost one-to-one -- only the outermost (empty set) and innermost ({0, 1, 2, 3, 4, 5, 6}) regions have no associated crossing.
+```bash
+# Create virtualenv and install dependencies
+python3 -m venv venv
+source venv/bin/activate
+pip install setuptools numpy sympy shapely pytest
 
-Given a crossing, the p-matrix can be used to identify the sets in the associated region. After swapping entries `k` and `k + 1` (0-indexed) in column `c` of the p-matrix, the strip `c[:k + 1]` in Python slice notation names the precise set of curves that the region belongs to. For example, if we just swapped the 2nd/3rd entries and 4th/5th entries to get p-matrix column [0, 2, 1, 4, 3, 5, 6], the upper crossing starts region {0, 2} and the lower one {0, 2, 1, 4}. If the matrix encoding produces a valid Venn diagram, then 126 subsets will each be represented exactly once by a crossing. The remaining two are the innermost and outermost regions, bringing the total to 2^7 = 128.
+# Install Node dependencies (for Paper.js Boolean ops)
+cd src/venn7 && npm install && cd ../..
 
-### Determination of cubic Bezier curves
+# Run tests
+PYTHONPATH=src pytest test/ -v
+```
 
-Next, the combinatorial design is converted into a geometrical object. We pick any curve (they're all congruent anyway) and follow its strand around the diagram. For every crossover point, we map its position on the grid to polar coordinates in the 2D plane, using manually tweaked parameters to choose the spacing between the seven concentric rings and the radius of the innermost one. The problem is to find a smooth curve that passes through all these points.
+## SVG Diagram Loader
 
-For this, we turn to a spline algorithm developed by Knuth and Hobby originally for the METAFONT system. This algorithm automatically selects control points for Bezier curves that connect the points, producing an attractive and smooth shape that can be exported to an SVG path for use in the web app.
+The SVG loader (`src/venn7/svg_loader.py`) parses Venn diagram SVG files created with the [React Venn Diagram Analyzer](https://github.com/ZoliQua/React-Venn-Diagram-Analyser) (SVG Version 3.0.0).
 
-Here we have some artistic license to arbitrarily add new points and change constraints of the splines to produce pretty curves.
+### Supported SVG Shape Types
 
-### Boolean operations on Bezier curves
+| n-set | Shape Type | SVG Element |
+|-------|-----------|-------------|
+| 2-3   | Circles   | `<circle>`  |
+| 3-4   | Rectangles | `<rect>`   |
+| 4-6   | Ellipses  | `<ellipse>` + transform |
+| 7-8   | Paths     | `<path>` (M, L, C, S, H, V, Z) |
 
-We need to produce path data for the 127 regions of the Venn diagram by performing Boolean operations on the Bezier curves. I couldn't find any well-supported Python library that does this. I experimented with CGAL, but ran into mysterious "precondition errors" that I couldn't resolve.
+### Usage
 
-Paper.js's built-in Boolean operations seemed to work OK, although sometimes they produce artifacts. I invoke Paper.js using Node as a subprocess. In this case, I'm purely running Paper.js offline, not using it in the Web app.
+**Discover all diagrams:**
 
-### Sound design of Shepard tones
+```bash
+PYTHONPATH=src python src/venn7/svg_loader.py --discover
+```
 
-I used SuperCollider, an audio synthesis language, to make some Shepard tone patches for the app. Each Venn diagram is associated with a different patch and color scheme, only for the reason of making the app less bland. These choices are artistic and not reflective of any mathematical properties of the diagrams.
+**Export a single diagram:**
 
-Each patch is a single-octave SynthDef which is instantiated in nine different octaves on the language side. Each octave is multiplied by a gain factor `exp(-((p - c) / (12 * s))^2)`, where `p` is the synth's pitch, `c` is a fixed "center" pitch, and `s` is a spread factor that controls the width of the bell curve. `s` has to be tuned to ensure the Shepard tone illusion works and creates a seamless scale.
+```bash
+PYTHONPATH=src python src/venn7/svg_loader.py models/venn-3-set.svg output.json
+```
 
-Due to the octaves, Shepard tones seem to require a really huge, orchestral-sounding patches.
+**Generate JS files for all diagrams (individual + combined):**
 
-Some comments on individual patches:
+```bash
+PYTHONPATH=src python src/venn7/generate_region_js.py
+```
 
-- Victoria = bells: modal/additive synthesis using a stiff string physical model. See my blog post on modal synthesis for info in this.
-- Adelaide = pad: detuned subtractive synths with super long reverb.
-- Massey = weird vocal formant synth: subtractive synth with multiple vocal-like resonances.
-- Manawatu = reed organ: pulse waves with small pulse width and some noise in the upper register.
-- Palmerston North = granular: FM grains triggered by random impulses.
-- Hamilton = electric piano: FM synthesis.
-- Symmetric 5-Venn diagram = weird synthesizer: resonant subtractive synth with randomized envelope for every voice.
+This generates:
+- `models/generated/<name>.js` for each SVG (32 files)
+- `models/generated/all_venn_diagrams.js` (combined)
+- `app/all_venn_diagrams.js` (copy for the web app)
 
-### Web app
+### Python API
 
-The app is plain old vanilla JavaScript, almost runnable in a local filesystem save for Tone.js sample loading. The sole dependencies are SVG.js and Tone.js (both of which I have vendored).
+```python
+from venn7.svg_loader import SVGVennDiagram, discover_models
 
-References
-----------
+# Load a single diagram
+diagram = SVGVennDiagram("models/venn-3-set.svg")
+print(diagram.n)          # 3
+print(diagram.name)       # "Venn 3-set diagram"
+
+# Validate regions
+diagram.check_regions()   # True if all 2^n - 1 regions exist
+
+# Compute region polygons as SVG paths
+regions = diagram.compute_regions(normalize=True)
+
+# Export for web app
+data = diagram.export_webapp_json()
+
+# Discover all diagrams
+diagrams = discover_models("models/")
+for name, d in diagrams.items():
+    print(f"{name}: n={d.n}")
+```
+
+## Diagram Collection
+
+32 SVG diagrams across 7 types:
+
+| Type | Diagrams | Description |
+|------|----------|-------------|
+| Standard | venn-2-set .. venn-8-set | Classic Venn diagrams |
+| Edwards | venn-2a .. venn-7a | Cogwheel-style Edwards diagrams |
+| Anderson | venn-3b .. venn-6b | Rectangle-based Anderson diagrams |
+| Bannier | venn-5d .. venn-8d | Bannier-style diagrams |
+| Grunbaum | venn-5, venn-7 | Grunbaum's symmetric diagrams |
+| Euler | venn-4e | Euler diagram (13 regions) |
+| Symmetric 7-set | venn-7e-set-* | Adelaide, Hamilton, Manawatu, Massey, Palmerston North, Victoria |
+
+## Original Implementation Details
+
+The original Bezier curve data is generated offline using Python + NumPy, SymPy, and Shapely. Paper.js computes Boolean operations on Bezier curves. The sound design uses Shepard tones rendered from SuperCollider patches.
+
+For full technical details on matrix encoding, METAFONT splines, Boolean operations, and sound design, see the **?** button in the web app.
+
+## References
 
 - Cao, Tao et al. "Symmetric Monotone Venn Diagrams with Seven Curves."
-- Ruskey, Frank and Weston, Mark. "A Survey of Venn Diagrams." https://www.combinatorics.org/files/Surveys/ds5/VennSymmExamples.html
+- Ruskey, Frank and Weston, Mark. ["A Survey of Venn Diagrams."](https://www.combinatorics.org/files/Surveys/ds5/VennSymmExamples.html)
 - Hobby, John D. "Smooth, Easy to Compute Interpolating Splines."
+- Grunbaum, Branko. 1975. "Venn Diagrams and Independent Families of Sets."
+
+## License
+
+See [LICENSE](LICENSE) file.

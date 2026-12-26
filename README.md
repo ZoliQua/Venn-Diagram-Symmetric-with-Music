@@ -80,7 +80,7 @@ Open http://localhost:8000/ in your browser.
 
 ## Development Setup
 
-Requires Python 3.8+. Node.js is only needed to regenerate the original diagrams (`app/venn_diagrams.js`).
+Requires Python 3.8+. Node.js is needed to run `test/test_venn.py` and to regenerate the original diagrams (`app/venn_diagrams.js`), not for the web app or the SVG tools.
 
 ```bash
 # Create virtualenv and install dependencies

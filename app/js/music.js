@@ -8,16 +8,21 @@ export const NOTE_NAMES = ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A�
 
 // In seven-note scales the notes are handed out in this order of degrees, so
 // that few sets already sound like a chord: root, fifth, third, seventh, ninth,
-// fourth, sixth. An eighth set gets the passing note given with the scale.
+// fourth, sixth. An eighth set gets the passing note given with the scale, and
+// further sets get the semitones that are left, from the bottom up.
 const DEGREE_ORDER = [0, 4, 2, 6, 1, 3, 5];
 
 function fromSeven(degrees, passing) {
     return (n) => {
         const picked = DEGREE_ORDER.slice(0, Math.min(n, 7)).map((d) => degrees[d]);
         if (n > 7) picked.push(passing);
+        for (let s = 0; picked.length < n; s++) if (!picked.includes(s)) picked.push(s);
         return picked.sort((a, b) => a - b).map((s) => s * 100);
     };
 }
+
+// n equal steps of the octave.
+const equal = (n) => Array.from({ length: n }, (_, k) => (1200 * k) / n);
 
 // The fitted scale keeps the notes of the original venn7 for five and seven sets.
 const FITTED = {
@@ -30,21 +35,21 @@ const FITTED = {
     8: [0, 2, 3, 5, 6, 8, 9, 11]
 };
 
-const HARMONIC_ORDER = [8, 12, 10, 14, 9, 11, 13, 15];
+const HARMONIC_ORDER = [8, 12, 10, 14, 9, 11, 13, 15, 17, 19, 21];
 
 export const SCALES = {
-    fitted: (n) => FITTED[n].map((s) => s * 100),
+    fitted: (n) => FITTED[n]?.map((s) => s * 100) ?? equal(n),
     minor: fromSeven([0, 2, 3, 5, 7, 8, 10], 11),
     major: fromSeven([0, 2, 4, 5, 7, 9, 11], 8),
     hungarian: fromSeven([0, 2, 3, 6, 7, 8, 11], 5),
     // n equal steps. Turning a symmetric diagram by one step then moves every
     // chord by exactly one step.
-    equal: (n) => Array.from({ length: n }, (_, k) => (1200 * k) / n),
-    // Overtones 8 to 15, moved into one octave.
+    equal,
+    // Overtones 8 to 15, then 17, 19 and 21, moved into one octave.
     harmonic: (n) =>
         HARMONIC_ORDER.slice(0, n)
-            .sort((a, b) => a - b)
-            .map((h) => 1200 * Math.log2(h / 8)),
+            .map((h) => 1200 * (Math.log2(h / 8) % 1))
+            .sort((a, b) => a - b),
     chromatic: (n) => Array.from({ length: n }, (_, k) => k * 100)
 };
 

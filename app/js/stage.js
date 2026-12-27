@@ -3,6 +3,7 @@ import { binary, includes, letters, members, weight } from "./sets.js";
 
 const NS = "http://www.w3.org/2000/svg";
 const VIEW = 53;
+export const MAX_ZOOM = 60;
 
 function el(name, attributes, parent) {
     const node = document.createElementNS(NS, name);
@@ -21,17 +22,20 @@ export function regionLabel(kind, mask, n, notes) {
 
 // The drawing itself: regions, curves, labels, and what is lit up.
 export class Stage {
-    constructor(svg, { onPress, onHover }) {
+    constructor(svg, { onPress, onHover, onPinch, onZoom }) {
         this.svg = svg;
-        this.svg.setAttribute("viewBox", `${-VIEW} ${-VIEW} ${2 * VIEW} ${2 * VIEW}`);
+        this.onZoom = onZoom;
+        this.view = { x: 0, y: 0, k: 1 };
         this.held = false;
         this.last = 0;
+        this.wireZoom(onPinch);
         const maskAt = (event) => {
             const target = document.elementFromPoint(event.clientX, event.clientY);
             return Number(target?.closest?.("[data-region]")?.dataset.region ?? 0);
         };
         svg.addEventListener("pointerdown", (event) => {
-            if (event.button !== 0 || !event.isPrimary) return;
+            // With Shift the mouse moves the drawing instead (see wireZoom).
+            if (event.button !== 0 || !event.isPrimary || event.shiftKey) return;
             const mask = maskAt(event);
             if (!mask) return;
             this.held = true;
@@ -39,7 +43,7 @@ export class Stage {
             onPress(mask);
         });
         svg.addEventListener("pointermove", (event) => {
-            if (!event.isPrimary) return;
+            if (!event.isPrimary || this.touches.size > 1 || this.dragging) return;
             const mask = maskAt(event);
             if (mask === this.last) return;
             this.last = mask;
@@ -57,8 +61,155 @@ export class Stage {
         window.addEventListener("blur", drop);
     }
 
+    /* ---------- zoom ---------- */
+
+    // Wheel, two fingers, and Shift with the mouse. One finger and the plain
+    // mouse button keep playing regions at any size.
+    wireZoom(onPinch) {
+        const svg = this.svg;
+        this.touches = new Map();
+        this.dragging = false;
+        svg.addEventListener("wheel", (event) => {
+            // On a page that scrolls, the plain wheel scrolls it. A pinch on a
+            // touchpad arrives as a wheel with ctrlKey.
+            const scrolls = document.documentElement.scrollHeight > window.innerHeight + 1;
+            if (!this.data || (scrolls && !event.ctrlKey && !event.metaKey)) return;
+            event.preventDefault();
+            const lines = event.deltaMode === 1 ? 16 : 1;
+            const step = Math.max(-60, Math.min(60, event.deltaY * lines));
+            this.zoomAt(Math.exp(-step * (event.ctrlKey ? 0.012 : 0.004)), event.clientX, event.clientY);
+        }, { passive: false });
+
+        const middle = () => {
+            const [a, b] = [...this.touches.values()];
+            return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, size: Math.hypot(a.x - b.x, a.y - b.y) };
+        };
+        svg.addEventListener("pointerdown", (event) => {
+            const drag = event.pointerType === "mouse" && event.button === 0 && event.shiftKey;
+            if (drag) {
+                event.preventDefault();
+                this.dragging = true;
+                svg.setPointerCapture(event.pointerId);
+            }
+            if (event.pointerType !== "touch") return;
+            this.touches.set(event.pointerId, { x: event.clientX, y: event.clientY });
+            if (this.touches.size === 2) {
+                // The first finger has already played a region.
+                if (this.held) onPinch();
+                this.held = false;
+            }
+        });
+        svg.addEventListener("pointermove", (event) => {
+            if (this.dragging) this.moveBy(event.movementX, event.movementY);
+            if (!this.touches.has(event.pointerId)) return;
+            const two = this.touches.size === 2;
+            const before = two && middle();
+            this.touches.set(event.pointerId, { x: event.clientX, y: event.clientY });
+            if (!two) return;
+            const after = middle();
+            this.moveBy(after.x - before.x, after.y - before.y);
+            if (before.size > 0) this.zoomAt(after.size / before.size, after.x, after.y);
+        });
+        for (const kind of ["pointerup", "pointercancel"]) {
+            window.addEventListener(kind, (event) => {
+                this.touches.delete(event.pointerId);
+                this.dragging = false;
+            });
+        }
+        window.addEventListener("blur", () => {
+            this.touches.clear();
+            this.dragging = false;
+        });
+    }
+
+    // Place on the page to place in the drawing.
+    toDrawing(clientX, clientY) {
+        const m = this.svg.getScreenCTM().inverse();
+        return [m.a * clientX + m.c * clientY + m.e, m.b * clientX + m.d * clientY + m.f];
+    }
+
+    // Zoom so that the given place stays where it is.
+    zoomAt(factor, clientX, clientY) {
+        const [px, py] = this.toDrawing(clientX, clientY);
+        const { x, y, k } = this.view;
+        const next = Math.max(1, Math.min(MAX_ZOOM, k * factor));
+        this.setView(px + ((x - px) * k) / next, py + ((y - py) * k) / next, next);
+    }
+
+    // Zoom towards the given region, or the middle of the view.
+    zoomBy(factor, mask) {
+        const spot = this.data?.spots[mask];
+        const { x, y, k } = this.view;
+        const [cx, cy] = spot && factor > 1 ? spot : [x, y];
+        this.setView(cx, cy, k * factor);
+    }
+
+    // Move the drawing by a number of screen pixels.
+    moveBy(dx, dy) {
+        const scale = this.svg.getScreenCTM().a;
+        this.setView(this.view.x - dx / scale, this.view.y - dy / scale, this.view.k);
+    }
+
+    // Move by a part of what is visible.
+    nudge(dx, dy) {
+        const { x, y, k } = this.view;
+        this.setView(x + (dx * VIEW) / k, y + (dy * VIEW) / k, k);
+    }
+
+    // Bring a region into view when the drawing is enlarged.
+    reveal(mask) {
+        const spot = this.data.spots[mask];
+        const { x, y, k } = this.view;
+        const reach = (0.85 * VIEW) / k;
+        if (k > 1 && spot && (Math.abs(spot[0] - x) > reach || Math.abs(spot[1] - y) > reach)) {
+            this.setView(spot[0], spot[1], k);
+        }
+    }
+
+    setView(x, y, k) {
+        k = Math.max(1, Math.min(MAX_ZOOM, k));
+        if (k < 1.001) k = 1;
+        const room = VIEW - VIEW / k; // the edge of the drawing stays outside the view
+        this.view = { k, x: Math.max(-room, Math.min(room, x)), y: Math.max(-room, Math.min(room, y)) };
+        this.applyView();
+        // The labels are written again when the movement has stopped.
+        clearTimeout(this.labelTimer);
+        this.labelTimer = setTimeout(() => this.data && this.write(this.labelKind, this.notes), 120);
+        this.onZoom(k);
+    }
+
+    // Lines get thinner in the drawing, but still a little thicker on screen.
+    applyView({ x, y, k } = this.view) {
+        const half = VIEW / k;
+        this.svg.setAttribute("viewBox", [x - half, y - half, 2 * half, 2 * half].map((v) => +v.toFixed(4)).join(" "));
+        this.thin = k ** -0.85;
+        if (this.scheme) this.widths();
+    }
+
+    // Run a job on the whole drawing, whatever part of it is visible.
+    whole(job) {
+        const { view } = this;
+        this.view = { x: 0, y: 0, k: 1 };
+        this.applyView();
+        this.write(this.labelKind, this.notes);
+        try {
+            return job();
+        } finally {
+            this.view = view;
+            this.applyView();
+            this.write(this.labelKind, this.notes);
+        }
+    }
+
+    /* ---------- drawing ---------- */
+
     load(data) {
         this.data = data;
+        this.scheme = null;
+        this.faded = 0;
+        this.view = { x: 0, y: 0, k: 1 };
+        this.applyView();
+        this.onZoom(1);
         this.svg.replaceChildren();
         this.regionLayer = el("g", { "stroke-linejoin": "round" }, this.svg);
         this.washLayer = el("g", { "pointer-events": "none" }, this.svg);
@@ -103,7 +254,6 @@ export class Stage {
             node.setAttribute("fill", this.fills[mask]);
             const seam = design === "glass" ? lead : this.fills[mask];
             node.setAttribute("stroke", seam);
-            node.setAttribute("stroke-width", design === "glass" ? 0.42 : 0.1);
         });
         this.washes.forEach((node, i) => {
             const on = design === "overprint";
@@ -112,7 +262,6 @@ export class Stage {
             node.style.mixBlendMode = light ? "multiply" : "screen";
         });
         this.outline.setAttribute("stroke", text);
-        this.outline.setAttribute("stroke-width", 0.5);
         this.light(this.lit ?? { region: 0, sets: 0, filter: 0 });
         this.write(this.labelKind ?? "none", this.notes ?? []);
     }
@@ -128,15 +277,29 @@ export class Stage {
             const visible = on || always;
             node.setAttribute("stroke", always ? colours[i] : this.scheme.text);
             node.setAttribute("stroke-opacity", visible ? (always && sets && !on ? 0.35 : 1) : 0);
-            node.setAttribute("stroke-width", always ? (on ? 0.75 : 0.35) : 0.28);
         });
-        this.regions.forEach((node, mask) => {
-            if (!node) return;
-            node.setAttribute("opacity", filter && !includes(mask, filter) ? 0.28 : 1);
-        });
+        this.widths();
+        // Thousands of regions: only touch them when something changes.
+        if (filter !== this.faded) {
+            this.regions.forEach((node, mask) =>
+                node?.setAttribute("opacity", filter && !includes(mask, filter) ? 0.28 : 1));
+            this.faded = filter;
+        }
         this.outline.setAttribute("d", (region && this.data.regions[region]) || "");
         this.outline.setAttribute("fill", region && always ? this.scheme.text : "none");
         this.outline.setAttribute("fill-opacity", 0.16);
+    }
+
+    widths() {
+        const always = this.design === "wire" || this.design === "overprint";
+        const fine = this.data.n > 8 ? 0.5 : 1; // eleven curves need finer lines
+        const width = (node, value) => node.setAttribute("stroke-width", +(value * this.thin).toPrecision(3));
+        width(this.regionLayer, this.design === "glass" ? 0.42 * fine : 0.1 * fine);
+        width(this.outline, 0.5 * fine);
+        this.curves.forEach((node, i) => {
+            const on = Boolean((this.lit?.sets ?? 0) & (1 << i));
+            width(node, fine * (always ? (on ? 0.75 : 0.35) : 0.28));
+        });
     }
 
     write(kind, notes) {
@@ -146,15 +309,22 @@ export class Stage {
         if (kind === "none") return;
         const { text, page } = this.scheme;
         const { n, spots } = this.data;
+        const { x: vx, y: vy, k } = this.view;
+        const inks = new Map();
         this.regions.forEach((node, mask) => {
             if (!node || !spots[mask]) return;
             const content = regionLabel(kind, mask, n, notes);
             const [x, y, r] = spots[mask];
-            const size = Math.min(4.2, (1.75 * r) / Math.max(1.15, 0.62 * content.length));
-            if (size < 0.75) return;
+            // The picture can be wider than the square that is always visible.
+            if (k > 1 && (Math.abs(x - vx) > (3 * VIEW) / k || Math.abs(y - vy) > (3 * VIEW) / k)) return;
+            const size = Math.min(4.2, 6 / k, (1.75 * r) / Math.max(1.15, 0.62 * content.length));
+            if (size * k < 0.75) return;
             const fill = this.fills[mask];
-            const ink = this.design === "overprint" || this.design === "wire" ? text : bestInk(fill, page, text);
-            const label = el("text", { x, y: (y + size * 0.36).toFixed(2), "font-size": size.toFixed(2), fill: ink }, this.labelLayer);
+            if (!inks.has(fill)) {
+                inks.set(fill, this.design === "overprint" || this.design === "wire" ? text : bestInk(fill, page, text));
+            }
+            const digits = k > 1 ? 4 : 2;
+            const label = el("text", { x, y: (y + size * 0.36).toFixed(digits), "font-size": size.toFixed(digits), fill: inks.get(fill) }, this.labelLayer);
             label.textContent = content;
         });
     }

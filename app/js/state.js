@@ -1,3 +1,5 @@
+import { LETTERS } from "./sets.js";
+
 // The settings live in the address bar, so every view can be shared as a link.
 
 export const DEFAULTS = {
@@ -55,9 +57,9 @@ export function readState(search, ids) {
             const bpm = Number(value);
             if (bpm >= 40 && bpm <= 300) state.bpm = String(Math.round(bpm / 5) * 5);
         } else if (key === "phrase") {
-            if (/^\d+(-\d+)*$/.test(value)) state.phrase = parsePhrase(value, 8).join("-");
+            if (/^\d+(-\d+)*$/.test(value)) state.phrase = parsePhrase(value, LETTERS.length).join("-");
         } else if (key === "names") {
-            state.names = value.split(",").slice(0, 8).map((s) => s.slice(0, MAX_NAME)).join(",");
+            state.names = value.split(",").slice(0, LETTERS.length).map((s) => s.slice(0, MAX_NAME)).join(",");
         } else if (CHOICES[key].includes(value)) {
             state[key] = value;
         }

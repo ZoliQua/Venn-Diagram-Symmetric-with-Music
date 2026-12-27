@@ -39,6 +39,12 @@ test("phrases and names are limited", () => {
 test("MIDI messages", () => {
     assert.deepEqual(regionOfMessage([0x90, 5, 127]), { region: 5, on: true, velocity: 1 });
     assert.equal(regionOfMessage([0x91, 2, 64]).region, 130);
+    // Eleven sets use all sixteen channels; the last one ends at the last region.
+    assert.equal(regionOfMessage([0x90, 5, 64], 11).region, 5);
+    assert.equal(regionOfMessage([0x92, 0, 64], 11).region, 256);
+    assert.equal(regionOfMessage([0x9f, 127, 64], 11).region, 2047);
+    // With fewer sets the other channels still work like channel 1.
+    assert.equal(regionOfMessage([0x99, 5, 64], 7).region, 5);
     assert.equal(regionOfMessage([0x90, 5, 0]).on, false);
     assert.equal(regionOfMessage([0x80, 5, 64]).on, false);
     assert.equal(regionOfMessage([0xb0, 1, 64]), null);
@@ -50,6 +56,9 @@ test("counting connected areas", () => {
     assert.equal(areas.get(1), 2);
     assert.equal(areas.get(2), 1);
     assert.equal(countAreas(pixels, 3, 3, 3).has(2), false);
+    // A line of single pixels is not a region, a square is.
+    const line = Uint8Array.from([1, 1, 1, 0, 2, 2, 0, 2, 2]);
+    assert.deepEqual([...countAreas(line, 3, 3, 1, true)], [[2, 1]]);
 });
 
 test("both languages have the same texts and placeholders", () => {
@@ -75,7 +84,7 @@ test("no text is left over", () => {
     const code = ["main", "science", "midi", "stage"]
         .map((name) => readFileSync(new URL(`../../app/js/${name}.js`, import.meta.url), "utf8")).join("")
         + readFileSync(new URL("../../app/index.html", import.meta.url), "utf8");
-    const built = /^(design|designInfo|pal|mode|label|scale|scaleInfo|inst|touch|order|kind|origin|status)_/;
+    const built = /^(design|designInfo|pal|mode|label|scale|scaleInfo|inst|touch|order|kind|origin|status|family)_/;
     for (const key of Object.keys(TEXT.en)) assert.ok(built.test(key) || code.includes(`"${key}"`), key);
 });
 

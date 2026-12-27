@@ -115,10 +115,10 @@ test("search and filters", async ({ page }) => {
     await open(page);
     await page.click("#tab-diagrams");
     const items = page.locator("#gallery li");
-    await expect(items).toHaveCount(41);
+    await expect(items).toHaveCount(catalogue.diagrams.length);
     await page.fill("#search", "grunbaum");
     await expect(items.filter({ hasText: "Grünbaum" }).first()).toBeVisible();
-    expect(await items.count()).toBeLessThan(41);
+    expect(await items.count()).toBeLessThan(catalogue.diagrams.length);
     await page.fill("#search", "zzz");
     await expect(page.locator("#found")).toContainText("No diagram");
     await page.fill("#search", "");
@@ -129,6 +129,27 @@ test("search and filters", async ({ page }) => {
     await expect(items).toHaveCount(3);
     await items.first().locator("button").click();
     await expect(items.first().locator("button")).toHaveAttribute("aria-current", "true");
+});
+
+test("the new families are found", async ({ page }) => {
+    await open(page);
+    await page.click("#tab-diagrams");
+    const items = page.locator("#gallery li");
+    await page.selectOption("#filter-kind", "family_polygons");
+    await expect(items).toHaveCount(5);
+    await expect(page.locator("#featured button")).toHaveCount(0);
+    await page.selectOption("#filter-kind", "all");
+    for (const [text, count] of [["poliomino", 5], ["ruskey 7s", 17], ["carroll", 1], ["háromszög", 5]]) {
+        await page.fill("#search", text);
+        await expect(items, text).toHaveCount(count);
+    }
+    await page.fill("#search", "");
+    await page.locator("#filter-sets input[value='11']").check({ force: true });
+    await expect(items).toHaveCount(1);
+    await page.locator("#filter-sets input[value='all']").check({ force: true });
+    await page.click("#featured button");
+    await expect(page.locator("#name")).toHaveText("Newroz");
+    await expect(page.locator("#featured button")).toHaveAttribute("aria-current", "true");
 });
 
 test("language switch is complete and remembered", async ({ page }) => {
@@ -314,7 +335,7 @@ test("sliding with the mouse plays and names each region", async ({ page }) => {
     expect(await started(page)).toBe(4);
 });
 
-for (const [name, query] of [["light", ""], ["dark", "?d=hamilton&label=sets&design=glass"], ["colour-blind safe", "?d=venn-8-set&pal=clear&mode=dark"]]) {
+for (const [name, query] of [["light", ""], ["dark", "?d=hamilton&label=sets&design=glass"], ["colour-blind safe", "?d=venn-8-set&pal=clear&mode=dark"], ["eleven sets", "?d=venn-11-set-newroz&label=sets"]]) {
     test(`no accessibility violations: ${name}`, async ({ page }) => {
         // Colours must not be measured in the middle of a transition.
         await page.emulateMedia({ reducedMotion: "reduce" });

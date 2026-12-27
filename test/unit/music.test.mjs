@@ -10,7 +10,7 @@ const catalogue = read("data/catalogue.json");
 
 test("every scale gives every set its own pitch class", () => {
     for (const [name, make] of Object.entries(SCALES)) {
-        for (let n = 2; n <= 8; n++) {
+        for (let n = 2; n <= 11; n++) {
             const notes = make(n);
             assert.equal(notes.length, n, `${name} ${n}`);
             assert.equal(new Set(notes.map((c) => Math.round(c) % 1200)).size, n, `${name} ${n}`);
@@ -22,6 +22,14 @@ test("every scale gives every set its own pitch class", () => {
 test("five and seven sets keep the notes of the original venn7", () => {
     assert.deepEqual(setNotes("fitted", 7).map((c) => c / 100), [0, 2, 3, 5, 7, 8, 10]);
     assert.deepEqual(setNotes("fitted", 5).map((c) => c / 100), [0, 3, 5, 7, 10]);
+});
+
+test("eleven sets", () => {
+    // Equal steps: turning the diagram by one curve moves every chord by one step.
+    assert.deepEqual(setNotes("fitted", 11), setNotes("equal", 11));
+    // Up to eight sets nothing has changed.
+    assert.deepEqual(setNotes("major", 8), [0, 200, 400, 500, 700, 800, 900, 1100]);
+    assert.deepEqual(setNotes("harmonic", 8).map(Math.round), [0, 204, 386, 551, 702, 841, 969, 1088]);
 });
 
 test("a root note moves all notes and wraps around the octave", () => {

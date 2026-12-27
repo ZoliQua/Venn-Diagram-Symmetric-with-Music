@@ -67,12 +67,13 @@ export function sampleRamp(stops, steps) {
     });
 }
 
-// Eight set colours around the colour circle. Neighbouring sets are placed far
+// Eleven set colours around the colour circle. Neighbouring sets are placed far
 // apart and alternate between two lightness levels.
 function wheel(start, chroma) {
-    return Array.from({ length: 8 }, (_, i) => {
-        const hue = ((start + i * 135) * Math.PI) / 180;
-        const light = i % 2 ? 0.56 : 0.72;
+    return Array.from({ length: 11 }, (_, i) => {
+        // The last three stand between the first eight, and are lighter or darker.
+        const hue = ((start + i * 135 + (i > 7 ? 22.5 : 0)) * Math.PI) / 180;
+        const light = i > 7 ? [0.84, 0.44, 0.64][i - 8] : i % 2 ? 0.56 : 0.72;
         return fromOklab([light, chroma * Math.cos(hue), chroma * Math.sin(hue)]);
     });
 }
@@ -86,10 +87,12 @@ export const PALETTES = {
     iris: { ramp: ["#f0eefb", "#a79be8", "#5a43b0", "#1e1550"], sets: wheel(290, 0.15) },
     graphite: { ramp: ["#f5f6f7", "#a4a9b0", "#565c66", "#14171c"], sets: wheel(250, 0.03) },
     // Blue to yellow with steadily changing lightness, and the seven set
-    // colours of Okabe and Ito with a brown for the eighth set. Both stay readable without red-green vision.
+    // colours of Okabe and Ito with a brown for the eighth set. Both stay readable
+    // without red-green vision. Nobody can tell eleven colours apart that way, so
+    // the last three only differ in lightness; the letters are the safe way.
     clear: {
         ramp: ["#fff9dc", "#e0cd62", "#7c7b78", "#2c4372", "#00204d"],
-        sets: ["#e69f00", "#56b4e9", "#009e73", "#f0e442", "#0072b2", "#d55e00", "#cc79a7", "#6b3f1d"]
+        sets: ["#e69f00", "#56b4e9", "#009e73", "#f0e442", "#0072b2", "#d55e00", "#cc79a7", "#6b3f1d", "#999999", "#c9e4ff", "#3b3b3b"]
     }
 };
 
@@ -104,11 +107,25 @@ export const ORIGINAL = {
     5: { sound: "bell2", ramp: ["#e3f5ea", "#afd3d4", "#96aac4", "#9a7bab", "#88576e", "#58423a"] }
 };
 
+// Diagrams that share a family but not its look.
+const OWN = {
+    "venn-11-set-newroz": { palette: "rose", sound: "bell" }
+};
+
+const TURNS = [
+    { palette: "rose", sound: "bell" },
+    { palette: "lagoon", sound: "pad" },
+    { palette: "ember", sound: "piano" },
+    { palette: "moss", sound: "droplet" },
+    { palette: "iris", sound: "bell2" }
+];
+
 const FAMILY = {
     classic: { palette: "rose", sound: "bell2" },
     edwards: { palette: "lagoon", sound: "droplet" },
     rectangles: { palette: "ember", sound: "piano" },
     euler: { palette: "graphite", sound: "reed" },
+    polygons: { palette: "moss", sound: "pluck" },
     other: { palette: "iris", sound: "pad" }
 };
 
@@ -118,7 +135,9 @@ export function ownScheme(entry) {
         ? entry.id
         : entry.id.replace(/^venn-7[ce]-set-/, "").replace("-", "_");
     if (base in ORIGINAL) return { ...ORIGINAL[base], sets: wheel(20, 0.14) };
-    const family = FAMILY[entry.family] ?? { palette: "rose", sound: "pad" };
+    // The seventeen numbered diagrams take turns with the palettes and sounds.
+    const number = Number(entry.id.match(/^venn-7s(\d+)-/)?.[1] ?? 0);
+    const family = number ? TURNS[number % TURNS.length] : OWN[entry.id] ?? FAMILY[entry.family] ?? { palette: "rose", sound: "pad" };
     return { ...PALETTES[family.palette], sound: family.sound };
 }
 

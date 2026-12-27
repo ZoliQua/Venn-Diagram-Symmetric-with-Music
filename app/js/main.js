@@ -1,12 +1,12 @@
 import { Player } from "./audio.js";
 import { download, pngBlob, svgText } from "./export.js";
-import { getLanguage, setLanguage, t } from "./i18n.js";
+import { getLanguage, setLanguage, t, TEXT } from "./i18n.js";
 import { MidiInput } from "./midi.js";
 import { NOTE_NAMES, noteName, playOrder, setNotes } from "./music.js";
 import { makeScheme, ownScheme, PALETTES, sampleRamp } from "./palette.js";
 import { buildScience } from "./science.js";
 import { LETTERS, members } from "./sets.js";
-import { Stage } from "./stage.js";
+import { MAX_ZOOM, Stage } from "./stage.js";
 import { CHOICES, MAX_NAME, MAX_PHRASE, parseNames, parsePhrase, readState, writeState } from "./state.js";
 
 const $ = (id) => document.getElementById(id);
@@ -26,6 +26,7 @@ let sounding = 0;
 let soundingTimer = 0;
 let tour = null;
 let recording = null;
+let before = null; // what was chosen before the last press
 let loadTurn = 0;
 let wanted = null; // the diagram asked for last, shown or still loading
 let message = [null]; // the current notice, kept for a change of language
@@ -190,6 +191,7 @@ async function showTwin(id) {
 
 function buildKeys() {
     const keys = $("keys");
+    keys.classList.toggle("many", data.n > 8);
     keys.replaceChildren(
         ...notes.map((cents, i) => {
             const button = document.createElement("button");
@@ -275,9 +277,22 @@ function silent() {
 
 function press(region) {
     stopTour();
+    before = { chosen, built };
     chosen = region;
     built = false;
     sound(region);
+}
+
+// The press was the first finger of a pinch: take it back.
+function unpress() {
+    if (recording?.at(-1) === chosen) {
+        recording.pop();
+        phraseInfo();
+    }
+    player.stop();
+    if (before) ({ chosen, built } = before);
+    clearTimeout(soundingTimer);
+    silent();
 }
 
 function toggleSet(i) {
@@ -297,6 +312,7 @@ function stepRegion(step) {
     const order = playOrder(state.order === "phrase" ? "walk" : state.order, data);
     const at = order.indexOf(chosen);
     press(order[at < 0 ? (step > 0 ? 0 : order.length - 1) : (at + step + order.length) % order.length]);
+    stage.reveal(chosen);
 }
 
 // A phrase may contain regions that only another diagram has.
@@ -342,6 +358,20 @@ function stopTour(ringOn = false) {
     tour = null;
     silent();
     tourButton();
+}
+
+// How long one round takes, because 2047 regions are a long piece.
+function tourInfo() {
+    const order = state.order === "phrase" ? phraseHere() : playOrder(state.order, data);
+    if (!order.length) return "";
+    const seconds = Math.round((order.length * 60) / Number(state.bpm));
+    const time = seconds < 100 ? t("seconds", { k: seconds }) : t("minutes", { k: Math.round(seconds / 60) });
+    return t("tourLength", { r: order.length, time });
+}
+
+function orderInfo() {
+    const about = state.order === "walk" ? t(data.walk ? "walkInfo" : "walkMissing") : "";
+    $("order-info").textContent = [about, tourInfo()].filter(Boolean).join(" ");
 }
 
 function tourButton() {
@@ -457,8 +487,8 @@ function buildLook(own) {
             input.value = names[i] ?? "";
             input.setAttribute("aria-label", t("nameOf", { letter: LETTERS[i] }));
             input.addEventListener("input", () => {
-                const all = parseNames(state.names, 8);
-                while (all.length < 8) all.push("");
+                const all = parseNames(state.names, LETTERS.length);
+                while (all.length < LETTERS.length) all.push("");
                 all[i] = input.value.replaceAll(",", " ").trim();
                 change({ names: all.join(",").replace(/,+$/, "") });
                 names = parseNames(state.names, data.n);
@@ -479,7 +509,7 @@ function buildSound() {
     $("scale-info").textContent = t(`scaleInfo_${state.scale}`, { n: data.n });
     radios("touch", CHOICES.touch, state.touch, (v) => t(`touch_${v}`), (v) => change({ touch: v }));
     options("order", CHOICES.order, state.order, (v) => t(`order_${v}`));
-    $("order-info").textContent = state.order === "walk" ? t(data.walk ? "walkInfo" : "walkMissing") : "";
+    orderInfo();
     $("bpm").value = state.bpm;
     $("bpm-value").textContent = t("bpm", { bpm: state.bpm });
     recordButton();
@@ -508,52 +538,65 @@ function matches(e) {
     const c = e.check;
     if (filter.kind === "symmetric" && !(c.rotation === e.n || c.turnRelabeling)) return false;
     if (filter.kind === "simple" && !c.simple) return false;
+    if (filter.kind.startsWith("family_") && filter.kind !== `family_${e.family}`) return false;
     if (filter.kind === "failed" && (c.status === "venn" || c.status === "shared")) return false;
     const refs = e.refs.map((r) => catalogue.references[r].short).join(" ");
-    const text = plain([e.id, e.title.en, e.title.hu, refs, e.year ?? ""].join(" "));
+    const family = [TEXT.en, TEXT.hu].map((words) => words[`family_${e.family}`]).join(" ");
+    const text = plain([e.id, e.title.en, e.title.hu, family, refs, e.year ?? ""].join(" "));
     return plain($("search").value).split(/\s+/).every((word) => text.includes(word));
 }
 
 function buildGallery() {
-    radios("filter-sets", ["all", "2", "3", "4", "5", "6", "7", "8"], filter.sets,
+    radios("filter-sets", ["all", ...new Set(catalogue.diagrams.map((e) => String(e.n)).sort((a, b) => a - b))], filter.sets,
         (v) => (v === "all" ? t("all") : v), (v) => { filter.sets = v; listGallery(); });
-    options("filter-kind", ["all", "symmetric", "simple", "failed"], filter.kind, (v) => t(`kind_${v}`));
+    const families = [...new Set(catalogue.diagrams.map((e) => `family_${e.family}`))];
+    options("filter-kind", ["all", "symmetric", "simple", "failed", ...families], filter.kind,
+        (v) => t(v.startsWith("family_") ? v : `kind_${v}`));
     listGallery();
 }
 
 function listGallery() {
     const list = catalogue.diagrams.filter(matches);
+    const star = catalogue.diagrams.find((e) => e.featured);
+    const plainList = filter.sets === "all" && filter.kind === "all" && !$("search").value.trim();
+    $("featured").replaceChildren(...(star && plainList ? [galleryButton(star, true)] : []));
     $("found").textContent = list.length ? t("found", { k: list.length }) : t("foundNone");
     $("gallery").replaceChildren(
         ...list.map((e) => {
             const item = document.createElement("li");
-            const button = document.createElement("button");
-            button.type = "button";
-            button.dataset.id = e.id;
-            const svg = document.createElementNS(SVG, "svg");
-            svg.setAttribute("viewBox", "-52 -52 104 104");
-            svg.setAttribute("aria-hidden", "true");
-            for (const d of e.thumb) {
-                const path = document.createElementNS(SVG, "path");
-                path.setAttribute("d", d);
-                svg.append(path);
-            }
-            const text = document.createElement("span");
-            text.textContent = e.title[getLanguage()];
-            const small = document.createElement("small");
-            small.textContent = t("subtitle", { n: e.n, r: e.check.presentRegions });
-            text.append(small);
-            button.append(svg, text);
-            button.addEventListener("click", () => show(e.id));
-            item.append(button);
+            item.append(galleryButton(e));
             return item;
         })
     );
     markCurrent();
 }
 
+function galleryButton(e, featured = false) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.id = e.id;
+    const svg = document.createElementNS(SVG, "svg");
+    svg.setAttribute("viewBox", "-52 -52 104 104");
+    svg.setAttribute("aria-hidden", "true");
+    if (e.n > 8) svg.classList.add("fine");
+    for (const d of e.thumb) {
+        const path = document.createElementNS(SVG, "path");
+        path.setAttribute("d", d);
+        svg.append(path);
+    }
+    const text = document.createElement("span");
+    const title = document.createElement(featured ? "strong" : "span");
+    title.textContent = e.title[getLanguage()];
+    const small = document.createElement("small");
+    small.textContent = t(featured ? "featured" : "subtitle", { n: e.n, r: e.check.presentRegions });
+    text.append(title, small);
+    button.append(svg, text);
+    button.addEventListener("click", () => show(e.id));
+    return button;
+}
+
 function markCurrent() {
-    for (const button of $("gallery").querySelectorAll("button")) {
+    for (const button of document.querySelectorAll("#featured button, #gallery button")) {
         if (button.dataset.id === entry?.id) button.setAttribute("aria-current", "true");
         else button.removeAttribute("aria-current");
     }
@@ -568,11 +611,11 @@ async function save(kind) {
     try {
         // Save the picture without a passing highlight, but keep a chosen region.
         stage.light({ region: chosen, sets: chosen, filter: built ? chosen : 0 });
-        const text = svgText($("stage"), {
+        const text = stage.whole(() => svgText($("stage"), {
             title: entry.title[getLanguage()],
             credit: `${location.origin}${location.pathname}?d=${entry.id} – Venn Diagram Music, MIT licence`,
             page: scheme.page
-        });
+        }));
         update();
         const blob = kind === "svg" ? new Blob([text], { type: "image/svg+xml" }) : await pngBlob(text);
         download(blob, file);
@@ -605,6 +648,7 @@ function translate() {
     $("save-status").textContent = "";
     tourButton();
     midiStatus();
+    zoomButtons(stage.view.k);
     notice(...message);
 }
 
@@ -629,11 +673,19 @@ function onKey(event) {
     // diagram or its keys; elsewhere they scroll as usual.
     const scrolls = document.documentElement.scrollHeight > window.innerHeight + 1;
     const ours = target.closest(".play") || (!scrolls && !target.closest(".panel"));
-    const digit = /^[1-8]$/.test(event.key) ? Number(event.key) : 0;
-    if (event.key === "ArrowLeft") show(neighbour(-1));
+    const digit = /^[1-9]$/.test(event.key) ? Number(event.key) : 0;
+    const letter = event.key.length === 1 ? LETTERS.indexOf(event.key.toUpperCase()) : -1;
+    const pan = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
+    if (event.shiftKey && pan && !ours) return;
+    if (event.shiftKey && pan) stage.nudge(pan[0] * 0.4, pan[1] * 0.4);
+    else if (event.key === "+" || event.key === "=") zoom(ZOOM_STEP);
+    else if (event.key === "-") zoom(1 / ZOOM_STEP);
+    else if (event.key === "0") zoom(0);
+    else if (event.key === "ArrowLeft") show(neighbour(-1));
     else if (event.key === "ArrowRight") show(neighbour(1));
     else if (/^Arrow(Up|Down)$/.test(event.key) && ours) stepRegion(event.key === "ArrowUp" ? -1 : 1);
     else if (digit) toggleSet(digit - 1);
+    else if (letter >= 0) toggleSet(letter);
     else if ((event.key === " " || event.key === "Enter") && !onButton && ours && data.regions[chosen]) sound(chosen);
     else if (event.key.toLowerCase() === "p") tour ? stopTour() : startTour();
     else if (event.key === "Escape") clearChoice();
@@ -646,6 +698,24 @@ function clearChoice() {
     player.stop();
     chosen = hovered = 0;
     silent();
+}
+
+/* ---------- zoom ---------- */
+
+const ZOOM_STEP = 1.6;
+
+// Factor 0 shows the whole drawing again.
+function zoom(factor) {
+    if (!data) return;
+    if (factor) stage.zoomBy(factor, chosen);
+    else stage.setView(0, 0, 1);
+}
+
+function zoomButtons(k) {
+    // Not "disabled": that would drop the keyboard focus.
+    for (const id of ["zoom-out", "zoom-reset"]) $(id).setAttribute("aria-disabled", String(k === 1));
+    $("zoom-in").setAttribute("aria-disabled", String(k >= MAX_ZOOM));
+    $("zoom-value").textContent = t("zoomValue", { k: k < 10 ? Math.round(k * 10) / 10 : Math.round(k) });
 }
 
 function onMidi({ region, on, velocity }) {
@@ -666,14 +736,19 @@ const stage = new Stage($("stage"), {
         hovered = region;
         if (region) sounding = 0;
         update();
-    }
+    },
+    onPinch: unpress,
+    onZoom: zoomButtons
 });
-const midi = new MidiInput(onMidi, midiStatus);
+const midi = new MidiInput(onMidi, midiStatus, () => data?.n ?? 0);
 
 function wire() {
     const click = (id, action) => $(id).addEventListener("click", action);
     click("previous", () => catalogue && show(neighbour(-1)));
     click("next", () => catalogue && show(neighbour(1)));
+    click("zoom-in", () => zoom(ZOOM_STEP));
+    click("zoom-out", () => zoom(1 / ZOOM_STEP));
+    click("zoom-reset", () => zoom(0));
     click("play-region", () => sound(chosen));
     click("clear", clearChoice);
     click("play-all", () => (tour ? stopTour() : data && startTour()));
@@ -702,6 +777,7 @@ function wire() {
         if (!data) return;
         change({ bpm: event.target.value });
         $("bpm-value").textContent = t("bpm", { bpm: state.bpm });
+        orderInfo();
     });
     for (const key of ["inst", "scale", "root", "order"]) {
         $(key).addEventListener("change", (event) => {

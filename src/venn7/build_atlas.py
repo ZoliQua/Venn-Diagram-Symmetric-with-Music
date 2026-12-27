@@ -47,6 +47,7 @@ COMPUTED = {"venn-7g-set-edwards-computed": 7, "venn-8g-set-edwards-computed": 8
 
 # Decimals of the coordinates. Diagrams with very small regions need more than two.
 DIGITS = {"venn-6c-set-carroll": 4, "venn-11-set-newroz": 3}
+THUMB_FINER = {"venn-11-set-newroz": 0.12}
 
 
 def number(value, digits=2):
@@ -246,7 +247,7 @@ def build():
             "walk": (one_note_walk if n < 9 else long_walk)(edges, n) if connected else None,
         }
         files[f"app/data/diagrams/{name}.json"] = json.dumps(data, separators=(",", ":")) + "\n"
-        thumbs[name] = [polygon_path(c.simplify(THUMB_SIMPLIFY), 1) for c in cleaned]
+        thumbs[name] = [polygon_path(c.simplify(THUMB_FINER.get(name, THUMB_SIMPLIFY)), 1) for c in cleaned]
 
     entries = []
     for name, report in checks.items():

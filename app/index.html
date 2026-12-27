@@ -1,156 +1,146 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta property="og:title" content="Venn 7: Symmetric 7-Venn Diagrams as a Musical Interface">
-        <meta property="og:description" content="Play chords with interactive 7-fold Venn diagrams.">
-        <meta property="og:image" content="https://nathan.ho.name/venn7/images/screenshot.png">
-        <meta property="og:url" content="http://nathan.ho.name/venn7/">
-        <meta name="twitter:card" content="summary_large_image">
-        <title>Venn 7: Symmetric 7-Venn Diagrams as a Musical Interface</title>
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-        <div id="container">
-            <nav id="header">
-                <button></button>
-                <nav id="diagram-and-arrows">
-                    <button id="previous-diagram">◀</button>
-                    <h1 id="diagram-name"></h1>
-                    <button id="next-diagram">▶</button>
-                </nav>
-                <button id="help">?</button>
-            </nav>
-            <div id="canvas-container"></div>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Venn Diagram Music</title>
+    <meta name="description" content="Play Venn diagrams with two to eight sets as chords. Every diagram is checked from its geometry and described with its source.">
+    <meta property="og:title" content="Venn Diagram Music">
+    <meta property="og:description" content="Play Venn diagrams with two to eight sets as chords. Every diagram is checked and described with its source.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://venn-diagram-music.vercel.app/">
+    <meta property="og:image" content="https://venn-diagram-music.vercel.app/images/social.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+    <link rel="preload" href="data/catalogue.json" as="fetch" crossorigin>
+    <link rel="preload" href="fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#keys" data-t="skip">Skip to the diagram</a>
+<header class="top">
+    <p class="brand" data-t="appName">Venn Diagram Music</p>
+    <nav class="stepper">
+        <button id="previous" class="round" type="button" data-label="previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="title">
+            <h1 id="name">Venn Diagram Music</h1>
+            <p id="subtitle"></p>
         </div>
-        <article id="explanation" class="hidden">
-            <div id="explanation-background"></div>
-            <div id="explanation-inner">
-                <h1>Venn 7: Exploring Symmetric 7-Venn Diagrams with a Musical Interface</h1>
+        <button id="next" class="round" type="button" data-label="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </nav>
+    <div class="tools">
+        <div class="languages" role="group" data-label="language">
+            <button type="button" lang="en" data-lang="en" aria-label="EN, English">EN</button>
+            <button type="button" lang="hu" data-lang="hu" aria-label="HU, magyar">HU</button>
+        </div>
+        <button id="help" type="button" data-t="help">Help</button>
+    </div>
+</header>
 
-                <p><em>Venn 7</em> is a Web app exhibiting interactive versions of symmetric 7-Venn diagrams by mapping them to musical chords.</p>
+<main class="play">
+    <div class="canvas">
+        <svg id="stage" role="img" aria-labelledby="stage-title"></svg>
+        <p id="stage-title" class="hidden-text"></p>
+        <div id="notice" class="notice" role="status" hidden>
+            <p id="notice-text"></p>
+            <button id="retry" type="button" data-t="retry" hidden>Try again</button>
+        </div>
+    </div>
+    <section class="console" data-label="keysTitle">
+        <p id="readout" class="readout" aria-live="polite"></p>
+        <div id="keys" class="keys" role="group" tabindex="-1" data-label="keysTitle"></div>
+        <div class="actions">
+            <button id="play-region" type="button" data-t="playRegion">Play region</button>
+            <button id="clear" type="button" data-t="clear">Clear</button>
+            <button id="play-all" type="button" class="main-action"></button>
+            <label class="slider"><span data-t="volume">Volume</span>
+                <input id="volume" type="range" min="0" max="100" value="80">
+            </label>
+        </div>
+    </section>
+</main>
 
-                <p>Click on regions in the diagrams to play chords, and use the arrows to navigate between the six 7-Venn diagram and one 5-Venn diagram. Read on for an explanation of what's going on here.</p>
+<aside class="panel">
+    <div class="tabs" role="tablist" data-label="tabs">
+        <button type="button" role="tab" id="tab-diagrams" aria-controls="panel-diagrams" data-t="tabDiagrams">Diagrams</button>
+        <button type="button" role="tab" id="tab-science" aria-controls="panel-science" data-t="tabScience">Science</button>
+        <button type="button" role="tab" id="tab-look" aria-controls="panel-look" data-t="tabLook">Look</button>
+        <button type="button" role="tab" id="tab-sound" aria-controls="panel-sound" data-t="tabSound">Sound</button>
+    </div>
 
-                <h2>Venn diagrams</h2>
+    <section id="panel-diagrams" role="tabpanel" aria-labelledby="tab-diagrams" tabindex="0">
+        <label class="field"><span data-t="search">Search diagrams</span>
+            <input id="search" type="search" data-placeholder="searchHint" autocomplete="off">
+        </label>
+        <fieldset class="choice compact" id="filter-sets"><legend data-t="filterSets">Number of sets</legend><div></div></fieldset>
+        <label class="field"><span data-t="filterKind">Show</span><select id="filter-kind"></select></label>
+        <p id="found" class="quiet" role="status"></p>
+        <ul id="gallery" class="gallery"></ul>
+    </section>
 
-                <p>You may be familiar with the following Venn diagrams, which visualize all possible Boolean operations of two and three sets:</p>
+    <section id="panel-science" role="tabpanel" aria-labelledby="tab-science" tabindex="0" class="science"></section>
 
-                <div class="image-container two-images">
-                    <img src="images/venn_2.png">
-                    <img src="images/venn_3.png">
-                </div>
+    <section id="panel-look" role="tabpanel" aria-labelledby="tab-look" tabindex="0">
+        <fieldset class="choice" id="design"><legend data-t="design">Design</legend><div></div><p class="quiet"></p></fieldset>
+        <fieldset class="choice swatches" id="pal"><legend data-t="palette">Colours</legend><div></div></fieldset>
+        <fieldset class="choice compact" id="mode"><legend data-t="mode">Brightness</legend><div></div></fieldset>
+        <fieldset class="choice compact" id="label"><legend data-t="labels">Labels in the regions</legend><div></div><p class="quiet" data-t="labelInfo"></p></fieldset>
+        <fieldset class="names" id="names"><legend data-t="names">Names of the sets</legend><div></div></fieldset>
+        <h2 data-t="save">Save or share</h2>
+        <div class="row">
+            <button id="save-svg" type="button" data-t="saveSvg">Save SVG</button>
+            <button id="save-png" type="button" data-t="savePng">Save PNG</button>
+            <button id="copy-link" type="button" data-t="copyLink">Copy link</button>
+        </div>
+        <p id="save-status" class="quiet" role="status"></p>
+    </section>
 
-                <p>To introduce some clear terminology, the boundary of each set is referred to as a "curve," and the shapes formed by intersections and differences of curves are the "regions." The 2-Venn diagram has three regions and the 3-Venn diagram seven regions. In general, an <em>n</em>-Venn diagram has exactly 2<sup><em>n</em></sup> - 1 regions. Finally, we'll define the "order" of a region as the number of curves it is contained in.</p>
+    <section id="panel-sound" role="tabpanel" aria-labelledby="tab-sound" tabindex="0">
+        <label class="field"><span data-t="instrument">Instrument</span><select id="inst"></select></label>
+        <div class="pair">
+            <label class="field"><span data-t="scale">Scale</span><select id="scale"></select></label>
+            <label class="field"><span data-t="root">Root note</span><select id="root"></select></label>
+        </div>
+        <p id="scale-info" class="quiet"></p>
+        <fieldset class="choice compact" id="touch"><legend data-t="touch">A region plays as</legend><div></div></fieldset>
+        <h2 data-t="playAll">Play through</h2>
+        <label class="field"><span data-t="order">Order</span><select id="order"></select></label>
+        <p id="order-info" class="quiet"></p>
+        <label class="field"><span><span data-t="tempo">Tempo</span> <output id="bpm-value"></output></span>
+            <input id="bpm" type="range" min="40" max="300" step="5">
+        </label>
+        <div class="row">
+            <button id="record" type="button" aria-pressed="false" data-t="record">Record phrase</button>
+            <button id="phrase-clear" type="button" data-t="phraseClear">Delete phrase</button>
+        </div>
+        <p id="phrase-info" class="quiet" role="status"></p>
+        <h2 data-t="midi">MIDI keyboard</h2>
+        <button id="midi" type="button" data-t="midiConnect">Connect MIDI</button>
+        <p id="midi-status" class="quiet" role="status"></p>
+        <p class="quiet" data-t="midiInfo"></p>
+    </section>
+</aside>
 
-                <p>What about a 4-Venn diagram? Our first attempt might look like this:</p>
-
-                <div class="image-container">
-                    <img src="images/venn_4_naive.png">
-                </div>
-
-                <p>On closer inspection, this diagram is incorrect. There are only 13 regions compared to an expected 15. The two missing regions are of order 2, those that would be formed by the intersection of the two diagonally opposite curves. In this case, there is no region contained by x and w but not y and z, and no region contained by y and z but not x and w.</p>
-
-                <p>A correct Venn diagram with all 15 regions looks like this (<a href="https://keeptalkinggame.com/"><em>Keep Talking</em></a> players may recognize this one):</p>
-
-                <div class="image-container medium">
-                    <img src="images/venn_4.png">
-                </div>
-
-                <p>But unlike the 2-Venn and 3-Venn diagrams, it requires ellipses rather than circles, and doesn't have fourfold rotational symmetry like we would expect. In fact, no 4-Venn diagram exists using only circles, and no 4-Venn diagram can be fourfold rotational symmetric.</p>
-
-                <p>As we can gather, Venn diagrams of order 4 or more don't generalize easily from the 2-Venn and 3-Venn diagrams. In fact, it isn't obvious whether Venn diagrams even exist at all for <em>n</em> &gt; 4. The answer to this question was positively resolved by Venn himself, who described an inductive construction involving drawing curves around the borders of other curves:</p>
-
-                <div class="image-container two-images">
-                    <img src="images/venn_4_alt.png">
-                    <img src="images/venn_5.png">
-                </div>
-
-                <p>By continually adding these folded curves, we can show that there are valid Venn diagrams for all <em>n</em> &gt; 4. This settles the existence question, but these diagrams sure look messy. Moving the goalposts, how can we find a sufficiently "nice-looking" Venn diagram of high order?</p>
-
-                <p>A good place to look is symmetric Venn diagrams &mdash; <em>n</em>-Venn diagrams with <em>n</em>-fold rotational symmetry. We've mentioned that no 4-Venn diagram can be symmetric, which follows from Henderson's theorem:</p>
-
-                <blockquote>
-                    <strong>Henderson's theorem:</strong> if a symmetric <em>n</em>-Venn diagram exists, then <em>n</em> must be prime.
-                </blockquote>
-
-                <p>That brings us to <em>n</em> = 5, which is prime. There are a handful of 5-Venn diagrams, but there is only one that is <em>simple</em> &mdash; that is, no three curves intersect at one point. Grünbaum found the only simple symmetric 5-Venn diagram in 1975, a pretty figure that can be rendered using five congruent ellipses:</p>
-
-                <div class="image-container medium">
-                    <img src="images/grunbaum_5.png">
-                </div>
-
-                <p>(This figure is included in the web app, but we use peanut-shaped regions for visual evenness.)</p>
-
-                <p>Fast-forward to 1992, and Grünbaum publishes a paper containing this stunning figure &mdash; the first simple symmetric 7-Venn diagram:</p>
-
-                <div class="image-container big">
-                    <img src="images/grunbaum_7.png">
-                </div>
-
-                <p>As more simple symmetric 7-Venn diagrams were found, two additional special constraints were established to narrow the search:</p>
-
-                <ol>
-                    <li><strong>Monotone:</strong> The regions sort themselves into concentric layers by order. Formally, each region of order 1 &lt; <em>k</em> &lt; <em>n</em> is bordered by regions of order <em>k</em> + 1 and <em>k</em> - 1. (The above diagram is not monotone. The reason is left as a reader exercise.)</li>
-                    <li><strong>Polar symmetric:</strong> The Venn diagram is topologically identical if turned inside out.</li>
-                </ol>
-
-                <p>It was shown that there are exactly six "golden 7-Venn diagrams" that satisfy all three of these properties, named Adelaide, Victoria, Massey, Manawatu, Palmerston North, and Hamilton. If the polar symmetric condition is relaxed, there are an additional 16 "silver 7-Venn diagrams."</p>
-
-                <p>The <em>n</em> = 11 case was mysterious for a long time &mdash; some symmetric diagrams were found but none were simple. In 2012, Mamakani and Ruskey made a breakthrough discovery christened "Newroz," along with over 200,000 more. Unfortunately, these diagrams are less tenable as interactive Web apps, since most of the 2,047 regions are very small.</p>
-
-                <h2>About the app</h2>
-
-                <p><a href="https://en.wikipedia.org/wiki/Pandiatonicism">Pandiatonicism</a> is a broad variety of musical practices that use the diatonic scale in ways "beyond" tonal harmony. A common pandiatonic technique is to treat the seven tones as roughly uniform, just as dodecaphony views the 12-tone chromatic scale. This idea is realized in pitch class set theory mod 7 (Santa, 2000), which adapts classical 12-tone set theory to pandiatonic music by thinking of diatonic chords as subsets of the scale.</p>
-
-                <p>My friend Nathan Turczan originally inspired this project by pointing out that the curves of a 7-fold Venn diagram can be mapped to a diatonic scale, making the Venn diagram into a playable visualization of set theory mod 7. I loved the idea, and it stuck with me for a good two years until I finally caved and built it. Just as we anticipated, the resulting interface is as awkward and strange as it is fascinating. It is definitely not meant to be a serious contender for a viable musical interface, but more of a net art project on its own.</p>
-
-                <p>I noticed early on that standard synthesizer tones on the diagram produced a discontinuity as the scale wraps back to the octave. For example, there are seven regions on a diagram representing diatonic seconds, but one of those has to be a seventh, breaking the symmetry. To address this, I decided to use <a href="https://en.wikipedia.org/wiki/Shepard_tone">Shepard tones</a>, an auditory illusion where a note has ambiguous octavation. This closes the seam formed by the octave and makes the tones reflect the symmetry of the diagram.</p>
-
-                <h2>Conclusions</h2>
-
-                <p>For source code, see the <a href="https://github.com/nhthn/venn7">Git repo</a>.</p>
-
-                <p>Since the data generation is decoupled from the app, I would love to see what other things you can do with it. Some fun ideas:</p>
-
-                <ul>
-                    <li>virtual MIDI keyboard as a VST plugin</li>
-                    <li>posters</li>
-                    <li>string or wire art (all Venn diagrams are representable as woven strings)</li>
-                    <li>physical instrument with buttons</li>
-                    <li>tattoo</li>
-                    <li>dartboard</li>
-                    <li>Twister mat</li>
-                    <li>7-day weekly planner</li>
-                    <li>eccentric billionaire mansion floor plan</li>
-                </ul>
-
-                <h2>Acknowledgements</h2>
-
-                <p>Thanks to Nathan Turczan for the inspiration, and Luke Nihlen for early feedback. Dedicated in memory of Eddie Gale.</p>
-
-                <h2>References</h2>
-
-                <ul>
-                    <li>Venn, John. 1881. <a href="https://archive.org/details/symboliclogic00venngoog"><em>Symbolic Logic</em></a>.</li>
-                    <li>Venn, John. 1880. "On the diagrammatic and mechanical representation of propositions and reasonings." <em>Philosophical Magazine.</em></li>
-                    <li>Cao, Tao et al. 2010. "Symmetric Monotone Venn Diagrams with Seven Curves."</li>
-                    <li>Grünbaum, Branko. 1975. "<a href="https://www.jstor.org/stable/2689288">Venn Diagrams and Independent Families of Sets</a>."</li>
-                    <li>Grünbaum, Branko. 1992. "Venn Diagrams II." <em>Geombinatorics.</em> Issue II, Vol. 2. (The PDF is hard to find, but it's out there &mdash; let me know if you want a copy.)</li>
-                    <li>Grünbaum, Branko. 1999. "The search for symmetric Venn diagrams."</li>
-                    <li>Ruskey, Frank and Weston, Mark. 1997. "<a href="https://www.combinatorics.org/files/Surveys/ds5/VennSymmExamples.html">A Survey of Venn Diagrams</a>."</li>
-                    <li>Santa, Matthew. 2000. "<a href="https://www.jstor.org/stable/854427?seq=1">Analysing Post-Tonal Diatonic Music: A Modulo 7 Perspective</a>."</li>
-                    <li>Mamakani, Khalegh and Ruskey, Frank. 2012. "<a href="https://arxiv.org/pdf/1207.6452v1.pdf">A New Rose: The First Simple Symmetric 11-Venn Diagram</a>."</li>
-            </div>
-        </article>
-        <div id="loading-text"></div>
-        <script src="hsluv-0.1.0.min.js"></script>
-        <script src="svg.min.js"></script>
-        <script src="Tone.js"></script>
-        <script src="webmidi.min.js"></script>
-        <script src="midi.js"></script>
-        <script src="venn_diagrams.js"></script>
-        <script src="all_venn_diagrams.js?v=2"></script>
-        <script src="app.js?v=2"></script>
-    </body>
+<dialog id="help-dialog" aria-labelledby="help-title">
+    <h2 id="help-title" data-t="helpTitle">How it works</h2>
+    <p data-t="helpWhat"></p>
+    <p data-t="helpTones"></p>
+    <p data-t="helpPlay"></p>
+    <h3 data-t="helpKeyboard">Keyboard</h3>
+    <dl class="shortcuts">
+        <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd data-t="key_arrows"></dd>
+        <dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd data-t="key_updown"></dd>
+        <dt><kbd>1</kbd>–<kbd>8</kbd></dt><dd data-t="key_digits"></dd>
+        <dt><kbd>Space</kbd></dt><dd data-t="key_space"></dd>
+        <dt><kbd>P</kbd></dt><dd data-t="key_p"></dd>
+        <dt><kbd>Esc</kbd></dt><dd data-t="key_escape"></dd>
+    </dl>
+    <label class="check"><input id="shortcuts" type="checkbox" checked> <span data-t="shortcuts"></span></label>
+    <p class="quiet" data-t="credit"></p>
+    <p class="links"><a href="essay/" data-t="essay"></a> <a href="https://github.com/ZoliQua/Venn-Diagram-Symmetric-with-Music" data-t="source"></a></p>
+    <form method="dialog"><button class="main-action" data-t="close">Close</button></form>
+</dialog>
+<noscript><p class="noscript">This page needs JavaScript. The descriptions of all diagrams are also in the <a href="https://github.com/ZoliQua/Venn-Diagram-Symmetric-with-Music/blob/develop/docs/ATLAS.md">atlas on GitHub</a>.</p></noscript>
+</body>
 </html>

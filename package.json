@@ -1,0 +1,30 @@
+{
+  "name": "venn-diagram-music",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Play, compare and verify 41 Venn and Euler diagrams with two to eight sets",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ZoliQua/Venn-Diagram-Symmetric-with-Music.git"
+  },
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "lint": "eslint .",
+    "test": "node --test test/unit/*.test.mjs",
+    "e2e": "playwright test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@fontsource-variable/stix-two-text": "^6.0.1",
+    "@playwright/test": "^1.66.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1"
+  }
+}

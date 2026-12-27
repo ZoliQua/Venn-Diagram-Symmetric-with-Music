@@ -2,6 +2,22 @@
 
 All notable changes since forking from [nhthn/venn7](https://github.com/nhthn/venn7).
 
+## 2.1.0 - 2026-12-27
+
+### Added
+
+- 23 diagrams, 64 in total, drawn from published data: Carroll's six triangles, congruent polyominoes with two to five sets, the 17 symmetric seven-set diagrams without polar symmetry, and Newroz with eleven sets.
+- `venn7.symmetric`: crossing sequences, Grünbaum codes, an exhaustive search for simple monotone symmetric diagrams, and a layout for eleven sets. `venn7.published`: tables of coordinates and letters.
+- Eleven sets in the whole app: keys, letters A to K, colours, scales, names, links. MIDI uses all 16 channels for them.
+- Zoom and pan with wheel, pinch, buttons and keyboard. Saved pictures always show the whole drawing.
+- Families as a filter, Newroz as the featured diagram, and the length of a play-through.
+
+### Changed
+
+- The keys A to K switch sets on and off, in addition to the digits.
+- With two fingers on the drawing the drawing is enlarged, no longer the page.
+- The pixel check in the browser ignores lines that are one pixel wide, and uses more pixels for eleven sets.
+
 ## 2.0.0 - 2026-12-27
 
 ### Added

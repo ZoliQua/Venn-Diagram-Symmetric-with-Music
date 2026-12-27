@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "venn7"
-version = "2.0.0"
-description = "Draw, verify and describe Venn diagrams with two to eight sets"
+version = "2.1.0"
+description = "Draw, verify and describe Venn diagrams with two to eleven sets"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

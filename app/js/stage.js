@@ -292,7 +292,7 @@ export class Stage {
 
     widths() {
         const always = this.design === "wire" || this.design === "overprint";
-        const fine = this.data.n > 8 ? 0.5 : 1; // eleven curves need finer lines
+        const fine = this.data.n > 8 ? 0.35 : 1; // eleven curves need finer lines
         const width = (node, value) => node.setAttribute("stroke-width", +(value * this.thin).toPrecision(3));
         width(this.regionLayer, this.design === "glass" ? 0.42 * fine : 0.1 * fine);
         width(this.outline, 0.5 * fine);

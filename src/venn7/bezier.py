@@ -1,9 +1,7 @@
-import json
 import math
 import re
-import subprocess
+
 import numpy as np
-import numpy.polynomial as polynomial
 
 
 def get_rotation_matrix(theta):
@@ -139,7 +137,7 @@ class MetafontBezier(CubicBezier):
         return (x, y)
 
 
-RE_FLOAT = re.compile(r"-?(\d+(\.\d+)?|\.\d+)")
+RE_FLOAT = re.compile(r"[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?")
 RE_IGNORE = re.compile(r"[,\s]*")
 
 

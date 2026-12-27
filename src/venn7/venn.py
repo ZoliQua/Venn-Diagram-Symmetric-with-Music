@@ -5,8 +5,8 @@ import pathlib
 import subprocess
 
 import numpy as np
-import shapely.geometry
 import shapely.affinity
+import shapely.geometry
 
 import venn7.bezier
 
@@ -102,7 +102,7 @@ class VennDiagram:
                 raise ValueError(f"Duplicate rank {rank}")
             ranks[rank] = True
         if not all(ranks):
-            raise ValueError(f"Not all ranks represented")
+            raise ValueError("Not all ranks represented")
 
     def full_flattened_row_swaps(self):
         """Return the flattened_row_swaps duplicated n times."""
@@ -185,9 +185,9 @@ class VennDiagram:
         return result
 
     def plot(self):
-        import matplotlib.pyplot as plt
-        import matplotlib.patches
         import matplotlib.collections
+        import matplotlib.patches
+        import matplotlib.pyplot as plt
 
         fig, ax = plt.subplots()
         polygons = [
@@ -493,6 +493,5 @@ if __name__ == "__main__":
         diagrams_json[name] = diagram.export_json()
 
     with open(sys.argv[1], "w") as f:
-        f.write("const venn_diagrams = ")
         json.dump(diagrams_json, f)
-        f.write(";")
+        f.write("\n")

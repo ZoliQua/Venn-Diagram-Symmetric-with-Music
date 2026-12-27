@@ -1,205 +1,110 @@
-# Venn 7 + SVG Diagram Toolkit
+# Venn Diagram Music
 
-> Forked from [nhthn/venn7](https://github.com/nhthn/venn7) by Nathan Ho.
-> Extended by Zoltan Dul with SVG diagram loading, region computation, and support for 2-to-8-set diagrams.
+[Magyarul](README.hu.md)
 
-**Original demo: https://nathan.ho.name/venn7/**
+[![Checks](https://github.com/ZoliQua/Venn-Diagram-Symmetric-with-Music/actions/workflows/checks.yml/badge.svg?branch=develop)](https://github.com/ZoliQua/Venn-Diagram-Symmetric-with-Music/actions/workflows/checks.yml)
 
----
+A web app that turns Venn diagrams into instruments. Every set is a note, every region is a chord. It contains 41 diagrams with two to eight sets. For each of them the app says where it comes from and shows the result of an automatic check of its geometry.
 
-## Overview
+**[Open the app: venn-diagram-music.vercel.app](https://venn-diagram-music.vercel.app/)**
 
-This project consists of:
+![The Victoria diagram with the notes of one region](docs/images/app-en.jpg)
 
-- A tool for generating attractively rendered **symmetric 7-Venn diagrams** (original)
-- A web app where the regions of a Venn diagram play **chords**: each set is one note of a 7-note scale (5-note for the 5-set diagram), with mouse and Web MIDI input (original)
-- An **SVG loader** that imports Venn diagrams from SVG files (2-set through 8-set) and computes all regions via Shapely Boolean operations (new)
-- A **region generator** that produces web-app-compatible JS data from any SVG Venn diagram (new)
+## What you can do
 
-## Project Structure
+- **Play** a region with mouse, touch, keyboard or a MIDI keyboard. Build a region from its sets with the set keys.
+- **Listen to a whole diagram.** Four orders, any tempo. In the order "one note at a time" every step crosses exactly one curve, so one note starts or stops.
+- **Record a phrase** of up to 32 regions and share it as a link.
+- **Choose the sound:** seven recorded and two synthesised instruments, seven scales (among them equal steps, overtones and the Hungarian minor), any root note.
+- **Choose the look:** five designs, eight palettes (one checked for the three forms of colour blindness), light or dark, labels with letters, binary codes, set counts or notes, and your own set names.
+- **Read and check:** origin, literature, symmetry and simplicity of each diagram, and a second, independent check that runs in your browser.
+- **Take it with you:** SVG and PNG export, and links that restore every setting.
+- English and Hungarian, usable by keyboard and screen reader, works on phones.
 
-```
-.
-+-- app/                         # Web application (vanilla JS)
-|   +-- index.html               # Main page
-|   +-- app.js                   # App logic (rendering, audio, interaction)
-|   +-- midi.js                  # Web MIDI input
-|   +-- style.css                # Styles
-|   +-- venn_diagrams.js         # Original 7 diagrams: six 7-set, one 5-set (generated)
-|   +-- all_venn_diagrams.js     # SVG-based diagram data (generated)
-|   +-- sounds/                  # Shepard tone audio samples
-|   +-- images/                  # Explanation images
-|   +-- *.min.js, Tone.js        # Bundled libraries (svg.js, HSLuv, WebMidi, Tone.js)
-+-- src/venn7/                   # Python source
-|   +-- venn.py                  # Original: matrix encoding -> Bezier curves
-|   +-- bezier.py                # Bezier curves, METAFONT splines, SVG path parser
-|   +-- svg_loader.py            # SVG Venn diagram loader (circle/ellipse/rect/path)
-|   +-- generate_region_js.py    # Region computation & JS export script
-|   +-- venn_boolean.js          # Paper.js Boolean operations (Node.js)
-|   +-- package.json             # Node dependency (paper-jsdom)
-+-- models/                      # SVG Venn diagram collection
-|   +-- venn-2-set.svg           # 2-set diagram (circles)
-|   +-- venn-3-set.svg           # 3-set diagram (circles)
-|   +-- venn-4-set.svg           # 4-set diagram (ellipses)
-|   +-- venn-5-set-grunbaum.svg  # 5-set Grunbaum diagram (ellipses)
-|   +-- venn-7e-set-adelaide.svg # 7-set Adelaide diagram (paths)
-|   +-- venn-8-set.svg           # 8-set diagram (paths)
-|   +-- ...                      # 32 diagrams total (2-set to 8-set)
-|   +-- generated/               # Generated JS files per diagram
-|   +-- archive/                 # Older SVG versions
-+-- test/                        # Tests
-|   +-- test_bezier.py           # Bezier curve tests
-|   +-- test_venn.py             # Matrix-encoded Venn diagram tests
-|   +-- test_svg_loader.py       # SVG loader tests
-+-- tools/venn.scd               # SuperCollider sound design
-+-- setup.py                     # Python package setup
-+-- CHANGELOG.md                 # Changes since the fork
-```
+![Five designs: depth, stained glass, wire, overprint, checkerboard](docs/images/designs.jpg)
 
-## Running the Web App
+## The diagrams
 
-The sound files (`.mp3`) and images (`.png`) are stored with **git-lfs**. To obtain them:
+| Family | Diagrams |
+| --- | --- |
+| Symmetric diagrams of the original venn7 | Victoria, Adelaide, Massey, Manawatu, Palmerston North, Hamilton, and one with five sets |
+| Venn, Grünbaum and other classics | 2, 3, 4, 5 and 7 sets |
+| Edwards | cogwheel construction, 2 to 8 sets |
+| Anderson and Cleaver | rectangles, 3 to 6 sets |
+| Bannier and Bodin | 5 to 8 sets |
+| Others | further drawings with 4 to 8 sets, one Euler diagram |
+
+[The atlas](docs/ATLAS.md) describes all 41 with their sources. Where an origin could not be verified, it says so.
+
+### How they are checked
+
+A Venn diagram with *n* sets must show all 2<sup>n</sup> − 1 combinations, each as one connected region. `src/venn7/verify.py` computes the regions from the curves and counts them. It also counts the crossings, compares them with Euler's formula, and tests rotational symmetry, mirror axes, convexity, monotonicity and polar symmetry.
+
+34 of the 41 diagrams are Venn diagrams in the strict sense. In four more (Anderson and Cleaver's rectangles) every region is there in one piece, but curves partly share a border. Three are not Venn diagrams, and the app says so instead of hiding them:
+
+| Diagram | Result |
+| --- | --- |
+| Euler diagram with four circles | 13 of 15 regions exist |
+| Edwards, seven sets, drawn by hand | at least 23 of 127 regions fall into pieces |
+| Eight-petal flower | at least 25 of 255 regions fall into pieces |
+
+"At least", because pieces smaller than 0.05 square units of the 100 × 100 drawing are ignored as noise.
+
+The third one cannot be repaired: a symmetric Venn diagram exists only for a prime number of sets ([Henderson 1963](https://doi.org/10.2307/2311865), [Wagon and Webb 2008](https://doi.org/10.1080/00029890.2008.11920574)).
+
+## Run it locally
+
+The sounds and the images of the essay are stored with [Git LFS](https://git-lfs.com/). The app needs no build step and no packages.
 
 ```bash
-# Install git-lfs: https://git-lfs.github.com/
 git lfs pull
+node tools/serve.mjs      # http://localhost:8000/
 ```
 
-Start the local server:
+Tests and data files (Python 3.11 or newer, Node.js 20 or newer):
 
 ```bash
-cd app
-python3 -m http.server
+python3 -m venv venv && source venv/bin/activate
+pip install -e ".[dev]"
+npm ci && npm ci --prefix src/venn7
+
+pytest                              # geometry, claims, loaders
+npm run lint && npm test            # app code, colours, scales, texts
+npx playwright install chromium
+npm run e2e                         # the app in a browser
+python -m venn7.build_atlas         # rebuild app/data and docs/ATLAS*.md
 ```
 
-Open http://localhost:8000/ in your browser.
+## Structure
 
-- **Navigate:** the on-screen arrows or the left/right arrow keys step through 39 diagrams: the 7 original ones first, then the 32 SVG-based ones.
-- **Play:** click a region to hear its chord. Only the 7 original diagrams have sound; the SVG-based ones are silent and only highlight regions.
-- **MIDI:** in browsers with Web MIDI support, a connected MIDI device triggers regions. The MIDI note number is the region index (bit *k* set = set *k* included).
+| Path | Content |
+| --- | --- |
+| `app/` | the web app: plain HTML, CSS and JavaScript modules, no runtime dependencies |
+| `app/data/` | generated regions, checks and texts |
+| `app/essay/` | Nathan Ho's essay from the original project |
+| `content/` | descriptions and references, English and Hungarian |
+| `models/` | the drawings: matrix encodings and SVG files |
+| `src/venn7/` | Python: curves, SVG loader, checker, atlas builder |
+| `test/` | tests |
 
-## Development Setup
+### MIDI
 
-Requires Python 3.8+. Node.js is needed to run `test/test_venn.py` and to regenerate the original diagrams (`app/venn_diagrams.js`), not for the web app or the SVG tools.
+The note number is the region number: bit 0 stands for set A, bit 1 for set B, and so on. For diagrams with eight sets the second MIDI channel adds 128.
 
-```bash
-# Create virtualenv and install dependencies
-python3 -m venv venv
-source venv/bin/activate
-pip install setuptools numpy sympy shapely pytest
+## Credits
 
-# Install Node dependencies (for Paper.js Boolean ops)
-cd src/venn7 && npm install && cd ../..
+This is a fork of [nhthn/venn7](https://github.com/nhthn/venn7) by **Nathan Ho**. The playable Venn diagram, the matrix encoding, the METAFONT splines that draw the seven original diagrams, their colours, the Shepard tones and the essay are his work. Please visit [his original](https://nathan.ho.name/venn7/).
 
-# Run tests
-PYTHONPATH=src pytest test/ -v
-```
+The fork is developed by Zoltán Dul. See [CONTRIBUTORS.md](CONTRIBUTORS.md) and the [changelog](CHANGELOG.md).
 
-`VennDiagram.plot()` and `BezierPath.plot()` additionally need `matplotlib`.
+## Contributing, security, citing
 
-### Regenerating the original diagrams
-
-`venn.py` turns the matrix encodings into Bezier curves and computes the regions with Paper.js (run `npm install` in `src/venn7` first):
-
-```bash
-PYTHONPATH=src python src/venn7/venn.py app/venn_diagrams.js
-```
-
-## SVG Diagram Loader
-
-The SVG loader (`src/venn7/svg_loader.py`) parses Venn diagram SVG files created with the [React Venn Diagram Analyzer](https://github.com/ZoliQua/React-Venn-Diagram-Analyser) (SVG Version 3.0.0).
-
-### Supported SVG Shape Types
-
-| SVG Element | Used in | Notes |
-|-------------|---------|-------|
-| `<circle>`  | 2- to 5-set diagrams | |
-| `<ellipse>` | 4- and 5-set diagrams | with optional `matrix(...)` transform |
-| `<rect>`    | 3- to 8-set diagrams | with optional rounded corners |
-| `<path>`    | 2- to 8-set diagrams | `M`, `L`, `C`, `S`, `H`, `V`, `Z`; absolute and relative, except `M` (absolute only) |
-
-A single diagram can mix shape types, e.g. rectangles and paths in the Anderson and Bannier diagrams.
-
-### Usage
-
-**Discover all diagrams:**
-
-```bash
-PYTHONPATH=src python src/venn7/svg_loader.py --discover
-```
-
-**Export the metadata of a single diagram** (name, sets, colors, label positions; no region geometry):
-
-```bash
-PYTHONPATH=src python src/venn7/svg_loader.py models/venn-3-set.svg output.json
-```
-
-**Generate JS files for all diagrams (individual + combined):**
-
-```bash
-PYTHONPATH=src python src/venn7/generate_region_js.py
-```
-
-This generates:
-- `models/generated/<name>.js` for each SVG (32 files)
-- `models/generated/all_venn_diagrams.js` (combined)
-- `app/all_venn_diagrams.js` (copy for the web app)
-
-### Python API
-
-```python
-from venn7.svg_loader import SVGVennDiagram, discover_models
-
-# Load a single diagram
-diagram = SVGVennDiagram("models/venn-3-set.svg")
-print(diagram.n)          # 3
-print(diagram.name)       # "Venn 3-set diagram"
-
-# Validate regions
-diagram.check_regions()   # True if all 2^n - 1 regions exist, otherwise raises ValueError
-
-# Compute region polygons as SVG paths (2^n entries, index 0 is the empty set)
-regions = diagram.compute_regions(normalize=True)
-
-# Export for web app (including regions)
-data = diagram.export_webapp_json()
-
-# Discover all diagrams
-diagrams = discover_models("models/")
-for name, d in diagrams.items():
-    print(f"{name}: n={d.n}")
-```
-
-## Diagram Collection
-
-32 SVG diagrams in `models/`:
-
-| Type | Count | Files | Description |
-|------|-------|-------|-------------|
-| Standard | 5 | `venn-2-set`, `venn-3-set`, `venn-4-set`, `venn-6-set`, `venn-8-set` | Common Venn diagrams |
-| Grunbaum | 2 | `venn-5-set-grunbaum`, `venn-7-set-grunbaum` | Grunbaum's diagrams |
-| Edwards | 6 | `venn-2a` .. `venn-7a` | Cogwheel-style Edwards diagrams |
-| Anderson | 4 | `venn-3b` .. `venn-6b` | Rectangle-based Anderson diagrams |
-| Bannier | 4 | `venn-5d` .. `venn-8d` | Bannier-style diagrams |
-| Symmetric 7-set | 6 | `venn-7e-set-*` | Adelaide, Hamilton, Manawatu, Massey, Palmerston North, Victoria |
-| Other variants | 4 | `venn-4f-set`, `venn-5e-set`, `venn-5f-set`, `venn-7c-set-adelaide` | Alternative drawings |
-| Euler | 1 | `venn-4e-set-euler` | Euler diagram: 13 of the 15 possible regions, so `check_regions()` fails by design |
-
-`models/archive/` holds 10 older 7-set SVG versions, which are not included in the generated data.
-
-## Original Implementation Details
-
-The original Bezier curve data is generated offline using Python + NumPy, SymPy, and Shapely. Paper.js (via Node.js) computes Boolean operations on Bezier curves; the SVG-based diagrams use Shapely instead. The sound design uses Shepard tones rendered from SuperCollider patches.
-
-For full technical details on matrix encoding, METAFONT splines, Boolean operations, and sound design, see the **?** button in the web app.
-
-## References
-
-- Cao, Tao et al. "Symmetric Monotone Venn Diagrams with Seven Curves."
-- Ruskey, Frank and Weston, Mark. ["A Survey of Venn Diagrams."](https://www.combinatorics.org/files/Surveys/ds5/VennSymmExamples.html)
-- Hobby, John D. "Smooth, Easy to Compute Interpolating Splines."
-- Grunbaum, Branko. 1975. "Venn Diagrams and Independent Families of Sets."
+- [How to contribute](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md)
+- [Report a security problem](SECURITY.md)
+- [Citation data](CITATION.cff)
 
 ## License
 
-MIT, see the [LICENSE](LICENSE) file.
+[MIT](LICENSE). The fonts Instrument Sans and STIX Two Text are under the SIL Open Font License, see `app/fonts/`.
+
+The outlines of `venn-6-set`, `venn-8-set` and `venn-7c-set-adelaide` match figures on the web page of the SUMO software, which states no licence for them. Their rights are not clarified, so do not assume that the MIT licence covers these three outlines.

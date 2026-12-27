@@ -2,7 +2,38 @@
 
 All notable changes since forking from [nhthn/venn7](https://github.com/nhthn/venn7).
 
-## [Unreleased] - 2026-03-21
+## 2.0.0 - 2026-12-27
+
+### Added
+
+- New web app. All 41 diagrams can be played; before, only the 7 original ones had sound.
+- Set keys, play through in four orders, phrases, nine instruments, seven scales, root note, volume, touch.
+- Five designs, eight palettes, light and dark, region labels, own set names, SVG and PNG export, links that restore every setting.
+- Search and filters. English and Hungarian. Labels for screen readers, full keyboard control, phone layout.
+- Description, origin and references of every diagram, in the app and in `docs/ATLAS.md`.
+- `venn7.verify`: checks regions, crossings, symmetry, monotonicity, convexity and polar symmetry from the geometry. The app shows the result, and a second check by counting pixels runs in the browser.
+- `venn7.edwards`: Edwards' construction as a formula, used for two new diagrams with seven and eight sets.
+- Tests of the claims, the app code and the app in a browser, run by GitHub Actions.
+- Hungarian README, code of conduct, contributing guide, security policy, citation data, templates.
+
+### Fixed
+
+- The SVG path parser read numbers with an exponent, such as `1e-3`, incorrectly.
+- In `venn-2a` to `venn-6a` the frame of set A ran along the frame of set B and cut off a sliver. It is moved, so that the two frames cross.
+- Curved paths of the SVG files are sampled more finely, and straight segments no longer add duplicate points.
+
+### Changed
+
+- `models/matrix-diagrams.json` replaces `app/venn_diagrams.js`. Regions are generated into `app/data/` by `python -m venn7.build_atlas`.
+- Nathan Ho's essay has its own page, `app/essay/`.
+- `pyproject.toml` replaces `setup.py`. Python 3.11 is the minimum.
+
+### Removed
+
+- The libraries Tone.js, svg.js, HSLuv and WebMidi.js. The app uses what browsers offer today.
+- `generate_region_js.py`, `models/generated/` and `app/all_venn_diagrams.js` (7.5 MB).
+
+## First version of the fork - 2026-03-21
 
 ### Added
 

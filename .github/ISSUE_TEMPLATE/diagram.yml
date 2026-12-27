@@ -1,0 +1,15 @@
+name: Diagram or source
+description: A new diagram, or a correction of a description or an origin
+labels: [diagram]
+body:
+  - type: input
+    id: diagram
+    attributes: { label: Which diagram? }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What should be added or corrected? }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: Source, description: DOI or link to the publication }

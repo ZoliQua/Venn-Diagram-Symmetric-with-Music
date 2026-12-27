@@ -1,5 +1,7 @@
-import pytest
 import json
+
+import pytest
+
 import venn7.venn
 
 

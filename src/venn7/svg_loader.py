@@ -17,8 +17,8 @@ import re
 import xml.etree.ElementTree as ET
 
 import numpy as np
-import shapely.geometry
 import shapely.affinity
+import shapely.geometry
 import shapely.ops
 
 import venn7.bezier
@@ -72,13 +72,13 @@ def _parse_transform_matrix(transform_str):
 
 def _circle_to_polygon(cx, cy, r, resolution=64):
     """Convert a circle to a Shapely Polygon."""
-    return shapely.geometry.Point(cx, cy).buffer(r, resolution=resolution)
+    return shapely.geometry.Point(cx, cy).buffer(r, quad_segs=resolution)
 
 
 def _ellipse_to_polygon(cx, cy, rx, ry, transform_str=None, resolution=64):
     """Convert an ellipse (optionally with SVG transform matrix) to a Shapely Polygon."""
     # Create axis-aligned ellipse as a scaled circle
-    circle = shapely.geometry.Point(0, 0).buffer(1.0, resolution=resolution)
+    circle = shapely.geometry.Point(0, 0).buffer(1.0, quad_segs=resolution)
     ellipse = shapely.affinity.scale(circle, xfact=rx, yfact=ry)
     ellipse = shapely.affinity.translate(ellipse, xoff=cx, yoff=cy)
 
@@ -93,14 +93,19 @@ def _ellipse_to_polygon(cx, cy, rx, ry, transform_str=None, resolution=64):
     return ellipse
 
 
-def _path_to_polygon(d_string, resolution=10):
-    """Convert an SVG path d-string to a Shapely Polygon by sampling Bezier curves."""
+def _path_to_polygon(d_string, resolution=16):
+    """Convert an SVG path d-string to a Shapely Polygon by sampling Bezier curves.
+
+    Straight segments only contribute their start point.
+    """
     parser = venn7.bezier.SVGPathParser(d_string)
     beziers = parser.parse()
 
     points = []
     for bez in beziers:
-        for i in range(resolution):
+        c = bez.control_points
+        straight = np.array_equal(c[0], c[1]) and np.array_equal(c[2], c[3])
+        for i in range(1 if straight else resolution):
             t = i / resolution
             pt = bez(t)
             points.append((float(pt[0]), float(pt[1])))

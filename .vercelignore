@@ -1,0 +1,4 @@
+*
+!app
+!app/**
+!vercel.json

@@ -53,7 +53,7 @@ export function readState(search, ids) {
             if (ids.includes(value)) state.d = value;
         } else if (key === "bpm") {
             const bpm = Number(value);
-            if (bpm >= 40 && bpm <= 300) state.bpm = String(Math.round(bpm));
+            if (bpm >= 40 && bpm <= 300) state.bpm = String(Math.round(bpm / 5) * 5);
         } else if (key === "phrase") {
             if (/^\d+(-\d+)*$/.test(value)) state.phrase = parsePhrase(value, 8).join("-");
         } else if (key === "names") {

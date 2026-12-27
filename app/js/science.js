@@ -31,15 +31,17 @@ function rasterBox(entry, data) {
     const button = make("button", { type: "button", id: "raster" }, t("rasterButton"));
     const status = make("p", { class: "quiet", role: "status", id: "raster-status" }, t("rasterInfo"));
     button.addEventListener("click", () => {
+        // Not "disabled": that would drop the keyboard focus.
+        if (button.getAttribute("aria-disabled") === "true") return;
         status.textContent = t("rasterRunning");
-        button.disabled = true;
+        button.setAttribute("aria-disabled", "true");
         // Let the message appear before the count blocks the page.
         setTimeout(() => {
             const found = rasterCheck(data.curves);
             const check = entry.check;
             const same = found.present === check.presentRegions && found.whole === check.connectedRegions;
             status.textContent = t(same ? "rasterSame" : "rasterOther", { ...found, total: found.regions });
-            button.disabled = false;
+            button.removeAttribute("aria-disabled");
         }, 50);
     });
     return [button, status];
@@ -52,7 +54,7 @@ export function buildScience(panel, entry, data, catalogue, show) {
     const mark = { verified: "full", partial: "half", unverified: "" }[entry.origin];
 
     const parts = [
-        make("h2", {}, entry.title[language]),
+        make("h2", { tabindex: "-1" }, entry.title[language]),
         make("p", { class: "origin" }, make("span", { class: `mark ${mark}`, "aria-hidden": "true" }), t(`origin_${entry.origin}`)),
         make("p", {}, entry.text[language])
     ];
@@ -61,15 +63,16 @@ export function buildScience(panel, entry, data, catalogue, show) {
     parts.push(
         make("h3", {}, t("checkTitle")),
         make("p", { class: passed ? "verdict" : "verdict failed" }, t(`status_${check.status}`)),
+        ...(check.noisePieces ? [make("p", { class: "quiet" }, t("noise", { k: check.noisePieces }))] : []),
         make("dl", { class: "checks" }, ...checkRows(check).map(([label, value]) =>
             make("div", {}, make("dt", {}, label), make("dd", {}, value))))
     );
     parts.push(...rasterBox(entry, data));
 
     if (entry.twins.length) {
-        const buttons = entry.twins.map((id) => {
+        const buttons = entry.twins.map(({ id, mirrored }) => {
             const twin = catalogue.diagrams.find((e) => e.id === id);
-            const button = make("button", { type: "button" }, twin.title[language]);
+            const button = make("button", { type: "button" }, twin.title[language] + (mirrored ? ` (${t("mirrored")})` : ""));
             button.addEventListener("click", () => show(id));
             return button;
         });

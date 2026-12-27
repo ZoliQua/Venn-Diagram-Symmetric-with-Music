@@ -27,6 +27,9 @@ let soundingTimer = 0;
 let tour = null;
 let recording = null;
 let loadTurn = 0;
+let wanted = null; // the diagram asked for last, shown or still loading
+let message = [null]; // the current notice, kept for a change of language
+let urlTimer = 0;
 const cache = new Map();
 const player = new Player();
 
@@ -51,10 +54,28 @@ const instrument = () => (state.inst === "own" ? ownScheme(entry).sound : state.
 
 function change(patch) {
     Object.assign(state, patch);
-    history.replaceState(null, "", location.pathname + writeState(state));
+    // A slider changes many times a second, and Safari limits these calls.
+    clearTimeout(urlTimer);
+    urlTimer = setTimeout(writeUrl, 200);
+}
+
+function writeUrl() {
+    clearTimeout(urlTimer);
+    if (!data) return;
+    try {
+        history.replaceState(null, "", location.pathname + writeState(state));
+    } catch { /* The page works without it; the next change tries again. */ }
+}
+
+// Rebuild a group of controls without losing the keyboard focus in it.
+function keepFocus(box, build) {
+    const at = [...box.children].indexOf(document.activeElement);
+    build();
+    if (at >= 0) box.children[Math.min(at, box.children.length - 1)]?.focus();
 }
 
 function notice(key, values, retry) {
+    message = [key, values, retry];
     $("notice").hidden = !key;
     $("notice-text").textContent = key ? t(key, values) : "";
     $("retry").hidden = !retry;
@@ -77,16 +98,19 @@ function fetchDiagram(id) {
 
 async function show(id) {
     const turn = ++loadTurn;
+    wanted = id;
     stopTour();
     stopRecording();
     player.stop();
-    const slow = setTimeout(() => notice("loading"), 250);
+    const slow = setTimeout(() => turn === loadTurn && notice("loading"), 250);
     let loaded;
     try {
         loaded = await fetchDiagram(id);
     } catch {
         clearTimeout(slow);
-        if (turn === loadTurn) notice("loadFailed", {}, () => show(id));
+        if (turn !== loadTurn) return;
+        wanted = entry?.id ?? id;
+        notice("loadFailed", {}, () => show(id));
         return;
     }
     clearTimeout(slow);
@@ -95,24 +119,32 @@ async function show(id) {
     entry = catalogue.diagrams.find((e) => e.id === id);
     data = loaded;
     chosen = hovered = sounding = 0;
-    change({ d: id, phrase: parsePhrase(state.phrase, data.n).filter((m) => data.regions[m]).join("-") });
+    change({ d: id });
+    for (const node of document.querySelectorAll("[data-needs]")) node.disabled = false;
     stage.load(data);
     refresh();
-    warmUp();
+    whenIdle(warmUp);
     // Have the neighbours ready for the arrow keys.
     for (const step of [1, -1]) fetchDiagram(neighbour(step)).catch(() => {});
 }
 
 function neighbour(step) {
     const list = catalogue.diagrams;
-    const at = list.findIndex((e) => e.id === (entry?.id ?? state.d));
+    const at = list.findIndex((e) => e.id === (wanted ?? state.d));
     return list[(at + step + list.length) % list.length].id;
 }
 
+// Download the sounds after the picture is there, and not on metered lines.
+function whenIdle(job) {
+    if (navigator.connection?.saveData) return;
+    if ("requestIdleCallback" in window) requestIdleCallback(job, { timeout: 2000 });
+    else setTimeout(job, 300);
+}
+
 function warmUp() {
-    const wanted = instrument();
-    player.load(wanted).catch(() => {
-        if (wanted === instrument()) notice("soundFailed", {}, () => { notice(null); warmUp(); });
+    const name = instrument();
+    player.load(name).catch(() => {
+        if (name === instrument()) notice("soundFailed", {}, () => { notice(null); warmUp(); });
     });
 }
 
@@ -142,12 +174,18 @@ function refresh() {
 
     stage.paint(scheme, state.design);
     stage.write(state.label, notes.map(noteName));
-    buildKeys();
+    keepFocus($("keys"), buildKeys);
     buildLook(own);
     buildSound();
-    buildScience($("panel-science"), entry, data, catalogue, show);
+    buildScience($("panel-science"), entry, data, catalogue, showTwin);
     markCurrent();
     update();
+}
+
+// The buttons that lead to a twin are replaced, so the focus moves to the title.
+async function showTwin(id) {
+    await show(id);
+    $("panel-science").querySelector("h2")?.focus();
 }
 
 function buildKeys() {
@@ -156,7 +194,7 @@ function buildKeys() {
         ...notes.map((cents, i) => {
             const button = document.createElement("button");
             button.type = "button";
-            button.style.setProperty("--key", scheme.sets[i]);
+            button.style.setProperty("--key", scheme.lines[i]);
             const name = document.createElement("b");
             name.textContent = setName(i);
             const note = document.createElement("small");
@@ -261,9 +299,14 @@ function stepRegion(step) {
     press(order[at < 0 ? (step > 0 ? 0 : order.length - 1) : (at + step + order.length) % order.length]);
 }
 
+// A phrase may contain regions that only another diagram has.
+function phraseHere() {
+    return parsePhrase(state.phrase, data.n).filter((m) => data.regions[m]);
+}
+
 function startTour() {
     stopRecording();
-    const phrase = parsePhrase(state.phrase, data.n);
+    const phrase = phraseHere();
     if (state.order === "phrase" && !phrase.length) {
         openTab("sound");
         $("phrase-info").textContent = t("phraseEmpty", { max: MAX_PHRASE });
@@ -280,15 +323,16 @@ function startTour() {
             tour.at %= tour.order.length;
             tour.timer = setTimeout(beat, pause);
         } else {
-            tour.timer = setTimeout(stopTour, pause);
+            tour.timer = setTimeout(() => stopTour(true), pause);
         }
     };
     beat();
     tourButton();
 }
 
-function stopTour() {
+function stopTour(ringOn = false) {
     if (!tour) return;
+    if (ringOn !== true) player.stop();
     clearTimeout(tour.timer);
     tour = null;
     silent();
@@ -325,7 +369,7 @@ function recordButton() {
 }
 
 function phraseInfo() {
-    const count = recording ? recording.length : parsePhrase(state.phrase, data.n).length;
+    const count = recording ? recording.length : phraseHere().length;
     $("phrase-info").textContent = count || recording
         ? t("phraseCount", { k: count, max: MAX_PHRASE })
         : t("phraseEmpty", { max: MAX_PHRASE });
@@ -457,7 +501,7 @@ const filter = { sets: "all", kind: "all" };
 function matches(e) {
     if (filter.sets !== "all" && e.n !== Number(filter.sets)) return false;
     const c = e.check;
-    if (filter.kind === "symmetric" && !(c.symmetric || c.turnRelabeling)) return false;
+    if (filter.kind === "symmetric" && !(c.rotation === e.n || c.turnRelabeling)) return false;
     if (filter.kind === "simple" && !c.simple) return false;
     if (filter.kind === "failed" && (c.status === "venn" || c.status === "shared")) return false;
     const refs = e.refs.map((r) => catalogue.references[r].short).join(" ");
@@ -513,6 +557,7 @@ function markCurrent() {
 /* ---------- saving ---------- */
 
 async function save(kind) {
+    if (!data) return;
     const status = $("save-status");
     const file = `${entry.id}-${state.design}.${kind}`;
     try {
@@ -533,6 +578,7 @@ async function save(kind) {
 }
 
 async function copyLink() {
+    writeUrl();
     try {
         await navigator.clipboard.writeText(location.href);
         $("save-status").textContent = t("copied");
@@ -554,6 +600,7 @@ function translate() {
     $("save-status").textContent = "";
     tourButton();
     midiStatus();
+    notice(...message);
 }
 
 function pickLanguage(code) {
@@ -573,15 +620,17 @@ function onKey(event) {
     // Fields, choices and tabs use these keys themselves.
     if (target.closest("input, select, textarea, [role=tab]")) return;
     const onButton = target.closest("button, a");
+    // On a page that scrolls, these keys play only when the focus is on the
+    // diagram or its keys; elsewhere they scroll as usual.
+    const scrolls = document.documentElement.scrollHeight > window.innerHeight + 1;
+    const ours = target.closest(".play") || (!scrolls && !target.closest(".panel"));
     const digit = /^[1-8]$/.test(event.key) ? Number(event.key) : 0;
     if (event.key === "ArrowLeft") show(neighbour(-1));
     else if (event.key === "ArrowRight") show(neighbour(1));
-    else if (event.key === "ArrowUp" && !target.closest(".panel")) stepRegion(-1);
-    else if (event.key === "ArrowDown" && !target.closest(".panel")) stepRegion(1);
+    else if (/^Arrow(Up|Down)$/.test(event.key) && ours) stepRegion(event.key === "ArrowUp" ? -1 : 1);
     else if (digit) toggleSet(digit - 1);
-    else if ((event.key === " " || event.key === "Enter") && !onButton && !target.closest(".panel")) {
-        if (chosen) sound(chosen);
-    } else if (event.key.toLowerCase() === "p") tour ? stopTour() : startTour();
+    else if ((event.key === " " || event.key === "Enter") && !onButton && ours && data.regions[chosen]) sound(chosen);
+    else if (event.key.toLowerCase() === "p") tour ? stopTour() : startTour();
     else if (event.key === "Escape") clearChoice();
     else return;
     event.preventDefault();
@@ -599,7 +648,10 @@ function onMidi({ region, on, velocity }) {
     if (on) {
         stopTour();
         sound(region, { velocity, hold: 0 });
-    } else if (sounding === region) silent();
+    } else if (sounding === region) {
+        player.stop();
+        silent();
+    }
 }
 
 const stage = new Stage($("stage"), {
@@ -615,12 +667,12 @@ const midi = new MidiInput(onMidi, midiStatus);
 
 function wire() {
     const click = (id, action) => $(id).addEventListener("click", action);
-    click("previous", () => show(neighbour(-1)));
-    click("next", () => show(neighbour(1)));
+    click("previous", () => catalogue && show(neighbour(-1)));
+    click("next", () => catalogue && show(neighbour(1)));
     click("play-region", () => sound(chosen));
     click("clear", clearChoice);
     click("play-all", () => (tour ? stopTour() : data && startTour()));
-    click("record", toggleRecording);
+    click("record", () => data && toggleRecording());
     click("phrase-clear", () => {
         change({ phrase: "", order: state.order === "phrase" ? "walk" : state.order });
         buildSound();
@@ -628,7 +680,10 @@ function wire() {
     click("save-svg", () => save("svg"));
     click("save-png", () => save("png"));
     click("copy-link", copyLink);
-    click("midi", () => midi.connect());
+    click("midi", async () => {
+        await midi.connect();
+        if ($("midi").hidden) $("midi-status").focus(); // the button is gone
+    });
     click("help", () => $("help-dialog").showModal());
     $("help-dialog").addEventListener("click", (event) => {
         if (event.target === $("help-dialog")) $("help-dialog").close();
@@ -639,6 +694,7 @@ function wire() {
     });
     $("shortcuts").addEventListener("change", (event) => remember("shortcuts", event.target.checked ? "on" : "off"));
     $("bpm").addEventListener("input", (event) => {
+        if (!data) return;
         change({ bpm: event.target.value });
         $("bpm-value").textContent = t("bpm", { bpm: state.bpm });
     });
@@ -650,7 +706,7 @@ function wire() {
             if (key === "inst") warmUp();
         });
     }
-    $("search").addEventListener("input", listGallery);
+    $("search").addEventListener("input", () => catalogue && listGallery());
     $("filter-kind").addEventListener("change", (event) => {
         filter.kind = event.target.value;
         listGallery();
@@ -668,7 +724,7 @@ function wire() {
         });
     }
     document.addEventListener("keydown", onKey);
-    window.addEventListener("popstate", () => location.reload());
+    window.addEventListener("pagehide", writeUrl);
 }
 
 async function start() {
@@ -680,6 +736,7 @@ async function start() {
     $("shortcuts").checked = recall("shortcuts") !== "off";
     openTab(window.matchMedia("(max-width: 62rem)").matches ? "diagrams" : "science");
     translate();
+    wire();
     try {
         const response = await fetch("data/catalogue.json");
         if (!response.ok) throw new Error(String(response.status));
@@ -689,7 +746,6 @@ async function start() {
         return;
     }
     state = readState(location.search, catalogue.diagrams.map((e) => e.id));
-    wire();
     buildGallery();
     await show(state.d);
     midi.resume();

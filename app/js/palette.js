@@ -146,6 +146,8 @@ export function makeScheme({ ramp, sets }, n, mode = "own") {
         light,
         regions,
         sets: sets.slice(0, n).map((c) => readable(c, page, ink, 1.6)),
+        // The same colours for thin lines, which need more contrast.
+        lines: sets.slice(0, n).map((c) => readable(c, page, ink, 3)),
         page,
         text,
         soft: readable(mix(text, page, 0.3), panel, ink, 5),

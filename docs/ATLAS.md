@@ -19,7 +19,7 @@ The standard diagram of two overlapping circles. John Venn used it in 1880 as th
 
 Check: Venn diagram; 3 of 3 regions present and connected, 2 crossings.
 
-Same diagram up to deformation: Edwards, two sets.
+The same diagram, drawn differently: Edwards, two sets.
 
 Sources: [Venn 1880](#venn1880).
 
@@ -33,7 +33,7 @@ Corrected here: in the earlier drawing the frames of the first two sets ran side
 
 Check: Venn diagram; 3 of 3 regions present and connected, 2 crossings.
 
-Same diagram up to deformation: Two circles.
+The same diagram, drawn differently: Two circles.
 
 Sources: [Edwards 1989](#edwards1989), [Bannier & Bodin 2017](#bannierbodin2017).
 
@@ -53,7 +53,7 @@ The three-circle diagram from Venn’s 1880 paper. Circles stop working after th
 
 Check: Venn diagram; 7 of 7 regions present and connected, 6 crossings.
 
-Same diagram up to deformation: Edwards, three sets, Rectangles, three sets.
+The same diagram, drawn differently: Edwards, three sets.
 
 Sources: [Venn 1880](#venn1880), [Edwards 1998](#edwards1998).
 
@@ -67,7 +67,7 @@ Corrected here: in the earlier drawing the frames of the first two sets ran side
 
 Check: Venn diagram; 7 of 7 regions present and connected, 6 crossings.
 
-Same diagram up to deformation: Three circles, Rectangles, three sets.
+The same diagram, drawn differently: Three circles.
 
 Sources: [Edwards 1989](#edwards1989), [Bannier & Bodin 2017](#bannierbodin2017).
 
@@ -81,8 +81,6 @@ Some borders run along each other. A strict Venn diagram may only have finitely 
 
 Check: all regions, shared borders; 7 of 7 regions present and connected.
 
-Same diagram up to deformation: Three circles, Edwards, three sets.
-
 Sources: [Anderson & Cleaver 1965](#andersoncleaver1965), [Bannier & Bodin 2017](#bannierbodin2017).
 
 ## 4 sets
@@ -92,7 +90,7 @@ Sources: [Anderson & Cleaver 1965](#andersoncleaver1965), [Bannier & Bodin 2017]
 | Four ellipses | Venn diagram | yes | no | yes | verified |
 | Edwards, four sets | Venn diagram | yes | no | yes | verified |
 | Rectangles, four sets | all regions, shared borders | n/a | no | yes | verified |
-| Four circles (Euler diagram) | not a Venn diagram: missing regions | no | no | n/a | not verified |
+| Four circles (Euler diagram) | not a Venn diagram: missing regions | no | yes | n/a | not verified |
 | Venn’s added curve, four sets | Venn diagram | yes | no | yes | verified |
 
 ### Four ellipses
@@ -103,7 +101,7 @@ For four terms Venn proposed “four equal ellipses”, the simplest figure he c
 
 Check: Venn diagram; 15 of 15 regions present and connected, 14 crossings.
 
-Same diagram up to deformation: Edwards, four sets, Rectangles, four sets, Venn’s added curve, four sets.
+The same diagram, drawn differently: Edwards, four sets, Venn’s added curve, four sets.
 
 Sources: [Venn 1880](#venn1880).
 
@@ -117,7 +115,7 @@ Corrected here: in the earlier drawing the frames of the first two sets ran side
 
 Check: Venn diagram; 15 of 15 regions present and connected, 14 crossings.
 
-Same diagram up to deformation: Four ellipses, Rectangles, four sets, Venn’s added curve, four sets.
+The same diagram, drawn differently: Four ellipses, Venn’s added curve, four sets.
 
 Sources: [Edwards 1989](#edwards1989), [Bannier & Bodin 2017](#bannierbodin2017).
 
@@ -125,13 +123,11 @@ Sources: [Edwards 1989](#edwards1989), [Bannier & Bodin 2017](#bannierbodin2017)
 
 `venn-4b-set-anderson`
 
-Drawn in the style of Daniel E. Anderson and Frank L. Cleaver (1965): which they call essentially the usual four-term diagram with rectangles instead of ellipses. Bannier and Bodin trace the four-rectangle figure back to Lewis Carroll.
+Drawn in the style of Daniel E. Anderson and Frank L. Cleaver (1965), who call it essentially the usual four-term diagram with rectangles instead of ellipses. Bannier and Bodin trace the four-rectangle figure back to Lewis Carroll.
 
 Some borders run along each other. A strict Venn diagram may only have finitely many crossing points, as Bannier and Bodin point out for this construction. A small shift of the curves would fix it.
 
 Check: all regions, shared borders; 15 of 15 regions present and connected.
-
-Same diagram up to deformation: Four ellipses, Edwards, four sets, Venn’s added curve, four sets.
 
 Sources: [Anderson & Cleaver 1965](#andersoncleaver1965), [Bannier & Bodin 2017](#bannierbodin2017).
 
@@ -155,7 +151,7 @@ Three circles and a fourth curve that runs through every region once. Venn descr
 
 Check: Venn diagram; 15 of 15 regions present and connected, 14 crossings.
 
-Same diagram up to deformation: Four ellipses, Edwards, four sets, Rectangles, four sets.
+The same diagram, drawn differently: Four ellipses, Edwards, four sets.
 
 Sources: [Venn 1880](#venn1880), [Grünbaum 1984](#grunbaum1984).
 
@@ -179,7 +175,7 @@ Branko Grünbaum showed in 1975 that five congruent ellipses can form a Venn dia
 
 Check: Venn diagram; 31 of 31 regions present and connected, 30 crossings.
 
-Same diagram up to deformation: Grünbaum’s five ellipses, Five wavy curves.
+The same diagram, drawn differently: Grünbaum’s five ellipses, Five wavy curves.
 
 Sources: [Grünbaum 1975](#grunbaum1975), [Edwards 1998](#edwards1998), [Ho 2021](#ho2021).
 
@@ -193,7 +189,7 @@ The ellipses in this drawing are placed by eye, so the picture is only nearly sy
 
 Check: Venn diagram; 31 of 31 regions present and connected, 30 crossings.
 
-Same diagram up to deformation: Symmetric five-set diagram, Five wavy curves.
+The same diagram, drawn differently: Symmetric five-set diagram, Five wavy curves.
 
 Sources: [Grünbaum 1975](#grunbaum1975), [Edwards 1998](#edwards1998).
 
@@ -241,7 +237,7 @@ Origin of this drawing not verified.
 
 Check: Venn diagram; 31 of 31 regions present and connected, 30 crossings.
 
-Same diagram up to deformation: Symmetric five-set diagram, Grünbaum’s five ellipses.
+The same diagram, drawn differently: Symmetric five-set diagram, Grünbaum’s five ellipses.
 
 Sources: [Grünbaum 1975](#grunbaum1975), [Dul 2026](#dul2026).
 
@@ -274,7 +270,7 @@ Origin not verified: the outline matches a figure on the web page of the SUMO so
 
 Check: Venn diagram; 63 of 63 regions present and connected, 62 crossings.
 
-Sources: [SUMO](#sumo), [Henderson 1963](#henderson1963).
+Sources: [SUMO](#sumo), [Henderson 1963](#henderson1963), [Wagon & Webb 2008](#wagonwebb2008).
 
 ### Edwards, six sets
 
@@ -340,7 +336,7 @@ Named after the capital of British Columbia. Edwards’ computer program found i
 
 Check: Venn diagram; 127 of 127 regions present and connected, 126 crossings.
 
-Same diagram up to deformation: Victoria, round drawing.
+The same diagram, drawn differently: Victoria, round drawing.
 
 Sources: [Edwards 1998](#edwards1998), [Ruskey & Weston 2005](#ruskeyweston), [Ho 2021](#ho2021).
 
@@ -352,7 +348,7 @@ Found by hand by A. W. F. Edwards at the University of Adelaide in November 1992
 
 Check: Venn diagram; 127 of 127 regions present and connected, 126 crossings.
 
-Same diagram up to deformation: Adelaide, deep-lobed drawing, Adelaide, round drawing.
+The same diagram, drawn differently: Adelaide, deep-lobed drawing (mirrored), Adelaide, round drawing (mirrored).
 
 Sources: [Edwards 1998](#edwards1998), [Ruskey & Weston 2005](#ruskeyweston), [Ho 2021](#ho2021).
 
@@ -364,7 +360,7 @@ Found by A. W. F. Edwards with a computer program that tried every order of the 
 
 Check: Venn diagram; 127 of 127 regions present and connected, 126 crossings.
 
-Same diagram up to deformation: Massey, round drawing.
+The same diagram, drawn differently: Massey, round drawing (mirrored).
 
 Sources: [Edwards 1998](#edwards1998), [Ho 2021](#ho2021).
 
@@ -376,7 +372,7 @@ Found by A. W. F. Edwards with the same program as Massey and Palmerston North, 
 
 Check: Venn diagram; 127 of 127 regions present and connected, 126 crossings.
 
-Same diagram up to deformation: Manawatu, round drawing.
+The same diagram, drawn differently: Manawatu, round drawing.
 
 Sources: [Edwards 1998](#edwards1998), [Ho 2021](#ho2021).
 
@@ -388,7 +384,7 @@ Found by A. W. F. Edwards with a computer program and named after the New Zealan
 
 Check: Venn diagram; 127 of 127 regions present and connected, 126 crossings.
 
-Same diagram up to deformation: Palmerston North, round drawing.
+The same diagram, drawn differently: Palmerston North, round drawing.
 
 Sources: [Edwards 1998](#edwards1998), [Ho 2021](#ho2021).
 
@@ -400,7 +396,7 @@ The second symmetric diagram that A. W. F. Edwards found by hand, in December 19
 
 Check: Venn diagram; 127 of 127 regions present and connected, 126 crossings.
 
-Same diagram up to deformation: Hamilton, round drawing.
+The same diagram, drawn differently: Hamilton, round drawing.
 
 Sources: [Edwards 1998](#edwards1998), [Ho 2021](#ho2021).
 
@@ -422,7 +418,7 @@ Sources: [Grünbaum 1992](#grunbaum1992), [Edwards 1998](#edwards1998), [Ruskey 
 
 A hand-drawn version of Edwards’ construction with a sixteen-toothed seventh curve.
 
-This drawing fails the check. The seventh curve misses the sixth one in many places, so 23 regions are cut into two or more pieces. The computed version next to it is correct.
+This drawing fails the check. The seventh curve misses the sixth one in many places, so at least 23 regions are cut into two or more pieces. The frames of the first two sets also run side by side along one edge, so their crossing points cannot be counted. The computed version is correct.
 
 Check: not a Venn diagram: split regions; 104 of 127 regions present and connected.
 
@@ -432,13 +428,13 @@ Sources: [Edwards 1989](#edwards1989).
 
 `venn-7c-set-adelaide`
 
-The Adelaide diagram with deeper lobes. The check confirms that it can be deformed into the Adelaide of Edwards.
+The Adelaide diagram with deeper lobes. The check confirms that it is a mirror image of the Adelaide of Edwards, up to deformation.
 
 The outline matches a figure on the web page of the SUMO software, which credits Edwards (Adelaidean, 1992) and Grünbaum (1992) but states no licence.
 
 Check: Venn diagram; 127 of 127 regions present and connected, 126 crossings.
 
-Same diagram up to deformation: Adelaide, Adelaide, round drawing.
+The same diagram, drawn differently: Adelaide (mirrored), Adelaide, round drawing.
 
 Sources: [Edwards 1998](#edwards1998), [SUMO](#sumo).
 
@@ -456,13 +452,13 @@ Sources: [Bannier & Bodin 2017](#bannierbodin2017).
 
 `venn-7e-set-adelaide`
 
-A rounder drawing of the Adelaide diagram from the SVG collection. The check confirms that it has exactly the structure of Adelaide. There are 23 simple monotone symmetric seven-set diagrams, and Adelaide is one of the six that also have polar symmetry.
+A rounder drawing of the Adelaide diagram from the SVG collection. The check confirms that it has exactly the structure of Adelaide, mirrored. There are 23 simple monotone symmetric seven-set diagrams, and Adelaide is one of the six that also have polar symmetry.
 
 The curves are traced, so the picture is only nearly symmetric. Who made the traced drawing is not recorded.
 
 Check: Venn diagram; 127 of 127 regions present and connected, 126 crossings.
 
-Same diagram up to deformation: Adelaide, Adelaide, deep-lobed drawing.
+The same diagram, drawn differently: Adelaide (mirrored), Adelaide, deep-lobed drawing.
 
 Sources: [Edwards 1998](#edwards1998), [Cao, Mamakani & Ruskey 2010](#cao2010), [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Dul 2026](#dul2026).
 
@@ -476,7 +472,7 @@ The curves are traced, so the picture is only nearly symmetric. Who made the tra
 
 Check: Venn diagram; 127 of 127 regions present and connected, 126 crossings.
 
-Same diagram up to deformation: Hamilton.
+The same diagram, drawn differently: Hamilton.
 
 Sources: [Edwards 1998](#edwards1998), [Cao, Mamakani & Ruskey 2010](#cao2010), [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Dul 2026](#dul2026).
 
@@ -490,7 +486,7 @@ The curves are traced, so the picture is only nearly symmetric. Who made the tra
 
 Check: Venn diagram; 127 of 127 regions present and connected, 126 crossings.
 
-Same diagram up to deformation: Manawatu.
+The same diagram, drawn differently: Manawatu.
 
 Sources: [Edwards 1998](#edwards1998), [Cao, Mamakani & Ruskey 2010](#cao2010), [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Dul 2026](#dul2026).
 
@@ -498,13 +494,13 @@ Sources: [Edwards 1998](#edwards1998), [Cao, Mamakani & Ruskey 2010](#cao2010), 
 
 `venn-7e-set-massey`
 
-A rounder drawing of the Massey diagram from the SVG collection. The check confirms that it has exactly the structure of Massey. There are 23 simple monotone symmetric seven-set diagrams, and Massey is one of the six that also have polar symmetry.
+A rounder drawing of the Massey diagram from the SVG collection. The check confirms that it has exactly the structure of Massey, mirrored. There are 23 simple monotone symmetric seven-set diagrams, and Massey is one of the six that also have polar symmetry.
 
 The curves are traced, so the picture is only nearly symmetric. Who made the traced drawing is not recorded.
 
 Check: Venn diagram; 127 of 127 regions present and connected, 126 crossings.
 
-Same diagram up to deformation: Massey.
+The same diagram, drawn differently: Massey (mirrored).
 
 Sources: [Edwards 1998](#edwards1998), [Cao, Mamakani & Ruskey 2010](#cao2010), [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Dul 2026](#dul2026).
 
@@ -518,7 +514,7 @@ The curves are traced, so the picture is only nearly symmetric. Who made the tra
 
 Check: Venn diagram; 127 of 127 regions present and connected, 126 crossings.
 
-Same diagram up to deformation: Palmerston North.
+The same diagram, drawn differently: Palmerston North.
 
 Sources: [Edwards 1998](#edwards1998), [Cao, Mamakani & Ruskey 2010](#cao2010), [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Dul 2026](#dul2026).
 
@@ -532,7 +528,7 @@ The curves are traced, so the picture is only nearly symmetric. Who made the tra
 
 Check: Venn diagram; 127 of 127 regions present and connected, 126 crossings.
 
-Same diagram up to deformation: Victoria.
+The same diagram, drawn differently: Victoria.
 
 Sources: [Edwards 1998](#edwards1998), [Cao, Mamakani & Ruskey 2010](#cao2010), [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Dul 2026](#dul2026).
 
@@ -552,7 +548,7 @@ Sources: [Edwards 1989](#edwards1989), [Csanády 2026](#csanady2026).
 
 | Diagram | Check | Simple | Symmetric drawing | Monotone | Origin |
 | --- | --- | --- | --- | --- | --- |
-| Eightfold flower | not a Venn diagram: split regions | no | no | n/a | not verified |
+| Eightfold flower | not a Venn diagram: split regions | no | yes | n/a | not verified |
 | Bannier and Bodin, eight sets | Venn diagram | yes | no | no | verified |
 | Edwards, eight sets (computed) | Venn diagram | yes | no | yes | construction verified, drawing not |
 
@@ -562,11 +558,11 @@ Sources: [Edwards 1989](#edwards1989), [Csanády 2026](#csanady2026).
 
 Eight identical curves, each turned by 45 degrees. All 255 combinations occur, but it cannot be a Venn diagram: a symmetric one exists only when the number of sets is prime, and eight is not. Henderson gave the reason in 1963, and Griggs, Killian and Savage proved in 2004 that every prime works.
 
-The check finds 25 regions that are split into two or more pieces. Origin not verified: the outline matches a figure on the web page of the SUMO software, which names no author, source or licence for it.
+The check finds at least 25 regions that are split into two or more pieces. Origin not verified: the outline matches a figure on the web page of the SUMO software, which names no author, source or licence for it.
 
 Check: not a Venn diagram: split regions; 230 of 255 regions present and connected, 285 crossings.
 
-Sources: [SUMO](#sumo), [Henderson 1963](#henderson1963), [Griggs, Killian & Savage 2004](#griggs2004).
+Sources: [SUMO](#sumo), [Henderson 1963](#henderson1963), [Wagon & Webb 2008](#wagonwebb2008), [Griggs, Killian & Savage 2004](#griggs2004).
 
 ### Bannier and Bodin, eight sets
 
@@ -602,10 +598,11 @@ Sources: [Edwards 1989](#edwards1989), [Csanády 2026](#csanady2026).
 - <a id="edwards1998"></a>Edwards, A. W. F. (1998). Seven-set Venn diagrams with rotational and polar symmetry. Combinatorics, Probability and Computing, 7, 149–152. <https://doi.org/10.1017/S0963548397003143>
 - <a id="griggs2004"></a>Griggs, J., Killian, C. E., & Savage, C. D. (2004). Venn diagrams and symmetric chain decompositions in the Boolean lattice. The Electronic Journal of Combinatorics, 11, R2. <https://doi.org/10.37236/1755>
 - <a id="ruskeyweston"></a>Ruskey, F., & Weston, M. (2005). Venn diagrams. The Electronic Journal of Combinatorics, Dynamic Survey DS5. <https://doi.org/10.37236/26>
-- <a id="cao2010"></a>Cao, T., Mamakani, K., & Ruskey, F. (2010). Symmetric monotone Venn diagrams with seven curves. Lecture Notes in Computer Science, 331–342. <https://doi.org/10.1007/978-3-642-13122-6_32>
+- <a id="cao2010"></a>Cao, T., Mamakani, K., & Ruskey, F. (2010). Symmetric monotone Venn diagrams with seven curves. In Fun with Algorithms (Lecture Notes in Computer Science 6099), 331–342. <https://doi.org/10.1007/978-3-642-13122-6_32>
 - <a id="mamakani2012"></a>Mamakani, K., Myrvold, W., & Ruskey, F. (2012). Generating simple convex Venn diagrams. Journal of Discrete Algorithms, 16, 270–286. <https://doi.org/10.1016/j.jda.2012.04.013>
 - <a id="bannierbodin2017"></a>Bannier, A., & Bodin, N. (2017). A new drawing for simple Venn diagrams based on algebraic construction. Journal of Computational Geometry, 8(1), 153–173. <https://doi.org/10.20382/jocg.v8i1a8>
 - <a id="csanady2026"></a>Csanády, B. (2026). A new perspective on drawing Venn diagrams for data visualization. arXiv:2601.06980. <https://arxiv.org/abs/2601.06980>
 - <a id="sumo"></a>SUMO software, German Cancer Research Center (DKFZ). Venn diagrams. Web page, no author or licence stated. <https://angiogenesis.dkfz.de/oncoexpress/software/sumo/venn.htm>
 - <a id="ho2021"></a>Ho, N. (2021). Venn 7: Symmetric 7-Venn diagrams as a musical interface. Software, MIT licence. <https://github.com/nhthn/venn7>
-- <a id="dul2026"></a>Dul, Z. (2026). React Venn Diagram Analyzer. Software and SVG models, MIT licence. <https://github.com/ZoliQua/React-Venn-Diagram-Analyser>
+- <a id="dul2026"></a>Dul, Z. (2026). Venn Diagram Lab (formerly React Venn Diagram Analyzer). Software and SVG models, MIT licence. <https://github.com/ZoliQua/Venn-Diagram-Lab>
+- <a id="wagonwebb2008"></a>Wagon, S., & Webb, P. (2008). Venn symmetry and prime numbers: a seductive proof revisited. The American Mathematical Monthly, 115, 645–648. <https://doi.org/10.1080/00029890.2008.11920574>

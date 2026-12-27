@@ -194,6 +194,41 @@ def isomorphic(edges_a, edges_b, n):
     return bool(_isomorphisms(edges_a, edges_b, n))
 
 
+def _neighbour_order(faces, edges, region):
+    """Regions around one region, in the order of its border."""
+    main = {m: pieces[0] for m, pieces in faces.items() if m and pieces}
+    ring = main[region].exterior
+    order = []
+    for a, b in edges:
+        if region in (a, b) and 0 not in (a, b):
+            other = b if a == region else a
+            border = shapely.line_merge(ring.intersection(main[other].exterior))
+            longest = max(shapely.get_parts(border), key=lambda g: g.length)
+            order.append((ring.project(longest.interpolate(0.5, normalized=True)), other))
+    clockwise = not ring.is_ccw
+    return [other for _, other in sorted(order, reverse=clockwise)]
+
+
+def mirrored(faces_a, edges_a, faces_b, edges_b, n):
+    """Is b a mirror image of a? False if b can be deformed into a directly.
+
+    Every relabeling is tried, because one diagram can have several. The border
+    of the innermost region is enough: if it runs the same way round, the
+    relabeled diagrams have the same orientation.
+    """
+    centre = (1 << n) - 1
+    order_a = _neighbour_order(faces_a, edges_a, centre)
+    order_b = _neighbour_order(faces_b, edges_b, centre)
+    if len(order_a) < 3:
+        return False
+    for perm in _isomorphisms(edges_a, edges_b, n, first_only=False):
+        moved = [_permute(m, perm) for m in order_a]
+        at = moved.index(order_b[0])
+        if moved[at:] + moved[:at] == order_b:
+            return False
+    return True
+
+
 def _curves_match(moved, curves):
     """Is the moved set of curves the same set, within the tolerance?"""
     worst = 0.0

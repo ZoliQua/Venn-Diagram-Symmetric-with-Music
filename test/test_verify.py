@@ -6,9 +6,9 @@ import pytest
 import shapely.affinity
 from shapely.geometry import Point, box
 
-from venn7.build_atlas import difference
+from venn7.build_atlas import difference, load_matrix_diagrams
 from venn7.edwards import edwards_curves
-from venn7.verify import isomorphic, verify
+from venn7.verify import isomorphic, mirrored, verify
 
 
 def circles(n, distance):
@@ -69,6 +69,15 @@ def test_isomorphism():
     bars = verify(circles(3, 25))[2]
     assert isomorphic(three, turned, 3)
     assert not isomorphic(three, bars, 3)
+
+
+def test_a_mirror_image_is_recognised():
+    curves = next(c for name, c, _ in load_matrix_diagrams() if name == "adelaide")
+    flipped = [shapely.affinity.scale(c, -1, 1, origin=(0, 0)) for c in curves]
+    (report, faces_a, a, _), (_, faces_b, b, _) = verify(curves), verify(flipped)
+    assert report["status"] == "venn"
+    assert not mirrored(faces_a, a, faces_a, a, 7)
+    assert isomorphic(a, b, 7) and mirrored(faces_a, a, faces_b, b, 7)
 
 
 def test_generated_files_may_differ_in_the_last_decimals_only():

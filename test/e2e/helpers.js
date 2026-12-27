@@ -15,6 +15,7 @@ export const test = base.extend({
         // Count the sounds that are really started.
         await page.addInitScript(() => {
             window.started = 0;
+            window.stopped = 0;
             const start = AudioScheduledSourceNode.prototype.start;
             for (const type of [AudioBufferSourceNode, OscillatorNode]) {
                 const own = Object.hasOwn(type.prototype, "start") ? type.prototype.start : start;
@@ -23,6 +24,11 @@ export const test = base.extend({
                     return own.apply(this, args);
                 };
             }
+            const stop = AudioScheduledSourceNode.prototype.stop;
+            AudioScheduledSourceNode.prototype.stop = function (...args) {
+                window.stopped++;
+                return stop.apply(this, args);
+            };
         });
         page.problems = problems;
         await use(page);
@@ -36,4 +42,5 @@ export async function open(page, query = "") {
 }
 
 export const started = (page) => page.evaluate(() => window.started);
+export const stopped = (page) => page.evaluate(() => window.stopped);
 export { expect };

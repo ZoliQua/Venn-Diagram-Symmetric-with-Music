@@ -23,6 +23,8 @@ export class Player {
     // created by the first call that comes from one.
     wake() {
         if (!this.context) {
+            // Otherwise the silent switch of an iPhone also mutes the page.
+            if (navigator.audioSession) navigator.audioSession.type = "playback";
             this.context = new AudioContext({ latencyHint: "interactive" });
             const limiter = new DynamicsCompressorNode(this.context, {
                 threshold: -8, knee: 6, ratio: 12, attack: 0.003, release: 0.2
@@ -44,11 +46,12 @@ export class Player {
     // Download the recordings; decoding needs no user action.
     async load(instrument) {
         if (instrument in SYNTHS) return;
-        const decoder = new OfflineAudioContext(1, 1, 48000);
+        let decoder;
         await Promise.all(
             [0, 2, 3, 5, 7, 8, 10].map((semitone) => {
                 const url = `sounds/${instrument}/note_${semitone}.mp3`;
                 if (!this.buffers.has(url)) {
+                    decoder ??= new OfflineAudioContext(1, 1, 48000);
                     const job = fetch(url)
                         .then((r) => {
                             if (!r.ok) throw new Error(`${url}: ${r.status}`);

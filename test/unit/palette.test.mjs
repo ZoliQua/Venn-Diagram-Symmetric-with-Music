@@ -25,6 +25,7 @@ test("text and controls are readable in every palette and mode", () => {
                     assert.ok(contrast(s.accent, ground) >= 4.5, `accent ${s.accent} on ${ground}`);
                     assert.ok(contrast(s.control, ground) >= 3, `control ${s.control} on ${ground}`);
                 }
+                for (const line of s.lines) assert.ok(contrast(line, s.page) >= 3, `line ${line} on ${s.page}`);
                 assert.equal(s.regions.length, n + 1);
                 assert.equal(s.sets.length, n);
             }

@@ -40,15 +40,17 @@ A web app that turns Venn diagrams into instruments. Every set is a note, every 
 
 A Venn diagram with *n* sets must show all 2<sup>n</sup> − 1 combinations, each as one connected region. `src/venn7/verify.py` computes the regions from the curves and counts them. It also counts the crossings, compares them with Euler's formula, and tests rotational symmetry, mirror axes, convexity, monotonicity and polar symmetry.
 
-38 of the 41 diagrams pass. In four of those (Anderson and Cleaver's rectangles) curves partly share a border. Three are not Venn diagrams, and the app says so instead of hiding them:
+34 of the 41 diagrams are Venn diagrams in the strict sense. In four more (Anderson and Cleaver's rectangles) every region is there in one piece, but curves partly share a border. Three are not Venn diagrams, and the app says so instead of hiding them:
 
 | Diagram | Result |
 | --- | --- |
 | Euler diagram with four circles | 13 of 15 regions exist |
-| Edwards, seven sets, drawn by hand | 23 of 127 regions fall into pieces |
-| Eight-petal flower | 25 of 255 regions fall into pieces |
+| Edwards, seven sets, drawn by hand | at least 23 of 127 regions fall into pieces |
+| Eight-petal flower | at least 25 of 255 regions fall into pieces |
 
-The third one cannot be repaired: a symmetric Venn diagram exists only for a prime number of sets ([Henderson 1963](https://doi.org/10.2307/2311865)).
+"At least", because pieces smaller than 0.05 square units of the 100 × 100 drawing are ignored as noise.
+
+The third one cannot be repaired: a symmetric Venn diagram exists only for a prime number of sets ([Henderson 1963](https://doi.org/10.2307/2311865), [Wagon and Webb 2008](https://doi.org/10.1080/00029890.2008.11920574)).
 
 ## Run it locally
 
@@ -104,3 +106,5 @@ The fork is developed by Zoltán Dul. See [CONTRIBUTORS.md](CONTRIBUTORS.md) and
 ## License
 
 [MIT](LICENSE). The fonts Instrument Sans and STIX Two Text are under the SIL Open Font License, see `app/fonts/`.
+
+The outlines of `venn-6-set`, `venn-8-set` and `venn-7c-set-adelaide` match figures on the web page of the SUMO software, which states no licence for them. Their rights are not clarified, so do not assume that the MIT licence covers these three outlines.

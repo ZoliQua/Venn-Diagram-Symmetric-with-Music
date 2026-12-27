@@ -31,7 +31,7 @@ export class Stage {
             return Number(target?.closest?.("[data-region]")?.dataset.region ?? 0);
         };
         svg.addEventListener("pointerdown", (event) => {
-            if (event.button !== 0) return;
+            if (event.button !== 0 || !event.isPrimary) return;
             const mask = maskAt(event);
             if (!mask) return;
             this.held = true;
@@ -39,12 +39,13 @@ export class Stage {
             onPress(mask);
         });
         svg.addEventListener("pointermove", (event) => {
+            if (!event.isPrimary) return;
             const mask = maskAt(event);
             if (mask === this.last) return;
             this.last = mask;
             // Sliding over the diagram with the button down plays each region.
+            if (event.pointerType === "mouse") onHover(mask);
             if (this.held && mask) onPress(mask);
-            else if (event.pointerType === "mouse") onHover(mask);
         });
         svg.addEventListener("pointerleave", () => {
             this.last = 0;
@@ -121,7 +122,7 @@ export class Stage {
     light({ region, sets, filter }) {
         this.lit = { region, sets, filter };
         const always = this.design === "wire" || this.design === "overprint";
-        const colours = this.scheme.sets;
+        const colours = this.scheme.lines;
         this.curves.forEach((node, i) => {
             const on = Boolean(sets & (1 << i));
             const visible = on || always;

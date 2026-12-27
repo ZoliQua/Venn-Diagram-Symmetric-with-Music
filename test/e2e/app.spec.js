@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
-import { expect, open, started, test } from "./helpers.js";
+import { expect, open, started, stopped, test } from "./helpers.js";
 
 const catalogue = JSON.parse(readFileSync(new URL("../../app/data/catalogue.json", import.meta.url)));
 
@@ -149,6 +149,7 @@ test("designs, palettes and labels change the picture and the link", async ({ pa
     await expect(page.locator("#stage text").first()).toHaveText(/^[01]{7}$/);
     await page.locator("#names input").first().fill("Cats");
     await expect(page.locator("#keys button").first()).toContainText("Cats");
+    await expect(page).toHaveURL(/names=Cats/);
     const url = page.url();
     await page.goto("./");
     await page.goto(url);
@@ -202,6 +203,110 @@ test("MIDI notes play regions", async ({ page }) => {
     await page.evaluate(() => window.midiInput.onmidimessage({ data: [0x90, 5, 100] }));
     await expect.poll(() => started(page)).toBe(2);
     await expect(page.locator("#readout")).toContainText("In A, C");
+    await page.evaluate(() => window.midiInput.onmidimessage({ data: [0x80, 5, 0] }));
+    await expect.poll(() => stopped(page)).toBe(2);
+});
+
+test("stop ends the sound, also when it is still loading", async ({ page }) => {
+    await open(page, "?d=venn-3-set&inst=bell");
+    await page.click("#play-all");
+    await expect.poll(() => started(page)).toBeGreaterThan(0);
+    await page.click("#play-all");
+    expect(await stopped(page)).toBeGreaterThan(0);
+
+    await page.route("**/sounds/reed/*", async (route) => {
+        await new Promise((resolve) => setTimeout(resolve, 600));
+        await route.continue();
+    });
+    await page.goto("?d=venn-3-set&inst=reed");
+    await page.waitForSelector("#stage [data-region]", { state: "attached" });
+    await page.click("#play-all");
+    await page.click("#play-all");
+    await page.waitForTimeout(1200);
+    expect(await started(page)).toBe(0);
+});
+
+test("fast switching ends at the last diagram asked for, without a leftover notice", async ({ page }) => {
+    await page.route("**/data/diagrams/*", async (route) => {
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        await route.continue();
+    });
+    await open(page);
+    for (let i = 0; i < 4; i++) await page.keyboard.press("ArrowRight");
+    await expect(page.locator("#name")).toHaveText(catalogue.diagrams[4].title.en);
+    await page.waitForTimeout(600);
+    await expect(page.locator("#notice")).toBeHidden();
+    await expect(page.locator("#name")).toHaveText(catalogue.diagrams[4].title.en);
+});
+
+test("the keyboard focus is never lost", async ({ page }) => {
+    await open(page, "?d=adelaide");
+    await page.evaluate(() => (window.sameDocument = true));
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#keys")).toBeFocused();
+    expect(await page.evaluate(() => window.sameDocument)).toBe(true);
+
+    await page.locator("#keys button").nth(2).focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(page.locator("#name")).toHaveText("Massey");
+    await expect(page.locator("#keys button").nth(2)).toBeFocused();
+
+    await page.locator("#raster").focus();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#raster-status")).toContainText("Same result");
+    await expect(page.locator("#raster")).toBeFocused();
+
+    await page.locator(".twins button").first().focus();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#panel-science h2")).toBeFocused();
+    await expect(page.locator("#panel-science h2")).toContainText("Massey, round");
+});
+
+test("a phrase survives a look at another diagram", async ({ page }) => {
+    await open(page, "?phrase=100-101-5&order=phrase");
+    await page.click("#tab-diagrams");
+    await page.click("#gallery [data-id=venn-2-set]");
+    await expect(page.locator("#name")).toHaveText("Two circles");
+    await page.click("#gallery [data-id=victoria]");
+    await expect(page.locator("#name")).toHaveText("Victoria");
+    await page.click("#tab-sound");
+    await expect(page.locator("#phrase-info")).toContainText("3 of 32");
+});
+
+test("the page stays usable when the browser refuses to change the address", async ({ page }) => {
+    await page.addInitScript(() => {
+        history.replaceState = () => { throw new DOMException("limit", "SecurityError"); };
+    });
+    await open(page);
+    await page.click("#next");
+    await expect(page.locator("#name")).toHaveText("Adelaide");
+});
+
+test("without data the page explains itself and help still opens", async ({ page }) => {
+    await page.route("**/catalogue.json", (route) => route.abort());
+    await page.goto("./");
+    await expect(page.locator("#notice")).toContainText("Try again");
+    await page.click("[data-lang=hu]");
+    await expect(page.locator("#notice")).not.toContainText("Try again");
+    await page.click("#help");
+    await expect(page.locator("#help-dialog")).toBeVisible();
+    page.problems.length = 0; // the blocked request is expected
+});
+
+test("sliding with the mouse plays and names each region", async ({ page }) => {
+    await open(page, "?d=venn-2-set");
+    const box = await page.locator("#stage").boundingBox();
+    const y = box.y + box.height / 2;
+    const middle = box.x + box.width / 2;
+    const reach = Math.min(box.width, box.height) * 0.3;
+    await page.mouse.move(middle - reach, y);
+    await page.mouse.down();
+    await page.mouse.move(middle + reach, y, { steps: 12 });
+    await page.mouse.up();
+    await page.waitForTimeout(1200);
+    await expect(page.locator("#readout")).toContainText(/In B\./);
+    expect(await started(page)).toBe(4);
 });
 
 for (const [name, query] of [["light", ""], ["dark", "?d=hamilton&label=sets&design=glass"], ["colour-blind safe", "?d=venn-8-set&pal=clear&mode=dark"]]) {

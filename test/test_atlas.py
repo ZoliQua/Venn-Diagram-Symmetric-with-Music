@@ -4,9 +4,10 @@ import json
 import pathlib
 
 import pytest
+from shapely.geometry import Point
 
 from venn7.bezier import BezierPath
-from venn7.build_atlas import build, main
+from venn7.build_atlas import POLYGONS, _parse_polygons, build, main
 
 ROOT = pathlib.Path(__file__).parent.parent
 NOT_VENN = {"venn-4e-set-euler": "euler", "venn-7a-set-edwards": "independent", "venn-8-set": "independent"}
@@ -29,6 +30,28 @@ def content():
 
 def test_generated_files_are_up_to_date():
     assert main(["--check"]) == 0
+
+
+def test_labels_are_inside_their_regions():
+    tested = 0
+    for path in (ROOT / "app/data/diagrams").glob("*.json"):
+        data = json.loads(path.read_text("utf-8"))
+        for region, spot in zip(data["regions"], data["spots"], strict=True):
+            if spot and POLYGONS.fullmatch(region):
+                x, y, radius = spot
+                circle = Point(x, y).buffer(radius * 0.95)
+                assert _parse_polygons(region).buffer(0.05).contains(circle), (path.stem, spot)
+                tested += 1
+    assert tested > 2000
+
+
+def test_redrawn_originals_are_the_diagrams_they_are_named_after():
+    catalogue = json.loads((ROOT / "app/data/catalogue.json").read_text("utf-8"))
+    twins = {e["id"]: {t["id"]: t["mirrored"] for t in e["twins"]} for e in catalogue["diagrams"]}
+    mirrored = {"adelaide", "massey"}
+    for name in POLAR_SYMMETRIC:
+        assert twins[f"venn-7e-set-{name.replace('_', '-')}"][name] is (name in mirrored), name
+    assert twins["venn-7c-set-adelaide"]["adelaide"] is True
 
 
 def test_every_model_has_a_check_and_a_description(checks, content):

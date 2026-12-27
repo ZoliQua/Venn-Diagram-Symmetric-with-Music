@@ -162,7 +162,7 @@ def has_turn_relabeling(edges, n):
 def build():
     """Return {relative path: text} for the data files, and the checks."""
     content = json.loads((ROOT / "content" / "diagrams.json").read_text("utf-8"))
-    files, checks, graphs, thumbs = {}, {}, {}, {}
+    files, checks, graphs, thumbs, checked_faces = {}, {}, {}, {}, {}
 
     for name, curves, given_regions in load_all():
         curves = [c.simplify(SIMPLIFY) if given_regions is None else c for c in curves]
@@ -171,7 +171,9 @@ def build():
         connected = report["status"] in ("venn", "shared")
         report["turnRelabeling"] = has_turn_relabeling(edges, n) if connected else None
         checks[name] = report
-        graphs[name] = (n, edges if connected else None)
+        # Region graphs only identify a diagram when no borders are shared.
+        graphs[name] = (n, edges if report["status"] == "venn" else None)
+        checked_faces[name] = faces
 
         regions, spots = [""], [None]
         for mask in range(1, 1 << n):
@@ -193,7 +195,8 @@ def build():
     for name, report in checks.items():
         n, edges = graphs[name]
         twins = [
-            other
+            {"id": other, "mirrored": venn7.verify.mirrored(
+                checked_faces[name], edges, checked_faces[other], other_edges, n)}
             for other, (m, other_edges) in graphs.items()
             if other != name and m == n and edges and other_edges
             and venn7.verify.isomorphic(edges, other_edges, n)
@@ -227,7 +230,8 @@ WORDS = {
         "origin": {"verified": "verified", "partial": "construction verified, drawing not",
                    "unverified": "not verified"},
         "yes": "yes", "no": "no", "na": "n/a",
-        "source": "Sources", "same": "Same diagram up to deformation", "refs": "References",
+        "source": "Sources", "same": "The same diagram, drawn differently", "mirrored": " (mirrored)",
+        "refs": "References",
         "checked": "Check",
         "line": "{c} of {e} regions present and connected",
         "crossings": "{x} crossings",
@@ -246,7 +250,7 @@ WORDS = {
         "origin": {"verified": "igazolt", "partial": "a szerkesztés igazolt, a rajz nem",
                    "unverified": "nem igazolt"},
         "yes": "igen", "no": "nem", "na": "nem értelmezett",
-        "source": "Források", "same": "Deformációtól eltekintve ugyanez a diagram",
+        "source": "Források", "same": "Ugyanez a diagram, másképp rajzolva", "mirrored": " (tükrözve)",
         "refs": "Irodalom", "checked": "Ellenőrzés",
         "line": "{e} tartományból {c} van meg és összefüggő",
         "crossings": "{x} metszéspont",
@@ -269,7 +273,7 @@ def atlas_page(entries, references, language):
             c = e["check"]
             lines.append(
                 f"| {e['title'][language]} | {w['status'][c['status']]} | {flag(c['simple'])} | "
-                f"{flag(c['symmetric'])} | {flag(c['monotone'])} | {w['origin'][e['origin']]} |"
+                f"{flag(c['rotation'] == c['n'])} | {flag(c['monotone'])} | {w['origin'][e['origin']]} |"
             )
         lines.append("")
         for e in group:
@@ -282,7 +286,8 @@ def atlas_page(entries, references, language):
                 facts += ", " + w["crossings"].format(x=c["crossings"])
             lines += [f"{w['checked']}: {w['status'][c['status']]}; {facts}.", ""]
             if e["twins"]:
-                lines += [f"{w['same']}: {', '.join(titles[t] for t in e['twins'])}.", ""]
+                same = [titles[t["id"]] + (w["mirrored"] if t["mirrored"] else "") for t in e["twins"]]
+                lines += [f"{w['same']}: {', '.join(same)}.", ""]
             if e["refs"]:
                 cited = ", ".join(f"[{references[r]['short']}](#{r})" for r in e["refs"])
                 lines += [f"{w['source']}: {cited}.", ""]
@@ -320,7 +325,7 @@ def same_path(a, b, tolerance):
         return False
     a, b = _parse_polygons(a), _parse_polygons(b)
     # What is left of the difference after shrinking it is wider than allowed.
-    return a.symmetric_difference(b).buffer(-tolerance).is_empty
+    return a.symmetric_difference(b).buffer(-tolerance / 2).is_empty
 
 
 def difference(a, b, key="", place=""):
@@ -341,8 +346,10 @@ def difference(a, b, key="", place=""):
         parts = [(x, y, key, f"{place}[{i}]") for i, (x, y) in enumerate(zip(a, b, strict=True))]
     else:
         if isinstance(a, float) or isinstance(b, float):
-            # The largest circle in a region can have several equally good places.
-            same = abs(a - b) <= (1.0 if key == "spots" else TOLERANCE)
+            # The largest circle in a region can have several equally good
+            # places, so only its radius is compared.
+            centre = key == "spots" and place.endswith(("[0]", "[1]"))
+            same = centre or abs(a - b) <= TOLERANCE
         elif key in ("curves", "regions", "thumb") and isinstance(a, str):
             same = a == b or same_path(a, b, 2 * THUMB_SIMPLIFY if key == "thumb" else TOLERANCE)
         else:
@@ -365,6 +372,9 @@ def main(argv):
     files, checks = build()
     if "--check" in argv:
         stale = {p: reason for p, text in files.items() if (reason := outdated(ROOT / p, text))}
+        for path in (ROOT / "app/data").rglob("*.json"):
+            if (name := path.relative_to(ROOT).as_posix()) not in files:
+                stale[name] = "not generated any more"
         if stale:
             print("Stale generated files, run python -m venn7.build_atlas:")
             print("\n".join(f"  {p}  {reason}" for p, reason in stale.items()))

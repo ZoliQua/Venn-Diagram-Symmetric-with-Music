@@ -8,6 +8,8 @@ export function svgText(svg, { title, credit, page }) {
     copy.setAttribute("xmlns", "http://www.w3.org/2000/svg");
     copy.setAttribute("width", "1600");
     copy.setAttribute("height", "1600");
+    // The web font is not part of the file, so name fonts that most systems have.
+    copy.querySelectorAll("[font-family]").forEach((node) => node.setAttribute("font-family", "Helvetica, Arial, sans-serif"));
     copy.querySelectorAll("[data-region]").forEach((node) => node.removeAttribute("data-region"));
     copy.querySelectorAll('path[d=""], path[stroke-opacity="0"]').forEach((node) => node.remove());
     const body = new XMLSerializer().serializeToString(copy);

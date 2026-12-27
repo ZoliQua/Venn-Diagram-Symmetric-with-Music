@@ -19,7 +19,7 @@ A két egymásba metsző kör szokásos ábrája. John Venn 1880-ban ebből indu
 
 Ellenőrzés: Venn-diagram; 3 tartományból 3 van meg és összefüggő, 2 metszéspont.
 
-Deformációtól eltekintve ugyanez a diagram: Edwards, két halmaz.
+Ugyanez a diagram, másképp rajzolva: Edwards, két halmaz.
 
 Források: [Venn 1880](#venn1880).
 
@@ -33,7 +33,7 @@ Itt javítva: a korábbi rajzon az első két halmaz kerete egymás mellett futo
 
 Ellenőrzés: Venn-diagram; 3 tartományból 3 van meg és összefüggő, 2 metszéspont.
 
-Deformációtól eltekintve ugyanez a diagram: Két kör.
+Ugyanez a diagram, másképp rajzolva: Két kör.
 
 Források: [Edwards 1989](#edwards1989), [Bannier & Bodin 2017](#bannierbodin2017).
 
@@ -53,7 +53,7 @@ Venn 1880-as cikkének háromkörös ábrája. Három halmaz fölött a körök 
 
 Ellenőrzés: Venn-diagram; 7 tartományból 7 van meg és összefüggő, 6 metszéspont.
 
-Deformációtól eltekintve ugyanez a diagram: Edwards, három halmaz, Téglalapok, három halmaz.
+Ugyanez a diagram, másképp rajzolva: Edwards, három halmaz.
 
 Források: [Venn 1880](#venn1880), [Edwards 1998](#edwards1998).
 
@@ -67,7 +67,7 @@ Itt javítva: a korábbi rajzon az első két halmaz kerete egymás mellett futo
 
 Ellenőrzés: Venn-diagram; 7 tartományból 7 van meg és összefüggő, 6 metszéspont.
 
-Deformációtól eltekintve ugyanez a diagram: Három kör, Téglalapok, három halmaz.
+Ugyanez a diagram, másképp rajzolva: Három kör.
 
 Források: [Edwards 1989](#edwards1989), [Bannier & Bodin 2017](#bannierbodin2017).
 
@@ -81,8 +81,6 @@ Egyes határok egymáson futnak. A szigorú definíció szerint egy Venn-diagram
 
 Ellenőrzés: minden tartomány megvan, közös határokkal; 7 tartományból 7 van meg és összefüggő.
 
-Deformációtól eltekintve ugyanez a diagram: Három kör, Edwards, három halmaz.
-
 Források: [Anderson & Cleaver 1965](#andersoncleaver1965), [Bannier & Bodin 2017](#bannierbodin2017).
 
 ## 4 halmaz
@@ -92,7 +90,7 @@ Források: [Anderson & Cleaver 1965](#andersoncleaver1965), [Bannier & Bodin 201
 | Négy ellipszis | Venn-diagram | igen | nem | igen | igazolt |
 | Edwards, négy halmaz | Venn-diagram | igen | nem | igen | igazolt |
 | Téglalapok, négy halmaz | minden tartomány megvan, közös határokkal | nem értelmezett | nem | igen | igazolt |
-| Négy kör (Euler-diagram) | nem Venn-diagram: hiányzó tartományok | nem | nem | nem értelmezett | nem igazolt |
+| Négy kör (Euler-diagram) | nem Venn-diagram: hiányzó tartományok | nem | igen | nem értelmezett | nem igazolt |
 | Venn hozzáadott görbéje, négy halmaz | Venn-diagram | igen | nem | igen | igazolt |
 
 ### Négy ellipszis
@@ -103,7 +101,7 @@ Négy fogalomhoz Venn „négy egyenlő ellipszist” javasolt, mint a legegysze
 
 Ellenőrzés: Venn-diagram; 15 tartományból 15 van meg és összefüggő, 14 metszéspont.
 
-Deformációtól eltekintve ugyanez a diagram: Edwards, négy halmaz, Téglalapok, négy halmaz, Venn hozzáadott görbéje, négy halmaz.
+Ugyanez a diagram, másképp rajzolva: Edwards, négy halmaz, Venn hozzáadott görbéje, négy halmaz.
 
 Források: [Venn 1880](#venn1880).
 
@@ -117,7 +115,7 @@ Itt javítva: a korábbi rajzon az első két halmaz kerete egymás mellett futo
 
 Ellenőrzés: Venn-diagram; 15 tartományból 15 van meg és összefüggő, 14 metszéspont.
 
-Deformációtól eltekintve ugyanez a diagram: Négy ellipszis, Téglalapok, négy halmaz, Venn hozzáadott görbéje, négy halmaz.
+Ugyanez a diagram, másképp rajzolva: Négy ellipszis, Venn hozzáadott görbéje, négy halmaz.
 
 Források: [Edwards 1989](#edwards1989), [Bannier & Bodin 2017](#bannierbodin2017).
 
@@ -125,13 +123,11 @@ Források: [Edwards 1989](#edwards1989), [Bannier & Bodin 2017](#bannierbodin201
 
 `venn-4b-set-anderson`
 
-Daniel E. Anderson és Frank L. Cleaver (1965) stílusában: amelyről azt írják, hogy lényegében a megszokott négyes diagram, ellipszisek helyett téglalapokkal. A négytéglalapos ábrát Bannier és Bodin Lewis Carrollig vezeti vissza.
+Daniel E. Anderson és Frank L. Cleaver (1965) stílusában, akik azt írják róla, hogy lényegében a megszokott négyes diagram, ellipszisek helyett téglalapokkal. A négytéglalapos ábrát Bannier és Bodin Lewis Carrollig vezeti vissza.
 
 Egyes határok egymáson futnak. A szigorú definíció szerint egy Venn-diagramnak csak véges sok metszéspontja lehet; erre ennél a szerkesztésnél Bannier és Bodin is felhívja a figyelmet. A görbék kis eltolása megoldaná.
 
 Ellenőrzés: minden tartomány megvan, közös határokkal; 15 tartományból 15 van meg és összefüggő.
-
-Deformációtól eltekintve ugyanez a diagram: Négy ellipszis, Edwards, négy halmaz, Venn hozzáadott görbéje, négy halmaz.
 
 Források: [Anderson & Cleaver 1965](#andersoncleaver1965), [Bannier & Bodin 2017](#bannierbodin2017).
 
@@ -155,7 +151,7 @@ Három kör és egy negyedik görbe, amely minden tartományon egyszer halad át
 
 Ellenőrzés: Venn-diagram; 15 tartományból 15 van meg és összefüggő, 14 metszéspont.
 
-Deformációtól eltekintve ugyanez a diagram: Négy ellipszis, Edwards, négy halmaz, Téglalapok, négy halmaz.
+Ugyanez a diagram, másképp rajzolva: Négy ellipszis, Edwards, négy halmaz.
 
 Források: [Venn 1880](#venn1880), [Grünbaum 1984](#grunbaum1984).
 
@@ -179,7 +175,7 @@ Branko Grünbaum 1975-ben mutatta meg, hogy öt egybevágó ellipszis ötszörö
 
 Ellenőrzés: Venn-diagram; 31 tartományból 31 van meg és összefüggő, 30 metszéspont.
 
-Deformációtól eltekintve ugyanez a diagram: Grünbaum öt ellipszise, Öt hullámos görbe.
+Ugyanez a diagram, másképp rajzolva: Grünbaum öt ellipszise, Öt hullámos görbe.
 
 Források: [Grünbaum 1975](#grunbaum1975), [Edwards 1998](#edwards1998), [Ho 2021](#ho2021).
 
@@ -193,7 +189,7 @@ Ezen a rajzon az ellipszisek szemre vannak elhelyezve, ezért a kép csak közel
 
 Ellenőrzés: Venn-diagram; 31 tartományból 31 van meg és összefüggő, 30 metszéspont.
 
-Deformációtól eltekintve ugyanez a diagram: Szimmetrikus ötös diagram, Öt hullámos görbe.
+Ugyanez a diagram, másképp rajzolva: Szimmetrikus ötös diagram, Öt hullámos görbe.
 
 Források: [Grünbaum 1975](#grunbaum1975), [Edwards 1998](#edwards1998).
 
@@ -241,7 +237,7 @@ Ennek a rajznak az eredete nem igazolt.
 
 Ellenőrzés: Venn-diagram; 31 tartományból 31 van meg és összefüggő, 30 metszéspont.
 
-Deformációtól eltekintve ugyanez a diagram: Szimmetrikus ötös diagram, Grünbaum öt ellipszise.
+Ugyanez a diagram, másképp rajzolva: Szimmetrikus ötös diagram, Grünbaum öt ellipszise.
 
 Források: [Grünbaum 1975](#grunbaum1975), [Dul 2026](#dul2026).
 
@@ -274,7 +270,7 @@ Az eredet nem igazolt: a körvonal megegyezik a SUMO program weboldalának egyik
 
 Ellenőrzés: Venn-diagram; 63 tartományból 63 van meg és összefüggő, 62 metszéspont.
 
-Források: [SUMO](#sumo), [Henderson 1963](#henderson1963).
+Források: [SUMO](#sumo), [Henderson 1963](#henderson1963), [Wagon & Webb 2008](#wagonwebb2008).
 
 ### Edwards, hat halmaz
 
@@ -340,7 +336,7 @@ Brit Columbia fővárosáról kapta a nevét. Edwards számítógépes programja
 
 Ellenőrzés: Venn-diagram; 127 tartományból 127 van meg és összefüggő, 126 metszéspont.
 
-Deformációtól eltekintve ugyanez a diagram: Victoria, kerek rajz.
+Ugyanez a diagram, másképp rajzolva: Victoria, kerek rajz.
 
 Források: [Edwards 1998](#edwards1998), [Ruskey & Weston 2005](#ruskeyweston), [Ho 2021](#ho2021).
 
@@ -352,7 +348,7 @@ A. W. F. Edwards találta meg kézi kereséssel az Adelaide-i Egyetemen 1992 nov
 
 Ellenőrzés: Venn-diagram; 127 tartományból 127 van meg és összefüggő, 126 metszéspont.
 
-Deformációtól eltekintve ugyanez a diagram: Adelaide, mély karéjú rajz, Adelaide, kerek rajz.
+Ugyanez a diagram, másképp rajzolva: Adelaide, mély karéjú rajz (tükrözve), Adelaide, kerek rajz (tükrözve).
 
 Források: [Edwards 1998](#edwards1998), [Ruskey & Weston 2005](#ruskeyweston), [Ho 2021](#ho2021).
 
@@ -364,7 +360,7 @@ A. W. F. Edwards találta meg egy számítógépes programmal, amely a metszésp
 
 Ellenőrzés: Venn-diagram; 127 tartományból 127 van meg és összefüggő, 126 metszéspont.
 
-Deformációtól eltekintve ugyanez a diagram: Massey, kerek rajz.
+Ugyanez a diagram, másképp rajzolva: Massey, kerek rajz (tükrözve).
 
 Források: [Edwards 1998](#edwards1998), [Ho 2021](#ho2021).
 
@@ -376,7 +372,7 @@ A. W. F. Edwards találta meg ugyanazzal a programmal, mint a Masseyt és a Palm
 
 Ellenőrzés: Venn-diagram; 127 tartományból 127 van meg és összefüggő, 126 metszéspont.
 
-Deformációtól eltekintve ugyanez a diagram: Manawatu, kerek rajz.
+Ugyanez a diagram, másképp rajzolva: Manawatu, kerek rajz.
 
 Források: [Edwards 1998](#edwards1998), [Ho 2021](#ho2021).
 
@@ -388,7 +384,7 @@ A. W. F. Edwards találta meg számítógépes programmal; arról az új-zéland
 
 Ellenőrzés: Venn-diagram; 127 tartományból 127 van meg és összefüggő, 126 metszéspont.
 
-Deformációtól eltekintve ugyanez a diagram: Palmerston North, kerek rajz.
+Ugyanez a diagram, másképp rajzolva: Palmerston North, kerek rajz.
 
 Források: [Edwards 1998](#edwards1998), [Ho 2021](#ho2021).
 
@@ -400,7 +396,7 @@ A második szimmetrikus diagram, amelyet A. W. F. Edwards kézzel talált, 1992 
 
 Ellenőrzés: Venn-diagram; 127 tartományból 127 van meg és összefüggő, 126 metszéspont.
 
-Deformációtól eltekintve ugyanez a diagram: Hamilton, kerek rajz.
+Ugyanez a diagram, másképp rajzolva: Hamilton, kerek rajz.
 
 Források: [Edwards 1998](#edwards1998), [Ho 2021](#ho2021).
 
@@ -422,7 +418,7 @@ Források: [Grünbaum 1992](#grunbaum1992), [Edwards 1998](#edwards1998), [Ruske
 
 Edwards szerkesztésének kézzel rajzolt változata, tizenhat fogú hetedik görbével.
 
-Ez a rajz nem megy át az ellenőrzésen. A hetedik görbe sok helyen elkerüli a hatodikat, ezért 23 tartomány két vagy több darabra esik. A mellette lévő számított változat helyes.
+Ez a rajz nem megy át az ellenőrzésen. A hetedik görbe sok helyen elkerüli a hatodikat, ezért legalább 23 tartomány két vagy több darabra esik. Az első két halmaz kerete egy szakaszon egymás mellett fut, ezért a metszéspontok nem számolhatók meg. A számított változat helyes.
 
 Ellenőrzés: nem Venn-diagram: szétesett tartományok; 127 tartományból 104 van meg és összefüggő.
 
@@ -432,13 +428,13 @@ Források: [Edwards 1989](#edwards1989).
 
 `venn-7c-set-adelaide`
 
-Az Adelaide diagram mélyebb karéjokkal. Az ellenőrzés igazolja, hogy Edwards Adelaide diagramjává deformálható.
+Az Adelaide diagram mélyebb karéjokkal. Az ellenőrzés igazolja, hogy deformációtól eltekintve Edwards Adelaide diagramjának tükörképe.
 
 A körvonal megegyezik a SUMO program weboldalának egyik ábrájával; az oldal Edwardsra (Adelaidean, 1992) és Grünbaumra (1992) hivatkozik, de licencet nem ad meg.
 
 Ellenőrzés: Venn-diagram; 127 tartományból 127 van meg és összefüggő, 126 metszéspont.
 
-Deformációtól eltekintve ugyanez a diagram: Adelaide, Adelaide, kerek rajz.
+Ugyanez a diagram, másképp rajzolva: Adelaide (tükrözve), Adelaide, kerek rajz.
 
 Források: [Edwards 1998](#edwards1998), [SUMO](#sumo).
 
@@ -456,13 +452,13 @@ Források: [Bannier & Bodin 2017](#bannierbodin2017).
 
 `venn-7e-set-adelaide`
 
-A Adelaide diagram kerekebb rajza az SVG-gyűjteményből. Az ellenőrzés igazolja, hogy szerkezete pontosan a Adelaide diagramé. Összesen 23 egyszerű, monoton, szimmetrikus hetes diagram létezik; a Adelaide egyike annak a hatnak, amely poláris szimmetriájú is.
+Az Adelaide diagram kerekebb rajza az SVG-gyűjteményből. Az ellenőrzés igazolja, hogy szerkezete pontosan az Adelaide diagramé, tükrözve. Összesen 23 egyszerű, monoton, szimmetrikus hetes diagram létezik; az Adelaide egyike annak a hatnak, amely poláris szimmetriájú is.
 
 A görbék átrajzoltak, ezért a kép csak közelítőleg szimmetrikus. Az átrajzolt ábra készítője nincs feljegyezve.
 
 Ellenőrzés: Venn-diagram; 127 tartományból 127 van meg és összefüggő, 126 metszéspont.
 
-Deformációtól eltekintve ugyanez a diagram: Adelaide, Adelaide, mély karéjú rajz.
+Ugyanez a diagram, másképp rajzolva: Adelaide (tükrözve), Adelaide, mély karéjú rajz.
 
 Források: [Edwards 1998](#edwards1998), [Cao, Mamakani & Ruskey 2010](#cao2010), [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Dul 2026](#dul2026).
 
@@ -476,7 +472,7 @@ A görbék átrajzoltak, ezért a kép csak közelítőleg szimmetrikus. Az átr
 
 Ellenőrzés: Venn-diagram; 127 tartományból 127 van meg és összefüggő, 126 metszéspont.
 
-Deformációtól eltekintve ugyanez a diagram: Hamilton.
+Ugyanez a diagram, másképp rajzolva: Hamilton.
 
 Források: [Edwards 1998](#edwards1998), [Cao, Mamakani & Ruskey 2010](#cao2010), [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Dul 2026](#dul2026).
 
@@ -490,7 +486,7 @@ A görbék átrajzoltak, ezért a kép csak közelítőleg szimmetrikus. Az átr
 
 Ellenőrzés: Venn-diagram; 127 tartományból 127 van meg és összefüggő, 126 metszéspont.
 
-Deformációtól eltekintve ugyanez a diagram: Manawatu.
+Ugyanez a diagram, másképp rajzolva: Manawatu.
 
 Források: [Edwards 1998](#edwards1998), [Cao, Mamakani & Ruskey 2010](#cao2010), [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Dul 2026](#dul2026).
 
@@ -498,13 +494,13 @@ Források: [Edwards 1998](#edwards1998), [Cao, Mamakani & Ruskey 2010](#cao2010)
 
 `venn-7e-set-massey`
 
-A Massey diagram kerekebb rajza az SVG-gyűjteményből. Az ellenőrzés igazolja, hogy szerkezete pontosan a Massey diagramé. Összesen 23 egyszerű, monoton, szimmetrikus hetes diagram létezik; a Massey egyike annak a hatnak, amely poláris szimmetriájú is.
+A Massey diagram kerekebb rajza az SVG-gyűjteményből. Az ellenőrzés igazolja, hogy szerkezete pontosan a Massey diagramé, tükrözve. Összesen 23 egyszerű, monoton, szimmetrikus hetes diagram létezik; a Massey egyike annak a hatnak, amely poláris szimmetriájú is.
 
 A görbék átrajzoltak, ezért a kép csak közelítőleg szimmetrikus. Az átrajzolt ábra készítője nincs feljegyezve.
 
 Ellenőrzés: Venn-diagram; 127 tartományból 127 van meg és összefüggő, 126 metszéspont.
 
-Deformációtól eltekintve ugyanez a diagram: Massey.
+Ugyanez a diagram, másképp rajzolva: Massey (tükrözve).
 
 Források: [Edwards 1998](#edwards1998), [Cao, Mamakani & Ruskey 2010](#cao2010), [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Dul 2026](#dul2026).
 
@@ -518,7 +514,7 @@ A görbék átrajzoltak, ezért a kép csak közelítőleg szimmetrikus. Az átr
 
 Ellenőrzés: Venn-diagram; 127 tartományból 127 van meg és összefüggő, 126 metszéspont.
 
-Deformációtól eltekintve ugyanez a diagram: Palmerston North.
+Ugyanez a diagram, másképp rajzolva: Palmerston North.
 
 Források: [Edwards 1998](#edwards1998), [Cao, Mamakani & Ruskey 2010](#cao2010), [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Dul 2026](#dul2026).
 
@@ -532,7 +528,7 @@ A görbék átrajzoltak, ezért a kép csak közelítőleg szimmetrikus. Az átr
 
 Ellenőrzés: Venn-diagram; 127 tartományból 127 van meg és összefüggő, 126 metszéspont.
 
-Deformációtól eltekintve ugyanez a diagram: Victoria.
+Ugyanez a diagram, másképp rajzolva: Victoria.
 
 Források: [Edwards 1998](#edwards1998), [Cao, Mamakani & Ruskey 2010](#cao2010), [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Dul 2026](#dul2026).
 
@@ -552,7 +548,7 @@ Források: [Edwards 1989](#edwards1989), [Csanády 2026](#csanady2026).
 
 | Diagram | Ellenőrzés | Egyszerű | Szimmetrikus rajz | Monoton | Eredet |
 | --- | --- | --- | --- | --- | --- |
-| Nyolcszirmú virág | nem Venn-diagram: szétesett tartományok | nem | nem | nem értelmezett | nem igazolt |
+| Nyolcszirmú virág | nem Venn-diagram: szétesett tartományok | nem | igen | nem értelmezett | nem igazolt |
 | Bannier és Bodin, nyolc halmaz | Venn-diagram | igen | nem | nem | igazolt |
 | Edwards, nyolc halmaz (számított) | Venn-diagram | igen | nem | igen | a szerkesztés igazolt, a rajz nem |
 
@@ -562,11 +558,11 @@ Források: [Edwards 1989](#edwards1989), [Csanády 2026](#csanady2026).
 
 Nyolc egyforma görbe, egyenként 45 fokkal elforgatva. Mind a 255 kombináció előfordul, de Venn-diagram nem lehet: szimmetrikus csak prím számú halmazra létezik, és a nyolc nem prím. Az okot Henderson adta meg 1963-ban; Griggs, Killian és Savage 2004-ben bizonyította, hogy minden prímre létezik.
 
-Az ellenőrzés 25 olyan tartományt talál, amely két vagy több darabból áll. Az eredet nem igazolt: a körvonal megegyezik a SUMO program weboldalának egyik ábrájával, amelyhez az oldal sem szerzőt, sem forrást, sem licencet nem ad meg.
+Az ellenőrzés legalább 25 olyan tartományt talál, amely két vagy több darabból áll. Az eredet nem igazolt: a körvonal megegyezik a SUMO program weboldalának egyik ábrájával, amelyhez az oldal sem szerzőt, sem forrást, sem licencet nem ad meg.
 
 Ellenőrzés: nem Venn-diagram: szétesett tartományok; 255 tartományból 230 van meg és összefüggő, 285 metszéspont.
 
-Források: [SUMO](#sumo), [Henderson 1963](#henderson1963), [Griggs, Killian & Savage 2004](#griggs2004).
+Források: [SUMO](#sumo), [Henderson 1963](#henderson1963), [Wagon & Webb 2008](#wagonwebb2008), [Griggs, Killian & Savage 2004](#griggs2004).
 
 ### Bannier és Bodin, nyolc halmaz
 
@@ -602,10 +598,11 @@ Források: [Edwards 1989](#edwards1989), [Csanády 2026](#csanady2026).
 - <a id="edwards1998"></a>Edwards, A. W. F. (1998). Seven-set Venn diagrams with rotational and polar symmetry. Combinatorics, Probability and Computing, 7, 149–152. <https://doi.org/10.1017/S0963548397003143>
 - <a id="griggs2004"></a>Griggs, J., Killian, C. E., & Savage, C. D. (2004). Venn diagrams and symmetric chain decompositions in the Boolean lattice. The Electronic Journal of Combinatorics, 11, R2. <https://doi.org/10.37236/1755>
 - <a id="ruskeyweston"></a>Ruskey, F., & Weston, M. (2005). Venn diagrams. The Electronic Journal of Combinatorics, Dynamic Survey DS5. <https://doi.org/10.37236/26>
-- <a id="cao2010"></a>Cao, T., Mamakani, K., & Ruskey, F. (2010). Symmetric monotone Venn diagrams with seven curves. Lecture Notes in Computer Science, 331–342. <https://doi.org/10.1007/978-3-642-13122-6_32>
+- <a id="cao2010"></a>Cao, T., Mamakani, K., & Ruskey, F. (2010). Symmetric monotone Venn diagrams with seven curves. In Fun with Algorithms (Lecture Notes in Computer Science 6099), 331–342. <https://doi.org/10.1007/978-3-642-13122-6_32>
 - <a id="mamakani2012"></a>Mamakani, K., Myrvold, W., & Ruskey, F. (2012). Generating simple convex Venn diagrams. Journal of Discrete Algorithms, 16, 270–286. <https://doi.org/10.1016/j.jda.2012.04.013>
 - <a id="bannierbodin2017"></a>Bannier, A., & Bodin, N. (2017). A new drawing for simple Venn diagrams based on algebraic construction. Journal of Computational Geometry, 8(1), 153–173. <https://doi.org/10.20382/jocg.v8i1a8>
 - <a id="csanady2026"></a>Csanády, B. (2026). A new perspective on drawing Venn diagrams for data visualization. arXiv:2601.06980. <https://arxiv.org/abs/2601.06980>
 - <a id="sumo"></a>SUMO software, German Cancer Research Center (DKFZ). Venn diagrams. Web page, no author or licence stated. <https://angiogenesis.dkfz.de/oncoexpress/software/sumo/venn.htm>
 - <a id="ho2021"></a>Ho, N. (2021). Venn 7: Symmetric 7-Venn diagrams as a musical interface. Software, MIT licence. <https://github.com/nhthn/venn7>
-- <a id="dul2026"></a>Dul, Z. (2026). React Venn Diagram Analyzer. Software and SVG models, MIT licence. <https://github.com/ZoliQua/React-Venn-Diagram-Analyser>
+- <a id="dul2026"></a>Dul, Z. (2026). Venn Diagram Lab (formerly React Venn Diagram Analyzer). Software and SVG models, MIT licence. <https://github.com/ZoliQua/Venn-Diagram-Lab>
+- <a id="wagonwebb2008"></a>Wagon, S., & Webb, P. (2008). Venn symmetry and prime numbers: a seductive proof revisited. The American Mathematical Monthly, 115, 645–648. <https://doi.org/10.1080/00029890.2008.11920574>

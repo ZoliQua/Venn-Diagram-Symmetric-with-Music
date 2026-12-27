@@ -40,15 +40,17 @@ Webalkalmazás, amely hangszert csinál a Venn-diagramokból. Minden halmaz egy 
 
 Egy *n* halmazos Venn-diagramnak mind a 2<sup>n</sup> − 1 kombinációt tartalmaznia kell, mindegyiket egyetlen összefüggő tartományként. A `src/venn7/verify.py` a görbékből kiszámítja és megszámolja a tartományokat. Megszámolja a metszéspontokat is, összeveti őket az Euler-képlettel, és megvizsgálja a forgásszimmetriát, a tükörtengelyeket, a konvexitást, a monotonitást és a poláris szimmetriát.
 
-A 41 diagramból 38 megfelel. Közülük négyben (Anderson és Cleaver téglalapjai) a görbék egy része közös határon fut. Három nem Venn-diagram, és az app ezt nem rejti el, hanem kiírja:
+A 41 diagramból 34 szigorú értelemben is Venn-diagram. További négyben (Anderson és Cleaver téglalapjai) minden tartomány egy darabban megvan, de a görbék egy része közös határon fut. Három nem Venn-diagram, és az app ezt nem rejti el, hanem kiírja:
 
 | Diagram | Eredmény |
 | --- | --- |
 | Négy körös Euler-diagram | 15 tartományból 13 létezik |
-| Edwards, hét halmaz, kézzel rajzolva | 127 tartományból 23 szétesik |
-| Nyolcszirmú virág | 255 tartományból 25 szétesik |
+| Edwards, hét halmaz, kézzel rajzolva | 127 tartományból legalább 23 szétesik |
+| Nyolcszirmú virág | 255 tartományból legalább 25 szétesik |
 
-A harmadik nem is javítható: szimmetrikus Venn-diagram csak prím számú halmazra létezik ([Henderson 1963](https://doi.org/10.2307/2311865)).
+A „legalább” oka: a 100 × 100 egységes rajzon a 0,05 négyzetegységnél kisebb darabokat az ellenőrzés zajnak tekinti.
+
+A harmadik nem is javítható: szimmetrikus Venn-diagram csak prím számú halmazra létezik ([Henderson 1963](https://doi.org/10.2307/2311865), [Wagon és Webb 2008](https://doi.org/10.1080/00029890.2008.11920574)).
 
 ## Futtatás a saját gépeden
 
@@ -106,3 +108,5 @@ A forkot Dul Zoltán fejleszti. Lásd még: [CONTRIBUTORS.md](CONTRIBUTORS.md) �
 ## Licenc
 
 [MIT](LICENSE). Az Instrument Sans és a STIX Two Text betűtípus licence SIL Open Font License, lásd `app/fonts/`.
+
+A `venn-6-set`, a `venn-8-set` és a `venn-7c-set-adelaide` körvonala megegyezik a SUMO program weboldalának ábráival, amelyekhez az oldal nem ad meg licencet. A jogaik nincsenek tisztázva, ezért erre a három körvonalra ne vedd biztosra az MIT licencet.

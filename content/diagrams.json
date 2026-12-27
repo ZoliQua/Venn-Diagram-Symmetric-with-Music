@@ -346,8 +346,8 @@
       "hu": "Edwards szerkesztésének kézzel rajzolt változata, tizenhat fogú hetedik görbével."
     },
     "note": {
-      "en": "This drawing fails the check. The seventh curve misses the sixth one in many places, so 23 regions are cut into two or more pieces. The computed version next to it is correct.",
-      "hu": "Ez a rajz nem megy át az ellenőrzésen. A hetedik görbe sok helyen elkerüli a hatodikat, ezért 23 tartomány két vagy több darabra esik. A mellette lévő számított változat helyes."
+      "en": "This drawing fails the check. The seventh curve misses the sixth one in many places, so at least 23 regions are cut into two or more pieces. The frames of the first two sets also run side by side along one edge, so their crossing points cannot be counted. The computed version is correct.",
+      "hu": "Ez a rajz nem megy át az ellenőrzésen. A hetedik görbe sok helyen elkerüli a hatodikat, ezért legalább 23 tartomány két vagy több darabra esik. Az első két halmaz kerete egy szakaszon egymás mellett fut, ezért a metszéspontok nem számolhatók meg. A számított változat helyes."
     }
   },
   "venn-7g-set-edwards-computed": {
@@ -426,8 +426,8 @@
       "bannierbodin2017"
     ],
     "text": {
-      "en": "Drawn in the style of Daniel E. Anderson and Frank L. Cleaver (1965): which they call essentially the usual four-term diagram with rectangles instead of ellipses. Bannier and Bodin trace the four-rectangle figure back to Lewis Carroll.",
-      "hu": "Daniel E. Anderson és Frank L. Cleaver (1965) stílusában: amelyről azt írják, hogy lényegében a megszokott négyes diagram, ellipszisek helyett téglalapokkal. A négytéglalapos ábrát Bannier és Bodin Lewis Carrollig vezeti vissza."
+      "en": "Drawn in the style of Daniel E. Anderson and Frank L. Cleaver (1965), who call it essentially the usual four-term diagram with rectangles instead of ellipses. Bannier and Bodin trace the four-rectangle figure back to Lewis Carroll.",
+      "hu": "Daniel E. Anderson és Frank L. Cleaver (1965) stílusában, akik azt írják róla, hogy lényegében a megszokott négyes diagram, ellipszisek helyett téglalapokkal. A négytéglalapos ábrát Bannier és Bodin Lewis Carrollig vezeti vissza."
     },
     "note": {
       "en": "Some borders run along each other. A strict Venn diagram may only have finitely many crossing points, as Bannier and Bodin point out for this construction. A small shift of the curves would fix it.",
@@ -592,7 +592,8 @@
     "origin": "unverified",
     "refs": [
       "sumo",
-      "henderson1963"
+      "henderson1963",
+      "wagonwebb2008"
     ],
     "text": {
       "en": "Six smooth curves around a common centre. The curves cannot all be rotated copies of each other, because a symmetric Venn diagram needs a prime number of sets.",
@@ -614,6 +615,7 @@
     "refs": [
       "sumo",
       "henderson1963",
+      "wagonwebb2008",
       "griggs2004"
     ],
     "text": {
@@ -621,8 +623,8 @@
       "hu": "Nyolc egyforma görbe, egyenként 45 fokkal elforgatva. Mind a 255 kombináció előfordul, de Venn-diagram nem lehet: szimmetrikus csak prím számú halmazra létezik, és a nyolc nem prím. Az okot Henderson adta meg 1963-ban; Griggs, Killian és Savage 2004-ben bizonyította, hogy minden prímre létezik."
     },
     "note": {
-      "en": "The check finds 25 regions that are split into two or more pieces. Origin not verified: the outline matches a figure on the web page of the SUMO software, which names no author, source or licence for it.",
-      "hu": "Az ellenőrzés 25 olyan tartományt talál, amely két vagy több darabból áll. Az eredet nem igazolt: a körvonal megegyezik a SUMO program weboldalának egyik ábrájával, amelyhez az oldal sem szerzőt, sem forrást, sem licencet nem ad meg."
+      "en": "The check finds at least 25 regions that are split into two or more pieces. Origin not verified: the outline matches a figure on the web page of the SUMO software, which names no author, source or licence for it.",
+      "hu": "Az ellenőrzés legalább 25 olyan tartományt talál, amely két vagy több darabból áll. Az eredet nem igazolt: a körvonal megegyezik a SUMO program weboldalának egyik ábrájával, amelyhez az oldal sem szerzőt, sem forrást, sem licencet nem ad meg."
     }
   },
   "venn-7-set-grunbaum": {
@@ -660,8 +662,8 @@
       "sumo"
     ],
     "text": {
-      "en": "The Adelaide diagram with deeper lobes. The check confirms that it can be deformed into the Adelaide of Edwards.",
-      "hu": "Az Adelaide diagram mélyebb karéjokkal. Az ellenőrzés igazolja, hogy Edwards Adelaide diagramjává deformálható."
+      "en": "The Adelaide diagram with deeper lobes. The check confirms that it is a mirror image of the Adelaide of Edwards, up to deformation.",
+      "hu": "Az Adelaide diagram mélyebb karéjokkal. Az ellenőrzés igazolja, hogy deformációtól eltekintve Edwards Adelaide diagramjának tükörképe."
     },
     "note": {
       "en": "The outline matches a figure on the web page of the SUMO software, which credits Edwards (Adelaidean, 1992) and Grünbaum (1992) but states no licence.",
@@ -706,8 +708,8 @@
       "dul2026"
     ],
     "text": {
-      "en": "A rounder drawing of the Adelaide diagram from the SVG collection. The check confirms that it has exactly the structure of Adelaide. There are 23 simple monotone symmetric seven-set diagrams, and Adelaide is one of the six that also have polar symmetry.",
-      "hu": "A Adelaide diagram kerekebb rajza az SVG-gyűjteményből. Az ellenőrzés igazolja, hogy szerkezete pontosan a Adelaide diagramé. Összesen 23 egyszerű, monoton, szimmetrikus hetes diagram létezik; a Adelaide egyike annak a hatnak, amely poláris szimmetriájú is."
+      "en": "A rounder drawing of the Adelaide diagram from the SVG collection. The check confirms that it has exactly the structure of Adelaide, mirrored. There are 23 simple monotone symmetric seven-set diagrams, and Adelaide is one of the six that also have polar symmetry.",
+      "hu": "Az Adelaide diagram kerekebb rajza az SVG-gyűjteményből. Az ellenőrzés igazolja, hogy szerkezete pontosan az Adelaide diagramé, tükrözve. Összesen 23 egyszerű, monoton, szimmetrikus hetes diagram létezik; az Adelaide egyike annak a hatnak, amely poláris szimmetriájú is."
     },
     "note": {
       "en": "The curves are traced, so the picture is only nearly symmetric. Who made the traced drawing is not recorded.",
@@ -729,8 +731,8 @@
       "dul2026"
     ],
     "text": {
-      "en": "A rounder drawing of the Massey diagram from the SVG collection. The check confirms that it has exactly the structure of Massey. There are 23 simple monotone symmetric seven-set diagrams, and Massey is one of the six that also have polar symmetry.",
-      "hu": "A Massey diagram kerekebb rajza az SVG-gyűjteményből. Az ellenőrzés igazolja, hogy szerkezete pontosan a Massey diagramé. Összesen 23 egyszerű, monoton, szimmetrikus hetes diagram létezik; a Massey egyike annak a hatnak, amely poláris szimmetriájú is."
+      "en": "A rounder drawing of the Massey diagram from the SVG collection. The check confirms that it has exactly the structure of Massey, mirrored. There are 23 simple monotone symmetric seven-set diagrams, and Massey is one of the six that also have polar symmetry.",
+      "hu": "A Massey diagram kerekebb rajza az SVG-gyűjteményből. Az ellenőrzés igazolja, hogy szerkezete pontosan a Massey diagramé, tükrözve. Összesen 23 egyszerű, monoton, szimmetrikus hetes diagram létezik; a Massey egyike annak a hatnak, amely poláris szimmetriájú is."
     },
     "note": {
       "en": "The curves are traced, so the picture is only nearly symmetric. Who made the traced drawing is not recorded.",

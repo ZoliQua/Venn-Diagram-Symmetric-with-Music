@@ -6,7 +6,7 @@ import pytest
 import shapely.affinity
 from shapely.geometry import Point, box
 
-from venn7.build_atlas import same_content
+from venn7.build_atlas import difference
 from venn7.edwards import edwards_curves
 from venn7.verify import isomorphic, verify
 
@@ -73,9 +73,9 @@ def test_isomorphism():
 
 def test_generated_files_may_differ_in_the_last_decimals_only():
     square = "M0 0L10 0L10 10L0 10Z"
-    assert same_content({"regions": [square]}, {"regions": ["M10 0L10 10L0 10.01L0 0L5 0.01Z"]})
-    assert not same_content({"regions": [square]}, {"regions": ["M0 0L10 0L10 10L0 9Z"]})
-    assert not same_content({"regions": [square]}, {"regions": [""]})
-    assert not same_content({"walk": [1, 3]}, {"walk": [1, 2]})
-    assert not same_content({"text": "one"}, {"text": "two"})
-    assert not same_content({"simple": True}, {"simple": False})
+    assert None is difference({"regions": [square]}, {"regions": ["M10 0L10 10L0 10.01L0 0L5 0.01Z"]})
+    assert difference({"regions": [square]}, {"regions": ["M0 0L10 0L10 10L0 9Z"]})
+    assert difference({"regions": [square]}, {"regions": [""]})
+    assert difference({"walk": [1, 3]}, {"walk": [1, 2]})
+    assert difference({"text": "one"}, {"text": "two"})
+    assert difference({"simple": True}, {"simple": False})

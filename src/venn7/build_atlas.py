@@ -323,45 +323,51 @@ def same_path(a, b, tolerance):
     return a.symmetric_difference(b).buffer(-tolerance).is_empty
 
 
-def same_content(a, b, tolerance=TOLERANCE, key=None):
-    """Compare generated data; counts, regions and texts must match exactly."""
-    if type(a) is not type(b) and not (isinstance(a, int | float) and isinstance(b, int | float)):
-        return False
+def difference(a, b, key="", place=""):
+    """Compare generated data. Returns None, or where the first difference is.
+
+    Counts, region numbers and texts must match exactly.
+    """
+    numbers = isinstance(a, int | float) and isinstance(b, int | float)
+    if type(a) is not type(b) and not numbers:
+        return f"{place}: {a!r:.80} / {b!r:.80}"
     if isinstance(a, dict):
-        return a.keys() == b.keys() and all(same_content(a[k], b[k], tolerance, k) for k in a)
-    if isinstance(a, list):
-        return len(a) == len(b) and all(
-            same_content(x, y, tolerance, key) for x, y in zip(a, b, strict=True)
-        )
-    if isinstance(a, float) or isinstance(b, float):
-        # The largest circle in a region can have several equally good places.
-        return abs(a - b) <= (1.0 if key == "spots" else tolerance)
-    if isinstance(a, str) and a != b:
-        return key in ("curves", "regions", "thumb") and same_path(
-            a, b, 2 * THUMB_SIMPLIFY if key == "thumb" else tolerance
-        )
-    return a == b
+        if a.keys() != b.keys():
+            return f"{place}: keys"
+        parts = [(a[k], b[k], k, f"{place}.{k}") for k in a]
+    elif isinstance(a, list):
+        if len(a) != len(b):
+            return f"{place}: length {len(a)} / {len(b)}"
+        parts = [(x, y, key, f"{place}[{i}]") for i, (x, y) in enumerate(zip(a, b, strict=True))]
+    else:
+        if isinstance(a, float) or isinstance(b, float):
+            # The largest circle in a region can have several equally good places.
+            same = abs(a - b) <= (1.0 if key == "spots" else TOLERANCE)
+        elif key in ("curves", "regions", "thumb") and isinstance(a, str):
+            same = a == b or same_path(a, b, 2 * THUMB_SIMPLIFY if key == "thumb" else TOLERANCE)
+        else:
+            same = a == b
+        return None if same else f"{place}: {a!r:.80} / {b!r:.80}"
+    return next((d for part in parts if (d := difference(*part))), None)
 
 
-def is_current(path, text):
+def outdated(path, text):
+    """None if the file is up to date, otherwise the reason."""
     if not path.exists():
-        return False
+        return "missing"
     old = path.read_text("utf-8")
     if old == text:
-        return True
-    return path.suffix == ".json" and same_content(json.loads(old), json.loads(text))
+        return None
+    return difference(json.loads(old), json.loads(text)) if path.suffix == ".json" else "text differs"
 
 
 def main(argv):
     files, checks = build()
     if "--check" in argv:
-        stale = [
-            p for p, text in files.items()
-            if not is_current(ROOT / p, text)
-        ]
+        stale = {p: reason for p, text in files.items() if (reason := outdated(ROOT / p, text))}
         if stale:
             print("Stale generated files, run python -m venn7.build_atlas:")
-            print("\n".join("  " + p for p in stale))
+            print("\n".join(f"  {p}  {reason}" for p, reason in stale.items()))
             return 1
         print(f"{len(files)} generated files are up to date")
         return 0

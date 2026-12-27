@@ -1,5 +1,5 @@
 // Regions are bit masks: bit i is set when the region is inside set i.
-export const LETTERS = "ABCDEFGH";
+export const LETTERS = "ABCDEFGHIJK";
 
 export function members(mask, n) {
     const list = [];

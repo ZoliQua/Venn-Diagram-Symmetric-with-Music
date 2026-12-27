@@ -7,6 +7,8 @@ Input:
   models/matrix-diagrams.json   the seven diagrams of the original venn7
   models/*.svg                  the SVG collection
   src/venn7/edwards.py          two diagrams drawn from a formula
+  src/venn7/published.py        triangles and polyominoes, from published tables
+  src/venn7/symmetric.py        symmetric diagrams, from published sequences
   content/*.json                texts, origins and references
 
 Output:
@@ -28,11 +30,13 @@ import shapely.ops
 
 import venn7.bezier
 import venn7.edwards
+import venn7.published
 import venn7.svg_loader
+import venn7.symmetric
+import venn7.venn
 import venn7.verify
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-LETTERS = "ABCDEFGH"
 
 # Largest shift of an outline point when the drawing is thinned out, in units of
 # the 100 x 100 drawing (0.01 is a twelfth of a pixel on an 800 pixel canvas).
@@ -40,6 +44,10 @@ SIMPLIFY = 0.01
 THUMB_SIMPLIFY = 0.35
 
 COMPUTED = {"venn-7g-set-edwards-computed": 7, "venn-8g-set-edwards-computed": 8}
+
+# Decimals of the coordinates. Diagrams with very small regions need more than two.
+DIGITS = {"venn-6c-set-carroll": 4, "venn-11-set-newroz": 3}
+THUMB_FINER = {"venn-11-set-newroz": 0.12}
 
 
 def number(value, digits=2):
@@ -82,9 +90,7 @@ def load_matrix_diagrams():
         item = data[name]
         n = item["n"]
         base = sample_bezier(item["curve"])
-        curves = [
-            shapely.affinity.rotate(base, 360 * i / n, origin=(0, 0)) for i in range(n)
-        ]
+        curves = turned_copies(base, n)
         regions = [bezier_path(r) if r else "" for r in item["regions"]]
         yield name, curves, regions
 
@@ -100,17 +106,68 @@ def load_computed_diagrams():
         yield name, venn7.edwards.edwards_curves(n), None
 
 
+def turned_copies(base, n):
+    return [shapely.affinity.rotate(base, 360 * i / n, origin=(0, 0)) for i in range(n)]
+
+
+def load_published_diagrams():
+    yield "venn-6c-set-carroll", venn7.published.triangles(), None
+    for n in venn7.published.POLYOMINOES:
+        yield f"venn-{n}p-set-polyomino", venn7.published.polyominoes(n), None
+    for position in range(1, len(venn7.symmetric.FIGURE_11) + 1):
+        matrix = venn7.symmetric.matrix_string(venn7.symmetric.figure_11_sequence(position), 7)
+        diagram = venn7.venn.VennDiagram(7, matrix, renderer_args={"extra_outer_spacing": 1})
+        base = sample_bezier(diagram.get_spline().as_svg_path())
+        yield f"venn-7s{position:02d}-set-symmetric", turned_copies(base, 7), None
+    sequence = venn7.symmetric.newroz_sequence()
+    yield "venn-11-set-newroz", venn7.symmetric.ring_curves(sequence, 11), None
+
+
 def load_all():
     yield from load_matrix_diagrams()
     yield from load_svg_diagrams()
     yield from load_computed_diagrams()
+    yield from load_published_diagrams()
 
 
-def label_spot(polygon):
+def label_spot(polygon, digits=2):
     """Centre and radius of the largest circle that fits in the polygon."""
-    line = shapely.maximum_inscribed_circle(polygon, tolerance=0.05)
+    line = shapely.maximum_inscribed_circle(polygon, tolerance=0.05 if digits == 2 else 0.005)
     (x, y) = line.coords[0]
-    return [float(number(x)), float(number(y)), float(number(line.length))]
+    return [float(number(v, digits)) for v in (x, y, line.length)]
+
+
+def long_walk(edges, n, seed=7, steps=1_000_000):
+    """Like one_note_walk, for region graphs that are too large for restarts.
+
+    A path that cannot go on is turned at a random earlier neighbour of its end
+    (Posa's rotation), so that it gets a new end and can grow again.
+    """
+    neighbours = {m: set() for m in range(1, 1 << n)}
+    for a, b in edges:
+        if a and b:
+            neighbours[a].add(b)
+            neighbours[b].add(a)
+    neighbours = {m: sorted(others) for m, others in neighbours.items()}
+    rng = random.Random(seed)
+    path = [1]
+    place = {1: 0}
+    for _ in range(steps):
+        if len(path) == len(neighbours):
+            return path
+        free = [m for m in neighbours[path[-1]] if m not in place]
+        if free:
+            rank = [sum(k not in place for k in neighbours[m]) for m in free]
+            here = rng.choice([m for m, r in zip(free, rank, strict=True) if r == min(rank)])
+            place[here] = len(path)
+            path.append(here)
+            continue
+        turns = [m for m in neighbours[path[-1]] if place[m] < len(path) - 2]
+        keep = place[rng.choice(turns)] + 1 if turns and rng.random() > 0.02 else 0
+        path[keep:] = path[keep:][::-1]
+        for i in range(keep, len(path)):
+            place[path[i]] = i
+    return None
 
 
 def one_note_walk(edges, n, seed=7):
@@ -175,21 +232,22 @@ def build():
         graphs[name] = (n, edges if report["status"] == "venn" else None)
         checked_faces[name] = faces
 
+        digits = DIGITS.get(name, 2)
         regions, spots = [""], [None]
         for mask in range(1, 1 << n):
             parts = [p for p in faces.get(mask, []) if p.area >= venn7.verify.NOISE_AREA]
-            regions.append("".join(polygon_path(p) for p in parts))
-            spots.append(label_spot(parts[0]) if parts else None)
+            regions.append("".join(polygon_path(p, digits) for p in parts))
+            spots.append(label_spot(parts[0], digits) if parts else None)
         data = {
             "id": name,
             "n": n,
-            "curves": [polygon_path(c) for c in cleaned],
+            "curves": [polygon_path(c, digits) for c in cleaned],
             "regions": given_regions or regions,
             "spots": spots,
-            "walk": one_note_walk(edges, n) if connected else None,
+            "walk": (one_note_walk if n < 9 else long_walk)(edges, n) if connected else None,
         }
         files[f"app/data/diagrams/{name}.json"] = json.dumps(data, separators=(",", ":")) + "\n"
-        thumbs[name] = [polygon_path(c.simplify(THUMB_SIMPLIFY), 1) for c in cleaned]
+        thumbs[name] = [polygon_path(c.simplify(THUMB_FINER.get(name, THUMB_SIMPLIFY)), 1) for c in cleaned]
 
     entries = []
     for name, report in checks.items():

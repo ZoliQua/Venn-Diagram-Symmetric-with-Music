@@ -4,7 +4,7 @@
 
 [![Ellenőrzések](https://github.com/ZoliQua/Venn-Diagram-Symmetric-with-Music/actions/workflows/checks.yml/badge.svg?branch=develop)](https://github.com/ZoliQua/Venn-Diagram-Symmetric-with-Music/actions/workflows/checks.yml)
 
-Webalkalmazás, amely hangszert csinál a Venn-diagramokból. Minden halmaz egy hang, minden tartomány egy akkord. 41 diagram van benne két–nyolc halmazzal. Az app mindegyikről leírja, honnan származik, és megmutatja a geometria automatikus ellenőrzésének eredményét.
+Webalkalmazás, amely hangszert csinál a Venn-diagramokból. Minden halmaz egy hang, minden tartomány egy akkord. 64 diagram van benne két–tizenegy halmazzal. Az app mindegyikről leírja, honnan származik, és megmutatja a geometria automatikus ellenőrzésének eredményét.
 
 **[Az app megnyitása: venn-diagram-music.vercel.app](https://venn-diagram-music.vercel.app/)**
 
@@ -16,31 +16,41 @@ Webalkalmazás, amely hangszert csinál a Venn-diagramokból. Minden halmaz egy 
 - **Egy teljes diagram meghallgatása** négyféle sorrendben, bármilyen tempóban. Az „egyszerre egy hang” sorrendben minden lépés pontosan egy görbét keresztez, így egy hang szólal meg vagy hallgat el.
 - **Dallam felvétele** legfeljebb 32 tartományból, linkként megosztható.
 - **Választható hangzás:** hét felvett és két szintetizált hangszer, hét skála (köztük egyenlő lépések, felhangok és a magyar moll), bármilyen alaphang.
-- **Választható megjelenés:** öt stílus, nyolc színskála (egy közülük a színtévesztés három formájára ellenőrizve), világos vagy sötét háttér, betűs, bináris, darabszámos vagy hangneves feliratok, saját halmaznevek.
+- **Választható megjelenés:** öt stílus, nyolc színskála (egy közülük a színtévesztés három formájára ellenőrizve, legfeljebb nyolc halmazig), világos vagy sötét háttér, betűs, bináris, darabszámos vagy hangneves feliratok, saját halmaznevek.
+- **Nagyítás** görgővel, két ujjal, gombokkal vagy billentyűkkel. Egyes tartományokat másképp nem lehet eltalálni.
 - **Olvasás és ellenőrzés:** minden diagram eredete, irodalma, szimmetriája és egyszerűsége, valamint egy második, független ellenőrzés a böngésződben.
 - **Elvihető:** SVG- és PNG-mentés, és olyan linkek, amelyek minden beállítást visszaállítanak.
 - Magyarul és angolul, billentyűzettel és képernyőolvasóval is használható, telefonon is működik.
 
 ![Öt stílus: mélység, üvegablak, drótváz, átnyomás, sakktábla](docs/images/designs.jpg)
 
+![Newroz, tizenegy halmaz](docs/images/newroz.jpg)
+
+*Newroz, az első egyszerű, szimmetrikus Venn-diagram tizenegy halmazra (Mamakani és Ruskey 2012). Mind a 2047 tartománya megszólaltatható.*
+
 ## A diagramok
 
 | Család | Diagramok |
 | --- | --- |
 | Az eredeti venn7 szimmetrikus diagramjai | Victoria, Adelaide, Massey, Manawatu, Palmerston North, Hamilton és egy öthalmazos |
+| A többi szimmetrikus hetes diagram | mind a 17 egyszerű, monoton, poláris szimmetria nélküli (Mamakani, Myrvold és Ruskey) |
+| Newroz | az első egyszerű, szimmetrikus diagram 11 halmazra (Mamakani és Ruskey) |
 | Venn, Grünbaum és más klasszikusok | 2, 3, 4, 5 és 7 halmaz |
 | Edwards | fogaskerekes szerkesztés, 2–8 halmaz |
 | Anderson és Cleaver | téglalapok, 3–6 halmaz |
 | Bannier és Bodin | 5–8 halmaz |
+| Háromszögek és poliominók | hat háromszög (Carroll); egybevágó poliominók 2–5 halmazzal (Thompson, Chow és Ruskey) |
 | Egyéb | további rajzok 4–8 halmazzal, egy Euler-diagram |
 
-[Az atlasz](docs/ATLAS.hu.md) mind a 41-et leírja a forrásokkal együtt. Ahol az eredetet nem sikerült igazolni, ott ez szerepel.
+[Az atlasz](docs/ATLAS.hu.md) mind a 64-et leírja a forrásokkal együtt. Ahol az eredetet nem sikerült igazolni, ott ez szerepel.
+
+A háromszögek, a poliominók, a 17 diagram és a Newroz közölt számokból, betűkből és metszéssorozatokból újrarajzolva készült, nem ábrák átrajzolásával. Az 1–17. szám a cikk 11. ábráján elfoglalt hely, nem név. A tesztek újra megkeresik az összes egyszerű, monoton, szimmetrikus hetes diagramot, pontosan 23-at találnak, és párosítják őket a hat elnevezett diagrammal és a 17 kinyomtatott kóddal. Az egyik kódból hiányzik az utolsó számjegy; az atlasz megírja, melyikből.
 
 ### Az ellenőrzés
 
 Egy *n* halmazos Venn-diagramnak mind a 2<sup>n</sup> − 1 kombinációt tartalmaznia kell, mindegyiket egyetlen összefüggő tartományként. A `src/venn7/verify.py` a görbékből kiszámítja és megszámolja a tartományokat. Megszámolja a metszéspontokat is, összeveti őket az Euler-képlettel, és megvizsgálja a forgásszimmetriát, a tükörtengelyeket, a konvexitást, a monotonitást és a poláris szimmetriát.
 
-A 41 diagramból 34 szigorú értelemben is Venn-diagram. További négyben (Anderson és Cleaver téglalapjai) minden tartomány egy darabban megvan, de a görbék egy része közös határon fut. Három nem Venn-diagram, és az app ezt nem rejti el, hanem kiírja:
+A 64 diagramból 53 szigorú értelemben is Venn-diagram. További nyolcban (Anderson és Cleaver téglalapjai és a poliominók) minden tartomány egy darabban megvan, de a görbék egy része közös határon fut. Három nem Venn-diagram, és az app ezt nem rejti el, hanem kiírja:
 
 | Diagram | Eredmény |
 | --- | --- |
@@ -91,7 +101,14 @@ python -m venn7.build_atlas         # az app/data és a docs/ATLAS*.md újraép�
 
 Az app a nemzetközi hangneveket írja ki: B a magyar H, B♭ a magyar B.
 
-A MIDI-hang száma a tartomány száma: a 0. bit az A halmaz, az 1. bit a B halmaz, és így tovább. Nyolchalmazos diagramnál a második MIDI-csatorna 128-at ad hozzá.
+A MIDI-hang száma a tartomány száma: a 0. bit az A halmaz, az 1. bit a B halmaz, és így tovább. Egy MIDI-hangnak csak 128 értéke lehet, ezért minden csatorna ott folytatja, ahol az előző véget ért:
+
+| Halmazok | Csatornák | Tartomány |
+| --- | --- | --- |
+| legfeljebb 7 | bármelyik, a 2. kivételével | hang |
+| 8 | 2. | hang + 128 |
+| 8 | bármelyik másik | hang |
+| 11 | 1–16. | hang + 128 × (csatorna − 1), legfeljebb 2047 |
 
 ## Köszönet
 

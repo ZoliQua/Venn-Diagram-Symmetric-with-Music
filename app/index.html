@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Venn Diagram Music</title>
-    <meta name="description" content="Play Venn diagrams with two to eight sets as chords. Every diagram is checked from its geometry and described with its source.">
+    <meta name="description" content="Play Venn diagrams with two to eleven sets as chords. Every diagram is checked from its geometry and described with its source.">
     <meta property="og:title" content="Venn Diagram Music">
-    <meta property="og:description" content="Play Venn diagrams with two to eight sets as chords. Every diagram is checked and described with its source.">
+    <meta property="og:description" content="Play Venn diagrams with two to eleven sets as chords. Every diagram is checked and described with its source.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://venn-diagram-music.vercel.app/">
     <meta property="og:image" content="https://venn-diagram-music.vercel.app/images/social.jpg">
@@ -42,6 +42,12 @@
     <div class="canvas">
         <svg id="stage" role="img" aria-labelledby="stage-title"></svg>
         <p id="stage-title" class="hidden-text"></p>
+        <div class="zoom" role="group" data-label="zoom">
+            <button id="zoom-in" class="round" type="button" data-label="zoomIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+            <button id="zoom-out" class="round" type="button" data-label="zoomOut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+            <button id="zoom-reset" class="round" type="button" data-label="zoomReset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            <span id="zoom-value" role="status"></span>
+        </div>
         <div id="notice" class="notice" role="status" hidden>
             <p id="notice-text"></p>
             <button id="retry" type="button" data-t="retry" hidden>Try again</button>
@@ -75,6 +81,7 @@
         </label>
         <fieldset class="choice compact" id="filter-sets"><legend data-t="filterSets">Number of sets</legend><div></div></fieldset>
         <label class="field"><span data-t="filterKind">Show</span><select id="filter-kind"></select></label>
+        <div id="featured" class="featured"></div>
         <p id="found" class="quiet" role="status"></p>
         <ul id="gallery" class="gallery"></ul>
     </section>
@@ -127,13 +134,17 @@
     <p data-t="helpWhat"></p>
     <p data-t="helpTones"></p>
     <p data-t="helpPlay"></p>
+    <p data-t="helpZoom"></p>
     <h3 data-t="helpKeyboard">Keyboard</h3>
     <dl class="shortcuts">
         <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd data-t="key_arrows"></dd>
         <dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd data-t="key_updown"></dd>
-        <dt><kbd>1</kbd>–<kbd>8</kbd></dt><dd data-t="key_digits"></dd>
+        <dt><kbd>A</kbd>–<kbd>K</kbd></dt><dd data-t="key_letters"></dd>
+        <dt><kbd>1</kbd>–<kbd>9</kbd></dt><dd data-t="key_digits"></dd>
         <dt><kbd>Space</kbd></dt><dd data-t="key_space"></dd>
         <dt><kbd>P</kbd></dt><dd data-t="key_p"></dd>
+        <dt><kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd></dt><dd data-t="key_zoom"></dd>
+        <dt><kbd>Shift</kbd> + <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></dt><dd data-t="key_pan"></dd>
         <dt><kbd>Esc</kbd></dt><dd data-t="key_escape"></dd>
     </dl>
     <label class="check"><input id="shortcuts" type="checkbox" checked> <span data-t="shortcuts"></span></label>

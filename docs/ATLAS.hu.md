@@ -10,6 +10,7 @@ Az alkalmazás minden diagramja: honnan származik, és mit talált az automatik
 | --- | --- | --- | --- | --- | --- |
 | Két kör | Venn-diagram | igen | igen | igen | igazolt |
 | Edwards, két halmaz | Venn-diagram | igen | nem | igen | igazolt |
+| Egybevágó poliominók, két halmaz | minden tartomány megvan, közös határokkal | nem értelmezett | igen | igen | igazolt |
 
 ### Két kör
 
@@ -37,6 +38,18 @@ Ugyanez a diagram, másképp rajzolva: Két kör.
 
 Források: [Edwards 1989](#edwards1989), [Bannier & Bodin 2017](#bannierbodin2017).
 
+### Egybevágó poliominók, két halmaz
+
+`venn-2p-set-polyomino`
+
+Minden görbe ugyanannak a 2 négyzetből álló alakzatnak a körvonala, eltolva, elforgatva vagy tükrözve. A 3 tartomány mindegyike pontosan egy négyzet, ezért ennél kisebb ilyen rajz nincs. A példát Mark Thompson találta, és ő vetette fel a feladatot is egy szórakoztató matematikáról szóló weboldalon. Chow és Ruskey 2007-ben közölte.
+
+A görbék egymáson futnak. A szigorú definíció szerint, amely csak véges sok közös pontot enged meg, ez nem Venn-diagram. A négyzetek betűit a cikk 5. ábrájáról olvastuk le; a rajz ezekből a betűkből készült.
+
+Ellenőrzés: minden tartomány megvan, közös határokkal; 3 tartományból 3 van meg és összefüggő.
+
+Források: [Chow & Ruskey 2007](#chowruskey2007).
+
 ## 3 halmaz
 
 | Diagram | Ellenőrzés | Egyszerű | Szimmetrikus rajz | Monoton | Eredet |
@@ -44,6 +57,7 @@ Források: [Edwards 1989](#edwards1989), [Bannier & Bodin 2017](#bannierbodin201
 | Három kör | Venn-diagram | igen | igen | igen | igazolt |
 | Edwards, három halmaz | Venn-diagram | igen | nem | igen | igazolt |
 | Téglalapok, három halmaz | minden tartomány megvan, közös határokkal | nem értelmezett | nem | igen | a szerkesztés igazolt, a rajz nem |
+| Egybevágó poliominók, három halmaz | minden tartomány megvan, közös határokkal | nem értelmezett | nem | nem | igazolt |
 
 ### Három kör
 
@@ -83,6 +97,18 @@ Ellenőrzés: minden tartomány megvan, közös határokkal; 7 tartományból 7 
 
 Források: [Anderson & Cleaver 1965](#andersoncleaver1965), [Bannier & Bodin 2017](#bannierbodin2017).
 
+### Egybevágó poliominók, három halmaz
+
+`venn-3p-set-polyomino`
+
+Minden görbe ugyanannak a 4 négyzetből álló alakzatnak a körvonala, eltolva, elforgatva vagy tükrözve. A 7 tartomány mindegyike pontosan egy négyzet, ezért ennél kisebb ilyen rajz nincs. A példát Mark Thompson találta, és ő vetette fel a feladatot is egy szórakoztató matematikáról szóló weboldalon. Chow és Ruskey 2007-ben közölte.
+
+A görbék egymáson futnak. A szigorú definíció szerint, amely csak véges sok közös pontot enged meg, ez nem Venn-diagram. A négyzetek betűit a cikk 5. ábrájáról olvastuk le; a rajz ezekből a betűkből készült.
+
+Ellenőrzés: minden tartomány megvan, közös határokkal; 7 tartományból 7 van meg és összefüggő.
+
+Források: [Chow & Ruskey 2007](#chowruskey2007).
+
 ## 4 halmaz
 
 | Diagram | Ellenőrzés | Egyszerű | Szimmetrikus rajz | Monoton | Eredet |
@@ -92,6 +118,7 @@ Források: [Anderson & Cleaver 1965](#andersoncleaver1965), [Bannier & Bodin 201
 | Téglalapok, négy halmaz | minden tartomány megvan, közös határokkal | nem értelmezett | nem | igen | igazolt |
 | Négy kör (Euler-diagram) | nem Venn-diagram: hiányzó tartományok | nem | igen | nem értelmezett | nem igazolt |
 | Venn hozzáadott görbéje, négy halmaz | Venn-diagram | igen | nem | igen | igazolt |
+| Egybevágó poliominók, négy halmaz | minden tartomány megvan, közös határokkal | nem értelmezett | nem | nem | igazolt |
 
 ### Négy ellipszis
 
@@ -155,6 +182,18 @@ Ugyanez a diagram, másképp rajzolva: Négy ellipszis, Edwards, négy halmaz.
 
 Források: [Venn 1880](#venn1880), [Grünbaum 1984](#grunbaum1984).
 
+### Egybevágó poliominók, négy halmaz
+
+`venn-4p-set-polyomino`
+
+Minden görbe ugyanannak a 8 négyzetből álló alakzatnak a körvonala, eltolva, elforgatva vagy tükrözve. A 15 tartomány mindegyike pontosan egy négyzet, ezért ennél kisebb ilyen rajz nincs. A példát Mark Thompson találta, és ő vetette fel a feladatot is egy szórakoztató matematikáról szóló weboldalon. Chow és Ruskey 2007-ben közölte.
+
+A görbék egymáson futnak. A szigorú definíció szerint, amely csak véges sok közös pontot enged meg, ez nem Venn-diagram. A négyzetek betűit a cikk 5. ábrájáról olvastuk le; a rajz ezekből a betűkből készült.
+
+Ellenőrzés: minden tartomány megvan, közös határokkal; 15 tartományból 15 van meg és összefüggő.
+
+Források: [Chow & Ruskey 2007](#chowruskey2007).
+
 ## 5 halmaz
 
 | Diagram | Ellenőrzés | Egyszerű | Szimmetrikus rajz | Monoton | Eredet |
@@ -166,6 +205,7 @@ Források: [Venn 1880](#venn1880), [Grünbaum 1984](#grunbaum1984).
 | Bannier és Bodin, öt halmaz | Venn-diagram | igen | nem | igen | igazolt |
 | Öt hullámos görbe | Venn-diagram | igen | nem | igen | a szerkesztés igazolt, a rajz nem |
 | Venn hozzáadott görbéje, öt halmaz | Venn-diagram | igen | nem | nem | igazolt |
+| Egybevágó poliominók, öt halmaz | minden tartomány megvan, közös határokkal | nem értelmezett | nem | nem | igazolt |
 
 ### Szimmetrikus ötös diagram
 
@@ -251,6 +291,18 @@ Ellenőrzés: Venn-diagram; 31 tartományból 31 van meg és összefüggő, 30 m
 
 Források: [Venn 1880](#venn1880), [Grünbaum 1984](#grunbaum1984).
 
+### Egybevágó poliominók, öt halmaz
+
+`venn-5p-set-polyomino`
+
+Minden görbe ugyanannak a 16 négyzetből álló alakzatnak a körvonala, eltolva, elforgatva vagy tükrözve. A 31 tartomány mindegyike pontosan egy négyzet, ezért ennél kisebb ilyen rajz nincs. A példát Stirling Chow és Frank Ruskey találta számítógépes kereséssel. A feladat Mark Thompsontól származik, aki két, három és négy halmazra oldotta meg. Chow és Ruskey 2007-ben közölte.
+
+A görbék egymáson futnak. A szigorú definíció szerint, amely csak véges sok közös pontot enged meg, ez nem Venn-diagram. A négyzetek betűit a cikk 5. ábrájáról olvastuk le; a rajz ezekből a betűkből készült.
+
+Ellenőrzés: minden tartomány megvan, közös határokkal; 31 tartományból 31 van meg és összefüggő.
+
+Források: [Chow & Ruskey 2007](#chowruskey2007).
+
 ## 6 halmaz
 
 | Diagram | Ellenőrzés | Egyszerű | Szimmetrikus rajz | Monoton | Eredet |
@@ -259,6 +311,7 @@ Források: [Venn 1880](#venn1880), [Grünbaum 1984](#grunbaum1984).
 | Edwards, hat halmaz | Venn-diagram | igen | nem | igen | igazolt |
 | Anderson és Cleaver, hat halmaz | minden tartomány megvan, közös határokkal | nem értelmezett | nem | nem | igazolt |
 | Bannier és Bodin, hat halmaz | Venn-diagram | igen | nem | nem | igazolt |
+| Hat háromszög | Venn-diagram | igen | nem | igen | igazolt |
 
 ### Hat görbe
 
@@ -306,6 +359,18 @@ Ellenőrzés: Venn-diagram; 63 tartományból 63 van meg és összefüggő, 62 m
 
 Források: [Bannier & Bodin 2017](#bannierbodin2017).
 
+### Hat háromszög
+
+`venn-6c-set-carroll`
+
+Branko Grünbaum 1984-ben tette fel a kérdést, hogy hat háromszög alkothat-e Venn-diagramot. Ez az első példa, amelyet Jeremy Carroll talált. A rajz a csúcsok koordinátáiból készült, Ruskey és Weston áttekintésének táblázata alapján. Az áttekintés szerint pontosan 126 különböző diagram rakható ki hat háromszögből. Carroll, Ruskey és Weston bebizonyította, hogy hét háromszög nem alkothat Venn-diagramot.
+
+A legkisebb tartomány a rajznak nagyjából 0,003 százaléka. Nagyíts rá, vagy válassz tartományt a halmazbillentyűkkel.
+
+Ellenőrzés: Venn-diagram; 63 tartományból 63 van meg és összefüggő, 62 metszéspont.
+
+Források: [Carroll 2000](#carroll2000), [Carroll, Ruskey & Weston 2007](#carroll2007), [Ruskey & Weston 2005](#ruskeyweston).
+
 ## 7 halmaz
 
 | Diagram | Ellenőrzés | Egyszerű | Szimmetrikus rajz | Monoton | Eredet |
@@ -327,6 +392,23 @@ Források: [Bannier & Bodin 2017](#bannierbodin2017).
 | Palmerston North, kerek rajz | Venn-diagram | igen | nem | igen | a szerkesztés igazolt, a rajz nem |
 | Victoria, kerek rajz | Venn-diagram | igen | nem | igen | a szerkesztés igazolt, a rajz nem |
 | Edwards, hét halmaz (számított) | Venn-diagram | igen | nem | igen | a szerkesztés igazolt, a rajz nem |
+| Szimmetrikus hetes diagram, 1. sz. | Venn-diagram | igen | igen | igen | igazolt |
+| Szimmetrikus hetes diagram, 2. sz. | Venn-diagram | igen | igen | igen | igazolt |
+| Szimmetrikus hetes diagram, 3. sz. | Venn-diagram | igen | igen | igen | igazolt |
+| Szimmetrikus hetes diagram, 4. sz. | Venn-diagram | igen | igen | igen | igazolt |
+| Szimmetrikus hetes diagram, 5. sz. | Venn-diagram | igen | igen | igen | igazolt |
+| Szimmetrikus hetes diagram, 6. sz. | Venn-diagram | igen | igen | igen | igazolt |
+| Szimmetrikus hetes diagram, 7. sz. | Venn-diagram | igen | igen | igen | igazolt |
+| Szimmetrikus hetes diagram, 8. sz. | Venn-diagram | igen | igen | igen | igazolt |
+| Szimmetrikus hetes diagram, 9. sz. | Venn-diagram | igen | igen | igen | igazolt |
+| Szimmetrikus hetes diagram, 10. sz. | Venn-diagram | igen | igen | igen | igazolt |
+| Szimmetrikus hetes diagram, 11. sz. | Venn-diagram | igen | igen | igen | igazolt |
+| Szimmetrikus hetes diagram, 12. sz. | Venn-diagram | igen | igen | igen | igazolt |
+| Szimmetrikus hetes diagram, 13. sz. | Venn-diagram | igen | igen | igen | igazolt |
+| Szimmetrikus hetes diagram, 14. sz. | Venn-diagram | igen | igen | igen | igazolt |
+| Szimmetrikus hetes diagram, 15. sz. | Venn-diagram | igen | igen | igen | igazolt |
+| Szimmetrikus hetes diagram, 16. sz. | Venn-diagram | igen | igen | igen | igazolt |
+| Szimmetrikus hetes diagram, 17. sz. | Venn-diagram | igen | igen | igen | igazolt |
 
 ### Victoria
 
@@ -544,6 +626,210 @@ Ellenőrzés: Venn-diagram; 127 tartományból 127 van meg és összefüggő, 12
 
 Források: [Edwards 1989](#edwards1989), [Csanády 2026](#csanady2026).
 
+### Szimmetrikus hetes diagram, 1. sz.
+
+`venn-7s01-set-symmetric`
+
+Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 1., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 132523243616245465163142461425351536.
+
+A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk.
+
+Ellenőrzés: Venn-diagram; 127 tartományból 127 van meg és összefüggő, 126 metszéspont.
+
+Források: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ruskey 2010](#cao2010), [Ruskey & Weston 2005](#ruskeyweston).
+
+### Szimmetrikus hetes diagram, 2. sz.
+
+`venn-7s02-set-symmetric`
+
+Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 2., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 132524261624654515316541262535251326.
+
+A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk.
+
+Ellenőrzés: Venn-diagram; 127 tartományból 127 van meg és összefüggő, 126 metszéspont.
+
+Források: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ruskey 2010](#cao2010), [Ruskey & Weston 2005](#ruskeyweston).
+
+### Szimmetrikus hetes diagram, 3. sz.
+
+`venn-7s03-set-symmetric`
+
+Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 3., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 132546146424654153516541263235321326.
+
+A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk.
+
+Ellenőrzés: Venn-diagram; 127 tartományból 127 van meg és összefüggő, 126 metszéspont.
+
+Források: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ruskey 2010](#cao2010), [Ruskey & Weston 2005](#ruskeyweston).
+
+### Szimmetrikus hetes diagram, 4. sz.
+
+`venn-7s04-set-symmetric`
+
+Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 4., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 132565414654245415261362426321353136.
+
+A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk.
+
+Ellenőrzés: Venn-diagram; 127 tartományból 127 van meg és összefüggő, 126 metszéspont.
+
+Források: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ruskey 2010](#cao2010), [Ruskey & Weston 2005](#ruskeyweston).
+
+### Szimmetrikus hetes diagram, 5. sz.
+
+`venn-7s05-set-symmetric`
+
+Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 5., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 132642632313513613526541464542541526.
+
+A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk.
+
+Ellenőrzés: Venn-diagram; 127 tartományból 127 van meg és összefüggő, 126 metszéspont.
+
+Források: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ruskey 2010](#cao2010), [Ruskey & Weston 2005](#ruskeyweston).
+
+### Szimmetrikus hetes diagram, 6. sz.
+
+`venn-7s06-set-symmetric`
+
+Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 6., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 134526164626545615131516426213252136.
+
+A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk.
+
+Ellenőrzés: Venn-diagram; 127 tartományból 127 van meg és összefüggő, 126 metszéspont.
+
+Források: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ruskey 2010](#cao2010), [Ruskey & Weston 2005](#ruskeyweston).
+
+### Szimmetrikus hetes diagram, 7. sz.
+
+`venn-7s07-set-symmetric`
+
+Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 7., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 134542461426545653135316426212325136.
+
+A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk.
+
+Ellenőrzés: Venn-diagram; 127 tartományból 127 van meg és összefüggő, 126 metszéspont.
+
+Források: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ruskey 2010](#cao2010), [Ruskey & Weston 2005](#ruskeyweston).
+
+### Szimmetrikus hetes diagram, 8. sz.
+
+`venn-7s08-set-symmetric`
+
+Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 8., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 135246146246454153156541263253231326.
+
+A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk.
+
+Ellenőrzés: Venn-diagram; 127 tartományból 127 van meg és összefüggő, 126 metszéspont.
+
+Források: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ruskey 2010](#cao2010), [Ruskey & Weston 2005](#ruskeyweston).
+
+### Szimmetrikus hetes diagram, 9. sz.
+
+`venn-7s09-set-symmetric`
+
+Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 9., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 135324361642545616361642461412131536.
+
+A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk.
+
+Ellenőrzés: Venn-diagram; 127 tartományból 127 van meg és összefüggő, 126 metszéspont.
+
+Források: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ruskey 2010](#cao2010), [Ruskey & Weston 2005](#ruskeyweston).
+
+### Szimmetrikus hetes diagram, 10. sz.
+
+`venn-7s10-set-symmetric`
+
+Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 10., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 135325453616425426251613424614231536.
+
+A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk.
+
+Ellenőrzés: Venn-diagram; 127 tartományból 127 van meg és összefüggő, 126 metszéspont.
+
+Források: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ruskey 2010](#cao2010), [Ruskey & Weston 2005](#ruskeyweston).
+
+### Szimmetrikus hetes diagram, 11. sz.
+
+`venn-7s11-set-symmetric`
+
+Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 11., soronként számolva. A cikk ezt a kódot írja mellé, az utolsó számjegy nélkül; a kód sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 135325464536125426162513424316142536.
+
+A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk. A cikkben ez a kód 36 helyett csak 35 számjegyű. Az utolsó számjegyet, a 6-ost mi tettük hozzá: ezzel éppen azt a diagramot írja le, amelyhez az ábrán nem tartozik más kód.
+
+Ellenőrzés: Venn-diagram; 127 tartományból 127 van meg és összefüggő, 126 metszéspont.
+
+Források: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ruskey 2010](#cao2010), [Ruskey & Weston 2005](#ruskeyweston).
+
+### Szimmetrikus hetes diagram, 12. sz.
+
+`venn-7s12-set-symmetric`
+
+Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 12., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 136426232135161535256541462524251526.
+
+A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk.
+
+Ellenőrzés: Venn-diagram; 127 tartományból 127 van meg és összefüggő, 126 metszéspont.
+
+Források: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ruskey 2010](#cao2010), [Ruskey & Weston 2005](#ruskeyweston).
+
+### Szimmetrikus hetes diagram, 13. sz.
+
+`venn-7s13-set-symmetric`
+
+Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 13., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 143454261642453635153564162123252316.
+
+A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk.
+
+Ellenőrzés: Venn-diagram; 127 tartományból 127 van meg és összefüggő, 126 metszéspont.
+
+Források: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ruskey 2010](#cao2010), [Ruskey & Weston 2005](#ruskeyweston).
+
+### Szimmetrikus hetes diagram, 14. sz.
+
+`venn-7s14-set-symmetric`
+
+Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 14., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 143526164626461516361516141613252316. Mamakani és Ruskey M4 néven említi. Átmetszési szimmetriája (crosscut symmetry) van; ez a tulajdonság vezetett el később az első egyszerű, szimmetrikus, tizenegy halmazos diagramhoz.
+
+A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk.
+
+Ellenőrzés: Venn-diagram; 127 tartományból 127 van meg és összefüggő, 126 metszéspont.
+
+Források: [Mamakani & Ruskey 2012](#mamakani2012newroz), [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ruskey 2010](#cao2010), [Ruskey & Weston 2005](#ruskeyweston).
+
+### Szimmetrikus hetes diagram, 15. sz.
+
+`venn-7s15-set-symmetric`
+
+Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 15., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 143626351535161526362526141614252416.
+
+A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk.
+
+Ellenőrzés: Venn-diagram; 127 tartományból 127 van meg és összefüggő, 126 metszéspont.
+
+Források: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ruskey 2010](#cao2010), [Ruskey & Weston 2005](#ruskeyweston).
+
+### Szimmetrikus hetes diagram, 16. sz.
+
+`venn-7s16-set-symmetric`
+
+Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 16., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 146326354143161526365613431614254216.
+
+A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk.
+
+Ellenőrzés: Venn-diagram; 127 tartományból 127 van meg és összefüggő, 126 metszéspont.
+
+Források: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ruskey 2010](#cao2010), [Ruskey & Weston 2005](#ruskeyweston).
+
+### Szimmetrikus hetes diagram, 17. sz.
+
+`venn-7s17-set-symmetric`
+
+Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 17., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 152623251343642541261643263545154316.
+
+A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk.
+
+Ellenőrzés: Venn-diagram; 127 tartományból 127 van meg és összefüggő, 126 metszéspont.
+
+Források: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ruskey 2010](#cao2010), [Ruskey & Weston 2005](#ruskeyweston).
+
 ## 8 halmaz
 
 | Diagram | Ellenőrzés | Egyszerű | Szimmetrikus rajz | Monoton | Eredet |
@@ -586,6 +872,24 @@ Ellenőrzés: Venn-diagram; 255 tartományból 255 van meg és összefüggő, 25
 
 Források: [Edwards 1989](#edwards1989), [Csanády 2026](#csanady2026).
 
+## 11 halmaz
+
+| Diagram | Ellenőrzés | Egyszerű | Szimmetrikus rajz | Monoton | Eredet |
+| --- | --- | --- | --- | --- | --- |
+| Newroz | Venn-diagram | igen | igen | igen | igazolt |
+
+### Newroz
+
+`venn-11-set-newroz`
+
+Az első egyszerű, szimmetrikus Venn-diagram tizenegy halmazra. Khalegh Mamakani és Frank Ruskey fedezte fel 2012 márciusában; az 1960-as évek óta nyitott kérdés volt, hogy létezik-e ilyen. A kurd és perzsa tavaszünnepről nevezték el: a szó jelentése „az új nap”, angolul pedig úgy hangzik, mint a „new rose”, azaz új rózsa. 2047 tartománya és 2046 metszéspontja van. A rajz a cikkükben közölt metszéssorozatból készült.
+
+Az elrendezés a miénk: az azonos mélységű metszéspontok egy körön vannak, egyenletesen elosztva, amennyire a sorrendjük engedi.
+
+Ellenőrzés: Venn-diagram; 2047 tartományból 2047 van meg és összefüggő, 2046 metszéspont.
+
+Források: [Mamakani & Ruskey 2012](#mamakani2012newroz).
+
 ## Irodalom
 
 - <a id="venn1880"></a>Venn, J. (1880). On the diagrammatic and mechanical representation of propositions and reasonings. The London, Edinburgh, and Dublin Philosophical Magazine, 5th series, 10, 1–18. <https://doi.org/10.1080/14786448008626877>
@@ -606,3 +910,7 @@ Források: [Edwards 1989](#edwards1989), [Csanády 2026](#csanady2026).
 - <a id="ho2021"></a>Ho, N. (2021). Venn 7: Symmetric 7-Venn diagrams as a musical interface. Software, MIT licence. <https://github.com/nhthn/venn7>
 - <a id="dul2026"></a>Dul, Z. (2026). Venn Diagram Lab (formerly React Venn Diagram Analyzer). Software and SVG models, MIT licence. <https://github.com/ZoliQua/Venn-Diagram-Lab>
 - <a id="wagonwebb2008"></a>Wagon, S., & Webb, P. (2008). Venn symmetry and prime numbers: a seductive proof revisited. The American Mathematical Monthly, 115, 645–648. <https://doi.org/10.1080/00029890.2008.11920574>
+- <a id="carroll2000"></a>Carroll, J. (2000). Drawing Venn triangles. Technical Report HPL-2000-73, HP Labs. (The link leads to the page of the survey with the coordinates.) <https://www.combinatorics.org/files/Surveys/ds5/VennTriangleEJC.html>
+- <a id="carroll2007"></a>Carroll, J., Ruskey, F., & Weston, M. (2007). Which n-Venn diagrams can be drawn with convex k-gons? Discrete & Computational Geometry, 37, 619–628. <https://doi.org/10.1007/s00454-007-1311-1>
+- <a id="chowruskey2007"></a>Chow, S., & Ruskey, F. (2007). Minimum area Venn diagrams whose curves are polyominoes. Mathematics Magazine, 80, 91–103. <https://doi.org/10.1080/0025570X.2007.11953462>
+- <a id="mamakani2012newroz"></a>Mamakani, K., & Ruskey, F. (2012). A new rose: the first simple symmetric 11-Venn diagram. arXiv:1207.6452. <https://arxiv.org/abs/1207.6452>

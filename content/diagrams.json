@@ -807,5 +807,503 @@
       "en": "The curves are traced, so the picture is only nearly symmetric. Who made the traced drawing is not recorded.",
       "hu": "A görbék átrajzoltak, ezért a kép csak közelítőleg szimmetrikus. Az átrajzolt ábra készítője nincs feljegyezve."
     }
+  },
+  "venn-6c-set-carroll": {
+    "title": {
+      "en": "Six triangles",
+      "hu": "Hat háromszög"
+    },
+    "family": "polygons",
+    "year": 2000,
+    "origin": "verified",
+    "refs": [
+      "carroll2000",
+      "carroll2007",
+      "ruskeyweston"
+    ],
+    "text": {
+      "en": "In 1984 Branko Grünbaum asked whether six triangles can form a Venn diagram. This is the first example that Jeremy Carroll found. It is drawn from the table of corner coordinates in the survey by Ruskey and Weston. According to the survey there are exactly 126 different diagrams of six triangles. Carroll, Ruskey and Weston proved that seven triangles cannot form a Venn diagram.",
+      "hu": "Branko Grünbaum 1984-ben tette fel a kérdést, hogy hat háromszög alkothat-e Venn-diagramot. Ez az első példa, amelyet Jeremy Carroll talált. A rajz a csúcsok koordinátáiból készült, Ruskey és Weston áttekintésének táblázata alapján. Az áttekintés szerint pontosan 126 különböző diagram rakható ki hat háromszögből. Carroll, Ruskey és Weston bebizonyította, hogy hét háromszög nem alkothat Venn-diagramot."
+    },
+    "note": {
+      "en": "The smallest region covers about 0.003 percent of the drawing. Zoom in to see it, or choose a region with the set keys.",
+      "hu": "A legkisebb tartomány a rajznak nagyjából 0,003 százaléka. Nagyíts rá, vagy válassz tartományt a halmazbillentyűkkel."
+    }
+  },
+  "venn-2p-set-polyomino": {
+    "title": {
+      "en": "Congruent polyominoes, two sets",
+      "hu": "Egybevágó poliominók, két halmaz"
+    },
+    "family": "polygons",
+    "year": 2007,
+    "origin": "verified",
+    "refs": [
+      "chowruskey2007"
+    ],
+    "text": {
+      "en": "Every curve is the outline of the same shape made of 2 squares, moved, turned or mirrored. Each of the 3 regions is exactly one square, so no smaller drawing of this kind exists. Mark Thompson found this example and posed the problem on a web page about recreational mathematics. It was published by Chow and Ruskey in 2007.",
+      "hu": "Minden görbe ugyanannak a 2 négyzetből álló alakzatnak a körvonala, eltolva, elforgatva vagy tükrözve. A 3 tartomány mindegyike pontosan egy négyzet, ezért ennél kisebb ilyen rajz nincs. A példát Mark Thompson találta, és ő vetette fel a feladatot is egy szórakoztató matematikáról szóló weboldalon. Chow és Ruskey 2007-ben közölte."
+    },
+    "note": {
+      "en": "The curves run along each other. Under the strict definition, where curves may meet only in finitely many points, this is not a Venn diagram. The letters of the squares were read from Figure 5 of the paper; the drawing is made from those letters.",
+      "hu": "A görbék egymáson futnak. A szigorú definíció szerint, amely csak véges sok közös pontot enged meg, ez nem Venn-diagram. A négyzetek betűit a cikk 5. ábrájáról olvastuk le; a rajz ezekből a betűkből készült."
+    }
+  },
+  "venn-3p-set-polyomino": {
+    "title": {
+      "en": "Congruent polyominoes, three sets",
+      "hu": "Egybevágó poliominók, három halmaz"
+    },
+    "family": "polygons",
+    "year": 2007,
+    "origin": "verified",
+    "refs": [
+      "chowruskey2007"
+    ],
+    "text": {
+      "en": "Every curve is the outline of the same shape made of 4 squares, moved, turned or mirrored. Each of the 7 regions is exactly one square, so no smaller drawing of this kind exists. Mark Thompson found this example and posed the problem on a web page about recreational mathematics. It was published by Chow and Ruskey in 2007.",
+      "hu": "Minden görbe ugyanannak a 4 négyzetből álló alakzatnak a körvonala, eltolva, elforgatva vagy tükrözve. A 7 tartomány mindegyike pontosan egy négyzet, ezért ennél kisebb ilyen rajz nincs. A példát Mark Thompson találta, és ő vetette fel a feladatot is egy szórakoztató matematikáról szóló weboldalon. Chow és Ruskey 2007-ben közölte."
+    },
+    "note": {
+      "en": "The curves run along each other. Under the strict definition, where curves may meet only in finitely many points, this is not a Venn diagram. The letters of the squares were read from Figure 5 of the paper; the drawing is made from those letters.",
+      "hu": "A görbék egymáson futnak. A szigorú definíció szerint, amely csak véges sok közös pontot enged meg, ez nem Venn-diagram. A négyzetek betűit a cikk 5. ábrájáról olvastuk le; a rajz ezekből a betűkből készült."
+    }
+  },
+  "venn-4p-set-polyomino": {
+    "title": {
+      "en": "Congruent polyominoes, four sets",
+      "hu": "Egybevágó poliominók, négy halmaz"
+    },
+    "family": "polygons",
+    "year": 2007,
+    "origin": "verified",
+    "refs": [
+      "chowruskey2007"
+    ],
+    "text": {
+      "en": "Every curve is the outline of the same shape made of 8 squares, moved, turned or mirrored. Each of the 15 regions is exactly one square, so no smaller drawing of this kind exists. Mark Thompson found this example and posed the problem on a web page about recreational mathematics. It was published by Chow and Ruskey in 2007.",
+      "hu": "Minden görbe ugyanannak a 8 négyzetből álló alakzatnak a körvonala, eltolva, elforgatva vagy tükrözve. A 15 tartomány mindegyike pontosan egy négyzet, ezért ennél kisebb ilyen rajz nincs. A példát Mark Thompson találta, és ő vetette fel a feladatot is egy szórakoztató matematikáról szóló weboldalon. Chow és Ruskey 2007-ben közölte."
+    },
+    "note": {
+      "en": "The curves run along each other. Under the strict definition, where curves may meet only in finitely many points, this is not a Venn diagram. The letters of the squares were read from Figure 5 of the paper; the drawing is made from those letters.",
+      "hu": "A görbék egymáson futnak. A szigorú definíció szerint, amely csak véges sok közös pontot enged meg, ez nem Venn-diagram. A négyzetek betűit a cikk 5. ábrájáról olvastuk le; a rajz ezekből a betűkből készült."
+    }
+  },
+  "venn-5p-set-polyomino": {
+    "title": {
+      "en": "Congruent polyominoes, five sets",
+      "hu": "Egybevágó poliominók, öt halmaz"
+    },
+    "family": "polygons",
+    "year": 2007,
+    "origin": "verified",
+    "refs": [
+      "chowruskey2007"
+    ],
+    "text": {
+      "en": "Every curve is the outline of the same shape made of 16 squares, moved, turned or mirrored. Each of the 31 regions is exactly one square, so no smaller drawing of this kind exists. Stirling Chow and Frank Ruskey found this example with a computer search. The problem comes from Mark Thompson, who solved it for two, three and four sets. It was published by Chow and Ruskey in 2007.",
+      "hu": "Minden görbe ugyanannak a 16 négyzetből álló alakzatnak a körvonala, eltolva, elforgatva vagy tükrözve. A 31 tartomány mindegyike pontosan egy négyzet, ezért ennél kisebb ilyen rajz nincs. A példát Stirling Chow és Frank Ruskey találta számítógépes kereséssel. A feladat Mark Thompsontól származik, aki két, három és négy halmazra oldotta meg. Chow és Ruskey 2007-ben közölte."
+    },
+    "note": {
+      "en": "The curves run along each other. Under the strict definition, where curves may meet only in finitely many points, this is not a Venn diagram. The letters of the squares were read from Figure 5 of the paper; the drawing is made from those letters.",
+      "hu": "A görbék egymáson futnak. A szigorú definíció szerint, amely csak véges sok közös pontot enged meg, ez nem Venn-diagram. A négyzetek betűit a cikk 5. ábrájáról olvastuk le; a rajz ezekből a betűkből készült."
+    }
+  },
+  "venn-7s01-set-symmetric": {
+    "title": {
+      "en": "Symmetric seven-set diagram, no. 1",
+      "hu": "Szimmetrikus hetes diagram, 1. sz."
+    },
+    "family": "symmetric",
+    "year": 2012,
+    "origin": "verified",
+    "refs": [
+      "mamakani2012",
+      "cao2010",
+      "ruskeyweston"
+    ],
+    "text": {
+      "en": "There are exactly 23 simple monotone symmetric Venn diagrams with seven sets, if mirror images and diagrams turned inside out are not counted separately. Six of them have polar symmetry; this is one of the other 17. It is number 1 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 132523243616245465163142461425351536.",
+      "hu": "Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 1., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 132523243616245465163142461425351536."
+    },
+    "note": {
+      "en": "The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.",
+      "hu": "A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk."
+    }
+  },
+  "venn-7s02-set-symmetric": {
+    "title": {
+      "en": "Symmetric seven-set diagram, no. 2",
+      "hu": "Szimmetrikus hetes diagram, 2. sz."
+    },
+    "family": "symmetric",
+    "year": 2012,
+    "origin": "verified",
+    "refs": [
+      "mamakani2012",
+      "cao2010",
+      "ruskeyweston"
+    ],
+    "text": {
+      "en": "There are exactly 23 simple monotone symmetric Venn diagrams with seven sets, if mirror images and diagrams turned inside out are not counted separately. Six of them have polar symmetry; this is one of the other 17. It is number 2 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 132524261624654515316541262535251326.",
+      "hu": "Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 2., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 132524261624654515316541262535251326."
+    },
+    "note": {
+      "en": "The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.",
+      "hu": "A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk."
+    }
+  },
+  "venn-7s03-set-symmetric": {
+    "title": {
+      "en": "Symmetric seven-set diagram, no. 3",
+      "hu": "Szimmetrikus hetes diagram, 3. sz."
+    },
+    "family": "symmetric",
+    "year": 2012,
+    "origin": "verified",
+    "refs": [
+      "mamakani2012",
+      "cao2010",
+      "ruskeyweston"
+    ],
+    "text": {
+      "en": "There are exactly 23 simple monotone symmetric Venn diagrams with seven sets, if mirror images and diagrams turned inside out are not counted separately. Six of them have polar symmetry; this is one of the other 17. It is number 3 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 132546146424654153516541263235321326.",
+      "hu": "Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 3., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 132546146424654153516541263235321326."
+    },
+    "note": {
+      "en": "The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.",
+      "hu": "A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk."
+    }
+  },
+  "venn-7s04-set-symmetric": {
+    "title": {
+      "en": "Symmetric seven-set diagram, no. 4",
+      "hu": "Szimmetrikus hetes diagram, 4. sz."
+    },
+    "family": "symmetric",
+    "year": 2012,
+    "origin": "verified",
+    "refs": [
+      "mamakani2012",
+      "cao2010",
+      "ruskeyweston"
+    ],
+    "text": {
+      "en": "There are exactly 23 simple monotone symmetric Venn diagrams with seven sets, if mirror images and diagrams turned inside out are not counted separately. Six of them have polar symmetry; this is one of the other 17. It is number 4 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 132565414654245415261362426321353136.",
+      "hu": "Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 4., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 132565414654245415261362426321353136."
+    },
+    "note": {
+      "en": "The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.",
+      "hu": "A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk."
+    }
+  },
+  "venn-7s05-set-symmetric": {
+    "title": {
+      "en": "Symmetric seven-set diagram, no. 5",
+      "hu": "Szimmetrikus hetes diagram, 5. sz."
+    },
+    "family": "symmetric",
+    "year": 2012,
+    "origin": "verified",
+    "refs": [
+      "mamakani2012",
+      "cao2010",
+      "ruskeyweston"
+    ],
+    "text": {
+      "en": "There are exactly 23 simple monotone symmetric Venn diagrams with seven sets, if mirror images and diagrams turned inside out are not counted separately. Six of them have polar symmetry; this is one of the other 17. It is number 5 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 132642632313513613526541464542541526.",
+      "hu": "Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 5., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 132642632313513613526541464542541526."
+    },
+    "note": {
+      "en": "The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.",
+      "hu": "A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk."
+    }
+  },
+  "venn-7s06-set-symmetric": {
+    "title": {
+      "en": "Symmetric seven-set diagram, no. 6",
+      "hu": "Szimmetrikus hetes diagram, 6. sz."
+    },
+    "family": "symmetric",
+    "year": 2012,
+    "origin": "verified",
+    "refs": [
+      "mamakani2012",
+      "cao2010",
+      "ruskeyweston"
+    ],
+    "text": {
+      "en": "There are exactly 23 simple monotone symmetric Venn diagrams with seven sets, if mirror images and diagrams turned inside out are not counted separately. Six of them have polar symmetry; this is one of the other 17. It is number 6 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 134526164626545615131516426213252136.",
+      "hu": "Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 6., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 134526164626545615131516426213252136."
+    },
+    "note": {
+      "en": "The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.",
+      "hu": "A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk."
+    }
+  },
+  "venn-7s07-set-symmetric": {
+    "title": {
+      "en": "Symmetric seven-set diagram, no. 7",
+      "hu": "Szimmetrikus hetes diagram, 7. sz."
+    },
+    "family": "symmetric",
+    "year": 2012,
+    "origin": "verified",
+    "refs": [
+      "mamakani2012",
+      "cao2010",
+      "ruskeyweston"
+    ],
+    "text": {
+      "en": "There are exactly 23 simple monotone symmetric Venn diagrams with seven sets, if mirror images and diagrams turned inside out are not counted separately. Six of them have polar symmetry; this is one of the other 17. It is number 7 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 134542461426545653135316426212325136.",
+      "hu": "Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 7., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 134542461426545653135316426212325136."
+    },
+    "note": {
+      "en": "The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.",
+      "hu": "A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk."
+    }
+  },
+  "venn-7s08-set-symmetric": {
+    "title": {
+      "en": "Symmetric seven-set diagram, no. 8",
+      "hu": "Szimmetrikus hetes diagram, 8. sz."
+    },
+    "family": "symmetric",
+    "year": 2012,
+    "origin": "verified",
+    "refs": [
+      "mamakani2012",
+      "cao2010",
+      "ruskeyweston"
+    ],
+    "text": {
+      "en": "There are exactly 23 simple monotone symmetric Venn diagrams with seven sets, if mirror images and diagrams turned inside out are not counted separately. Six of them have polar symmetry; this is one of the other 17. It is number 8 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 135246146246454153156541263253231326.",
+      "hu": "Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 8., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 135246146246454153156541263253231326."
+    },
+    "note": {
+      "en": "The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.",
+      "hu": "A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk."
+    }
+  },
+  "venn-7s09-set-symmetric": {
+    "title": {
+      "en": "Symmetric seven-set diagram, no. 9",
+      "hu": "Szimmetrikus hetes diagram, 9. sz."
+    },
+    "family": "symmetric",
+    "year": 2012,
+    "origin": "verified",
+    "refs": [
+      "mamakani2012",
+      "cao2010",
+      "ruskeyweston"
+    ],
+    "text": {
+      "en": "There are exactly 23 simple monotone symmetric Venn diagrams with seven sets, if mirror images and diagrams turned inside out are not counted separately. Six of them have polar symmetry; this is one of the other 17. It is number 9 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 135324361642545616361642461412131536.",
+      "hu": "Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 9., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 135324361642545616361642461412131536."
+    },
+    "note": {
+      "en": "The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.",
+      "hu": "A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk."
+    }
+  },
+  "venn-7s10-set-symmetric": {
+    "title": {
+      "en": "Symmetric seven-set diagram, no. 10",
+      "hu": "Szimmetrikus hetes diagram, 10. sz."
+    },
+    "family": "symmetric",
+    "year": 2012,
+    "origin": "verified",
+    "refs": [
+      "mamakani2012",
+      "cao2010",
+      "ruskeyweston"
+    ],
+    "text": {
+      "en": "There are exactly 23 simple monotone symmetric Venn diagrams with seven sets, if mirror images and diagrams turned inside out are not counted separately. Six of them have polar symmetry; this is one of the other 17. It is number 10 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 135325453616425426251613424614231536.",
+      "hu": "Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 10., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 135325453616425426251613424614231536."
+    },
+    "note": {
+      "en": "The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.",
+      "hu": "A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk."
+    }
+  },
+  "venn-7s11-set-symmetric": {
+    "title": {
+      "en": "Symmetric seven-set diagram, no. 11",
+      "hu": "Szimmetrikus hetes diagram, 11. sz."
+    },
+    "family": "symmetric",
+    "year": 2012,
+    "origin": "verified",
+    "refs": [
+      "mamakani2012",
+      "cao2010",
+      "ruskeyweston"
+    ],
+    "text": {
+      "en": "There are exactly 23 simple monotone symmetric Venn diagrams with seven sets, if mirror images and diagrams turned inside out are not counted separately. Six of them have polar symmetry; this is one of the other 17. It is number 11 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, without the last digit; it lists the curves that one curve crosses on its way round: 135325464536125426162513424316142536.",
+      "hu": "Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 11., soronként számolva. A cikk ezt a kódot írja mellé, az utolsó számjegy nélkül; a kód sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 135325464536125426162513424316142536."
+    },
+    "note": {
+      "en": "The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew. In the paper this code has only 35 of its 36 digits. The last digit, 6, is ours: with it the code belongs to the only diagram that no other code in the figure describes.",
+      "hu": "A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk. A cikkben ez a kód 36 helyett csak 35 számjegyű. Az utolsó számjegyet, a 6-ost mi tettük hozzá: ezzel éppen azt a diagramot írja le, amelyhez az ábrán nem tartozik más kód."
+    }
+  },
+  "venn-7s12-set-symmetric": {
+    "title": {
+      "en": "Symmetric seven-set diagram, no. 12",
+      "hu": "Szimmetrikus hetes diagram, 12. sz."
+    },
+    "family": "symmetric",
+    "year": 2012,
+    "origin": "verified",
+    "refs": [
+      "mamakani2012",
+      "cao2010",
+      "ruskeyweston"
+    ],
+    "text": {
+      "en": "There are exactly 23 simple monotone symmetric Venn diagrams with seven sets, if mirror images and diagrams turned inside out are not counted separately. Six of them have polar symmetry; this is one of the other 17. It is number 12 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 136426232135161535256541462524251526.",
+      "hu": "Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 12., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 136426232135161535256541462524251526."
+    },
+    "note": {
+      "en": "The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.",
+      "hu": "A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk."
+    }
+  },
+  "venn-7s13-set-symmetric": {
+    "title": {
+      "en": "Symmetric seven-set diagram, no. 13",
+      "hu": "Szimmetrikus hetes diagram, 13. sz."
+    },
+    "family": "symmetric",
+    "year": 2012,
+    "origin": "verified",
+    "refs": [
+      "mamakani2012",
+      "cao2010",
+      "ruskeyweston"
+    ],
+    "text": {
+      "en": "There are exactly 23 simple monotone symmetric Venn diagrams with seven sets, if mirror images and diagrams turned inside out are not counted separately. Six of them have polar symmetry; this is one of the other 17. It is number 13 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 143454261642453635153564162123252316.",
+      "hu": "Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 13., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 143454261642453635153564162123252316."
+    },
+    "note": {
+      "en": "The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.",
+      "hu": "A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk."
+    }
+  },
+  "venn-7s14-set-symmetric": {
+    "title": {
+      "en": "Symmetric seven-set diagram, no. 14",
+      "hu": "Szimmetrikus hetes diagram, 14. sz."
+    },
+    "family": "symmetric",
+    "year": 2012,
+    "origin": "verified",
+    "refs": [
+      "mamakani2012newroz",
+      "mamakani2012",
+      "cao2010",
+      "ruskeyweston"
+    ],
+    "text": {
+      "en": "There are exactly 23 simple monotone symmetric Venn diagrams with seven sets, if mirror images and diagrams turned inside out are not counted separately. Six of them have polar symmetry; this is one of the other 17. It is number 14 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 143526164626461516361516141613252316. Mamakani and Ruskey call it M4. It has crosscut symmetry, the property that later led to the first simple symmetric diagram with eleven sets.",
+      "hu": "Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 14., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 143526164626461516361516141613252316. Mamakani és Ruskey M4 néven említi. Átmetszési szimmetriája (crosscut symmetry) van; ez a tulajdonság vezetett el később az első egyszerű, szimmetrikus, tizenegy halmazos diagramhoz."
+    },
+    "note": {
+      "en": "The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.",
+      "hu": "A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk."
+    }
+  },
+  "venn-7s15-set-symmetric": {
+    "title": {
+      "en": "Symmetric seven-set diagram, no. 15",
+      "hu": "Szimmetrikus hetes diagram, 15. sz."
+    },
+    "family": "symmetric",
+    "year": 2012,
+    "origin": "verified",
+    "refs": [
+      "mamakani2012",
+      "cao2010",
+      "ruskeyweston"
+    ],
+    "text": {
+      "en": "There are exactly 23 simple monotone symmetric Venn diagrams with seven sets, if mirror images and diagrams turned inside out are not counted separately. Six of them have polar symmetry; this is one of the other 17. It is number 15 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 143626351535161526362526141614252416.",
+      "hu": "Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 15., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 143626351535161526362526141614252416."
+    },
+    "note": {
+      "en": "The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.",
+      "hu": "A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk."
+    }
+  },
+  "venn-7s16-set-symmetric": {
+    "title": {
+      "en": "Symmetric seven-set diagram, no. 16",
+      "hu": "Szimmetrikus hetes diagram, 16. sz."
+    },
+    "family": "symmetric",
+    "year": 2012,
+    "origin": "verified",
+    "refs": [
+      "mamakani2012",
+      "cao2010",
+      "ruskeyweston"
+    ],
+    "text": {
+      "en": "There are exactly 23 simple monotone symmetric Venn diagrams with seven sets, if mirror images and diagrams turned inside out are not counted separately. Six of them have polar symmetry; this is one of the other 17. It is number 16 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 146326354143161526365613431614254216.",
+      "hu": "Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 16., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 146326354143161526365613431614254216."
+    },
+    "note": {
+      "en": "The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.",
+      "hu": "A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk."
+    }
+  },
+  "venn-7s17-set-symmetric": {
+    "title": {
+      "en": "Symmetric seven-set diagram, no. 17",
+      "hu": "Szimmetrikus hetes diagram, 17. sz."
+    },
+    "family": "symmetric",
+    "year": 2012,
+    "origin": "verified",
+    "refs": [
+      "mamakani2012",
+      "cao2010",
+      "ruskeyweston"
+    ],
+    "text": {
+      "en": "There are exactly 23 simple monotone symmetric Venn diagrams with seven sets, if mirror images and diagrams turned inside out are not counted separately. Six of them have polar symmetry; this is one of the other 17. It is number 17 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 152623251343642541261643263545154316.",
+      "hu": "Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 17., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 152623251343642541261643263545154316."
+    },
+    "note": {
+      "en": "The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.",
+      "hu": "A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk."
+    }
+  },
+  "venn-11-set-newroz": {
+    "title": {
+      "en": "Newroz",
+      "hu": "Newroz"
+    },
+    "family": "symmetric",
+    "year": 2012,
+    "origin": "verified",
+    "featured": true,
+    "refs": [
+      "mamakani2012newroz"
+    ],
+    "text": {
+      "en": "The first simple symmetric Venn diagram with eleven sets, discovered by Khalegh Mamakani and Frank Ruskey in March 2012. Whether one exists had been an open question since the 1960s. They named it after the Kurdish and Persian spring festival; the word means “the new day”, and it also sounds like “new rose”. It has 2047 regions and 2046 crossing points. The drawing is made from the crossing sequence printed in their paper.",
+      "hu": "Az első egyszerű, szimmetrikus Venn-diagram tizenegy halmazra. Khalegh Mamakani és Frank Ruskey fedezte fel 2012 márciusában; az 1960-as évek óta nyitott kérdés volt, hogy létezik-e ilyen. A kurd és perzsa tavaszünnepről nevezték el: a szó jelentése „az új nap”, angolul pedig úgy hangzik, mint a „new rose”, azaz új rózsa. 2047 tartománya és 2046 metszéspontja van. A rajz a cikkükben közölt metszéssorozatból készült."
+    },
+    "note": {
+      "en": "The layout is our own: crossings of the same depth lie on one circle and are spread evenly, as far as their order allows.",
+      "hu": "Az elrendezés a miénk: az azonos mélységű metszéspontok egy körön vannak, egyenletesen elosztva, amennyire a sorrendjük engedi."
+    }
   }
 }

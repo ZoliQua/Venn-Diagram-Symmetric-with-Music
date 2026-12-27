@@ -1,8 +1,8 @@
 {
   "name": "venn-diagram-music",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
-  "description": "Play, compare and verify 41 Venn and Euler diagrams with two to eight sets",
+  "description": "Play, compare and verify 64 Venn and Euler diagrams with two to eleven sets",
   "license": "MIT",
   "type": "module",
   "repository": {

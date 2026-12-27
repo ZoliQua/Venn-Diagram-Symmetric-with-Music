@@ -13,8 +13,8 @@ ROOT = pathlib.Path(__file__).parent.parent
 NOT_VENN = {"venn-4e-set-euler": "euler", "venn-7a-set-edwards": "independent", "venn-8-set": "independent"}
 SYMMETRIC = {
     "victoria", "adelaide", "massey", "manawatu", "palmerston_north", "hamilton", "5",
-    "venn-2-set", "venn-3-set",
-}
+    "venn-2-set", "venn-3-set", "venn-11-set-newroz",
+} | {f"venn-7s{i:02d}-set-symmetric" for i in range(1, 18)}
 POLAR_SYMMETRIC = {"victoria", "adelaide", "massey", "manawatu", "palmerston_north", "hamilton"}
 
 
@@ -57,7 +57,14 @@ def test_redrawn_originals_are_the_diagrams_they_are_named_after():
 def test_every_model_has_a_check_and_a_description(checks, content):
     assert set(checks) == set(content)
     assert {p.stem for p in (ROOT / "models").glob("*.svg")} <= set(checks)
-    assert len(checks) == 41
+    assert len(checks) == 64
+
+
+def test_new_diagrams_are_not_redrawings_of_others():
+    catalogue = json.loads((ROOT / "app/data/catalogue.json").read_text("utf-8"))
+    new = [e for e in catalogue["diagrams"] if "7s" in e["id"]]
+    assert len(new) == 17
+    assert not any(e["twins"] for e in new)
 
 
 def test_exactly_three_diagrams_are_not_venn_diagrams(checks):
@@ -76,7 +83,7 @@ def test_symmetry(checks):
     # Henderson 1963: a symmetric Venn diagram needs a prime number of sets.
     for name, check in checks.items():
         if check["symmetric"] and check["status"] in ("venn", "shared"):
-            assert check["n"] in (2, 3, 5, 7), name
+            assert check["n"] in (2, 3, 5, 7, 11), name
 
 
 def test_the_six_originals_are_monotone_and_polar_symmetric(checks):

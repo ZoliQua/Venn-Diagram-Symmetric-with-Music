@@ -326,8 +326,13 @@ function startTour() {
             tour.timer = setTimeout(() => stopTour(true), pause);
         }
     };
-    beat();
     tourButton();
+    // Without this wait the first regions would be silent on a slow line. If
+    // the sounds cannot be loaded, the tour starts anyway and says why.
+    const mine = tour;
+    const begin = () => tour === mine && beat();
+    player.wake().catch(() => {});
+    player.load(instrument()).then(begin, begin);
 }
 
 function stopTour(ringOn = false) {

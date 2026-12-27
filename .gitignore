@@ -135,3 +135,4 @@ venv/
 test-results/
 playwright-report/
 .ruff_cache/
+.env*

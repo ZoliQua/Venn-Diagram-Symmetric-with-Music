@@ -6,7 +6,7 @@
 
 Webalkalmazás, amely hangszert csinál a Venn-diagramokból. Minden halmaz egy hang, minden tartomány egy akkord. 41 diagram van benne két–nyolc halmazzal. Az app mindegyikről leírja, honnan származik, és megmutatja a geometria automatikus ellenőrzésének eredményét.
 
-<!-- live-link -->
+**[Az app megnyitása: venn-diagram-music.vercel.app](https://venn-diagram-music.vercel.app/)**
 
 ![Grünbaum öt ellipszise üvegablak stílusban](docs/images/app-hu.jpg)
 

@@ -56,6 +56,11 @@ test("a missing region says so", async ({ page }) => {
 
 test("play through visits every region and stops", async ({ page }) => {
     test.setTimeout(60_000);
+    // Slow sounds must not swallow the first regions.
+    await page.route("**/sounds/bell/*", async (route) => {
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        await route.continue();
+    });
     await open(page, "?d=venn-3-set&bpm=300&inst=bell");
     await page.click("#play-all");
     await expect(page.locator("#play-all")).toHaveText("Stop");
@@ -295,7 +300,7 @@ test("without data the page explains itself and help still opens", async ({ page
 });
 
 test("sliding with the mouse plays and names each region", async ({ page }) => {
-    await open(page, "?d=venn-2-set");
+    await open(page, "?d=venn-2-set&inst=pure");
     const box = await page.locator("#stage").boundingBox();
     const y = box.y + box.height / 2;
     const middle = box.x + box.width / 2;

@@ -6,7 +6,7 @@
 
 A web app that turns Venn diagrams into instruments. Every set is a note, every region is a chord. It contains 41 diagrams with two to eight sets. For each of them the app says where it comes from and shows the result of an automatic check of its geometry.
 
-<!-- live-link -->
+**[Open the app: venn-diagram-music.vercel.app](https://venn-diagram-music.vercel.app/)**
 
 ![The Victoria diagram with the notes of one region](docs/images/app-en.jpg)
 

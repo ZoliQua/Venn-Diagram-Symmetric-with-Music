@@ -5,6 +5,7 @@ type: software
 version: 2.0.0
 date-released: "2026-12-27"
 license: MIT
+url: https://venn-diagram-music.vercel.app/
 repository-code: https://github.com/ZoliQua/Venn-Diagram-Symmetric-with-Music
 abstract: >-
   Web app and atlas of 41 Venn and Euler diagrams with two to eight sets.

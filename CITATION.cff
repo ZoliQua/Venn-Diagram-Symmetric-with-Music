@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: Venn Diagram Music
+message: If you use this software or its atlas of diagrams, please cite it as below.
+type: software
+version: 2.0.0
+date-released: "2026-12-27"
+license: MIT
+repository-code: https://github.com/ZoliQua/Venn-Diagram-Symmetric-with-Music
+abstract: >-
+  Web app and atlas of 41 Venn and Euler diagrams with two to eight sets.
+  Every diagram can be played as chords, is checked from its geometry, and is
+  described with its source.
+keywords: [Venn diagram, Euler diagram, symmetric Venn diagram, set theory, music]
+authors:
+  - given-names: Zoltán
+    family-names: Dul
+  - given-names: Nathan
+    family-names: Ho
+references:
+  - type: software
+    title: venn7
+    authors:
+      - given-names: Nathan
+        family-names: Ho
+    year: 2021
+    url: https://github.com/nhthn/venn7

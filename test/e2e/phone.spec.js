@@ -48,6 +48,17 @@ test("phone: two fingers zoom, one finger plays, and the page still scrolls", as
     await page.touchscreen.tap(x, y);
     await expect.poll(() => started(page)).toBeGreaterThan(before);
 
+    // A pinch does not stop a play-through.
+    await page.tap("#play-all");
+    await touch("touchStart", [x - 30, y]);
+    await touch("touchStart", [x - 30, y], [x + 30, y]);
+    await touch("touchMove", [x - 40, y], [x + 40, y]);
+    await touch("touchEnd");
+    await expect(page.locator("#play-all")).toHaveText("Stop");
+    const playing = await started(page);
+    await expect.poll(() => started(page)).toBeGreaterThan(playing);
+    await page.tap("#play-all");
+
     await page.tap("#zoom-reset");
     expect(await width()).toBe(106);
     // A finger that starts in the corner of the drawing scrolls the page.
@@ -59,4 +70,23 @@ test("phone: two fingers zoom, one finger plays, and the page still scrolls", as
     await page.mouse.wheel(0, 120);
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(50);
     expect(await width()).toBe(106);
+});
+
+test("no window size cuts anything off or hides regions under the buttons", async ({ page }) => {
+    for (const [width, height] of [[320, 640], [720, 1000], [844, 390], [900, 500], [820, 1180], [1000, 1300], [1024, 700], [1100, 800], [1440, 900]]) {
+        await page.setViewportSize({ width, height });
+        for (const id of ["venn-11-set-newroz", "victoria"]) {
+            await open(page, `?d=${id}`);
+            await page.click("[data-lang=hu]");
+            const size = `${id} ${width}x${height}`;
+            expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), size).toBeLessThanOrEqual(0);
+            await page.click("#help", { timeout: 3000 });
+            await page.keyboard.press("Escape");
+            const stage = await page.locator("#stage").boundingBox();
+            const zoom = await page.locator(".zoom").boundingBox();
+            const apart = zoom.x + zoom.width <= stage.x + 1 || zoom.y >= stage.y + stage.height - 1;
+            expect(apart, size).toBe(true);
+            expect(Math.min(stage.width, stage.height), size).toBeGreaterThan(150);
+        }
+    }
 });

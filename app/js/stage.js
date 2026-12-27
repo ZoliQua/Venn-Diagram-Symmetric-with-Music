@@ -68,7 +68,7 @@ export class Stage {
     wireZoom(onPinch) {
         const svg = this.svg;
         this.touches = new Map();
-        this.dragging = false;
+        this.dragging = null;
         svg.addEventListener("wheel", (event) => {
             // On a page that scrolls, the plain wheel scrolls it. A pinch on a
             // touchpad arrives as a wheel with ctrlKey.
@@ -88,7 +88,7 @@ export class Stage {
             const drag = event.pointerType === "mouse" && event.button === 0 && event.shiftKey;
             if (drag) {
                 event.preventDefault();
-                this.dragging = true;
+                this.dragging = { x: event.clientX, y: event.clientY };
                 svg.setPointerCapture(event.pointerId);
             }
             if (event.pointerType !== "touch") return;
@@ -100,7 +100,10 @@ export class Stage {
             }
         });
         svg.addEventListener("pointermove", (event) => {
-            if (this.dragging) this.moveBy(event.movementX, event.movementY);
+            if (this.dragging) {
+                this.moveBy(event.clientX - this.dragging.x, event.clientY - this.dragging.y);
+                this.dragging = { x: event.clientX, y: event.clientY };
+            }
             if (!this.touches.has(event.pointerId)) return;
             const two = this.touches.size === 2;
             const before = two && middle();
@@ -113,12 +116,12 @@ export class Stage {
         for (const kind of ["pointerup", "pointercancel"]) {
             window.addEventListener(kind, (event) => {
                 this.touches.delete(event.pointerId);
-                this.dragging = false;
+                this.dragging = null;
             });
         }
         window.addEventListener("blur", () => {
             this.touches.clear();
-            this.dragging = false;
+            this.dragging = null;
         });
     }
 

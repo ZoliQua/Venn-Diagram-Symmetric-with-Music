@@ -106,7 +106,8 @@ A MIDI-hang száma a tartomány száma: a 0. bit az A halmaz, az 1. bit a B halm
 | Halmazok | Csatornák | Tartomány |
 | --- | --- | --- |
 | legfeljebb 7 | bármelyik, a 2. kivételével | hang |
-| 8 | 1. és 2. | hang, hang + 128 |
+| 8 | 2. | hang + 128 |
+| 8 | bármelyik másik | hang |
 | 11 | 1–16. | hang + 128 × (csatorna − 1), legfeljebb 2047 |
 
 ## Köszönet

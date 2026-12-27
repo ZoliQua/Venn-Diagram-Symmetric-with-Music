@@ -630,7 +630,7 @@ Sources: [Edwards 1989](#edwards1989), [Csanády 2026](#csanady2026).
 
 `venn-7s01-set-symmetric`
 
-There are exactly 23 simple monotone symmetric Venn diagrams with seven sets. Six of them have polar symmetry; this is one of the other 17. It is number 1 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 132523243616245465163142461425351536.
+There are exactly 23 simple monotone symmetric Venn diagrams with seven sets, if mirror images and diagrams turned inside out are not counted separately. Six of them have polar symmetry; this is one of the other 17. It is number 1 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 132523243616245465163142461425351536.
 
 The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.
 
@@ -642,7 +642,7 @@ Sources: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Rusk
 
 `venn-7s02-set-symmetric`
 
-There are exactly 23 simple monotone symmetric Venn diagrams with seven sets. Six of them have polar symmetry; this is one of the other 17. It is number 2 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 132524261624654515316541262535251326.
+There are exactly 23 simple monotone symmetric Venn diagrams with seven sets, if mirror images and diagrams turned inside out are not counted separately. Six of them have polar symmetry; this is one of the other 17. It is number 2 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 132524261624654515316541262535251326.
 
 The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.
 
@@ -654,7 +654,7 @@ Sources: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Rusk
 
 `venn-7s03-set-symmetric`
 
-There are exactly 23 simple monotone symmetric Venn diagrams with seven sets. Six of them have polar symmetry; this is one of the other 17. It is number 3 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 132546146424654153516541263235321326.
+There are exactly 23 simple monotone symmetric Venn diagrams with seven sets, if mirror images and diagrams turned inside out are not counted separately. Six of them have polar symmetry; this is one of the other 17. It is number 3 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 132546146424654153516541263235321326.
 
 The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.
 
@@ -666,7 +666,7 @@ Sources: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Rusk
 
 `venn-7s04-set-symmetric`
 
-There are exactly 23 simple monotone symmetric Venn diagrams with seven sets. Six of them have polar symmetry; this is one of the other 17. It is number 4 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 132565414654245415261362426321353136.
+There are exactly 23 simple monotone symmetric Venn diagrams with seven sets, if mirror images and diagrams turned inside out are not counted separately. Six of them have polar symmetry; this is one of the other 17. It is number 4 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 132565414654245415261362426321353136.
 
 The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.
 
@@ -678,7 +678,7 @@ Sources: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Rusk
 
 `venn-7s05-set-symmetric`
 
-There are exactly 23 simple monotone symmetric Venn diagrams with seven sets. Six of them have polar symmetry; this is one of the other 17. It is number 5 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 132642632313513613526541464542541526.
+There are exactly 23 simple monotone symmetric Venn diagrams with seven sets, if mirror images and diagrams turned inside out are not counted separately. Six of them have polar symmetry; this is one of the other 17. It is number 5 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 132642632313513613526541464542541526.
 
 The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.
 
@@ -690,7 +690,7 @@ Sources: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Rusk
 
 `venn-7s06-set-symmetric`
 
-There are exactly 23 simple monotone symmetric Venn diagrams with seven sets. Six of them have polar symmetry; this is one of the other 17. It is number 6 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 134526164626545615131516426213252136.
+There are exactly 23 simple monotone symmetric Venn diagrams with seven sets, if mirror images and diagrams turned inside out are not counted separately. Six of them have polar symmetry; this is one of the other 17. It is number 6 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 134526164626545615131516426213252136.
 
 The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.
 
@@ -702,7 +702,7 @@ Sources: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Rusk
 
 `venn-7s07-set-symmetric`
 
-There are exactly 23 simple monotone symmetric Venn diagrams with seven sets. Six of them have polar symmetry; this is one of the other 17. It is number 7 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 134542461426545653135316426212325136.
+There are exactly 23 simple monotone symmetric Venn diagrams with seven sets, if mirror images and diagrams turned inside out are not counted separately. Six of them have polar symmetry; this is one of the other 17. It is number 7 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 134542461426545653135316426212325136.
 
 The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.
 
@@ -714,7 +714,7 @@ Sources: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Rusk
 
 `venn-7s08-set-symmetric`
 
-There are exactly 23 simple monotone symmetric Venn diagrams with seven sets. Six of them have polar symmetry; this is one of the other 17. It is number 8 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 135246146246454153156541263253231326.
+There are exactly 23 simple monotone symmetric Venn diagrams with seven sets, if mirror images and diagrams turned inside out are not counted separately. Six of them have polar symmetry; this is one of the other 17. It is number 8 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 135246146246454153156541263253231326.
 
 The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.
 
@@ -726,7 +726,7 @@ Sources: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Rusk
 
 `venn-7s09-set-symmetric`
 
-There are exactly 23 simple monotone symmetric Venn diagrams with seven sets. Six of them have polar symmetry; this is one of the other 17. It is number 9 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 135324361642545616361642461412131536.
+There are exactly 23 simple monotone symmetric Venn diagrams with seven sets, if mirror images and diagrams turned inside out are not counted separately. Six of them have polar symmetry; this is one of the other 17. It is number 9 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 135324361642545616361642461412131536.
 
 The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.
 
@@ -738,7 +738,7 @@ Sources: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Rusk
 
 `venn-7s10-set-symmetric`
 
-There are exactly 23 simple monotone symmetric Venn diagrams with seven sets. Six of them have polar symmetry; this is one of the other 17. It is number 10 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 135325453616425426251613424614231536.
+There are exactly 23 simple monotone symmetric Venn diagrams with seven sets, if mirror images and diagrams turned inside out are not counted separately. Six of them have polar symmetry; this is one of the other 17. It is number 10 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 135325453616425426251613424614231536.
 
 The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.
 
@@ -750,7 +750,7 @@ Sources: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Rusk
 
 `venn-7s11-set-symmetric`
 
-There are exactly 23 simple monotone symmetric Venn diagrams with seven sets. Six of them have polar symmetry; this is one of the other 17. It is number 11 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 135325464536125426162513424316142536.
+There are exactly 23 simple monotone symmetric Venn diagrams with seven sets, if mirror images and diagrams turned inside out are not counted separately. Six of them have polar symmetry; this is one of the other 17. It is number 11 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, without the last digit; it lists the curves that one curve crosses on its way round: 135325464536125426162513424316142536.
 
 The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew. In the paper this code has only 35 of its 36 digits. The last digit, 6, is ours: with it the code belongs to the only diagram that no other code in the figure describes.
 
@@ -762,7 +762,7 @@ Sources: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Rusk
 
 `venn-7s12-set-symmetric`
 
-There are exactly 23 simple monotone symmetric Venn diagrams with seven sets. Six of them have polar symmetry; this is one of the other 17. It is number 12 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 136426232135161535256541462524251526.
+There are exactly 23 simple monotone symmetric Venn diagrams with seven sets, if mirror images and diagrams turned inside out are not counted separately. Six of them have polar symmetry; this is one of the other 17. It is number 12 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 136426232135161535256541462524251526.
 
 The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.
 
@@ -774,7 +774,7 @@ Sources: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Rusk
 
 `venn-7s13-set-symmetric`
 
-There are exactly 23 simple monotone symmetric Venn diagrams with seven sets. Six of them have polar symmetry; this is one of the other 17. It is number 13 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 143454261642453635153564162123252316.
+There are exactly 23 simple monotone symmetric Venn diagrams with seven sets, if mirror images and diagrams turned inside out are not counted separately. Six of them have polar symmetry; this is one of the other 17. It is number 13 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 143454261642453635153564162123252316.
 
 The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.
 
@@ -786,7 +786,7 @@ Sources: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Rusk
 
 `venn-7s14-set-symmetric`
 
-There are exactly 23 simple monotone symmetric Venn diagrams with seven sets. Six of them have polar symmetry; this is one of the other 17. It is number 14 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 143526164626461516361516141613252316. Mamakani and Ruskey call it M4. It has crosscut symmetry, the property that later led to the first simple symmetric diagram with eleven sets.
+There are exactly 23 simple monotone symmetric Venn diagrams with seven sets, if mirror images and diagrams turned inside out are not counted separately. Six of them have polar symmetry; this is one of the other 17. It is number 14 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 143526164626461516361516141613252316. Mamakani and Ruskey call it M4. It has crosscut symmetry, the property that later led to the first simple symmetric diagram with eleven sets.
 
 The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.
 
@@ -798,7 +798,7 @@ Sources: [Mamakani & Ruskey 2012](#mamakani2012newroz), [Mamakani, Myrvold & Rus
 
 `venn-7s15-set-symmetric`
 
-There are exactly 23 simple monotone symmetric Venn diagrams with seven sets. Six of them have polar symmetry; this is one of the other 17. It is number 15 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 143626351535161526362526141614252416.
+There are exactly 23 simple monotone symmetric Venn diagrams with seven sets, if mirror images and diagrams turned inside out are not counted separately. Six of them have polar symmetry; this is one of the other 17. It is number 15 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 143626351535161526362526141614252416.
 
 The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.
 
@@ -810,7 +810,7 @@ Sources: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Rusk
 
 `venn-7s16-set-symmetric`
 
-There are exactly 23 simple monotone symmetric Venn diagrams with seven sets. Six of them have polar symmetry; this is one of the other 17. It is number 16 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 146326354143161526365613431614254216.
+There are exactly 23 simple monotone symmetric Venn diagrams with seven sets, if mirror images and diagrams turned inside out are not counted separately. Six of them have polar symmetry; this is one of the other 17. It is number 16 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 146326354143161526365613431614254216.
 
 The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.
 
@@ -822,7 +822,7 @@ Sources: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Rusk
 
 `venn-7s17-set-symmetric`
 
-There are exactly 23 simple monotone symmetric Venn diagrams with seven sets. Six of them have polar symmetry; this is one of the other 17. It is number 17 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 152623251343642541261643263545154316.
+There are exactly 23 simple monotone symmetric Venn diagrams with seven sets, if mirror images and diagrams turned inside out are not counted separately. Six of them have polar symmetry; this is one of the other 17. It is number 17 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 152623251343642541261643263545154316.
 
 The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.
 
@@ -884,7 +884,7 @@ Sources: [Edwards 1989](#edwards1989), [Csanády 2026](#csanady2026).
 
 The first simple symmetric Venn diagram with eleven sets, discovered by Khalegh Mamakani and Frank Ruskey in March 2012. Whether one exists had been an open question since the 1960s. They named it after the Kurdish and Persian spring festival; the word means “the new day”, and it also sounds like “new rose”. It has 2047 regions and 2046 crossing points. The drawing is made from the crossing sequence printed in their paper.
 
-The layout is our own: crossings of the same depth lie on one circle and are spread as evenly as their order allows.
+The layout is our own: crossings of the same depth lie on one circle and are spread evenly, as far as their order allows.
 
 Check: Venn diagram; 2047 of 2047 regions present and connected, 2046 crossings.
 

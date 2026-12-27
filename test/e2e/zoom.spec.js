@@ -146,3 +146,13 @@ test("eleven sets: MIDI channels 1 to 16 reach all regions", async ({ page }) =>
     await expect.poll(() => started(page)).toBe(11);
     await expect(page.locator("#readout")).toContainText("In every set");
 });
+
+test("a region chosen with the set keys comes into view", async ({ page }) => {
+    await open(page, "?d=venn-11-set-newroz");
+    const { spots } = read("diagrams/venn-11-set-newroz.json");
+    for (let i = 0; i < 5; i++) await page.click("#zoom-in");
+    await page.keyboard.press("a");
+    const [x, y, width] = await viewBox(page);
+    expect(Math.abs(spots[1][0] - x - width / 2)).toBeLessThan(width / 2);
+    expect(Math.abs(spots[1][1] - y - width / 2)).toBeLessThan(width / 2);
+});

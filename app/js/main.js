@@ -31,6 +31,7 @@ let loadTurn = 0;
 let wanted = null; // the diagram asked for last, shown or still loading
 let message = [null]; // the current notice, kept for a change of language
 let urlTimer = 0;
+let zoomTimer = 0;
 const cache = new Map();
 const player = new Player();
 
@@ -276,8 +277,8 @@ function silent() {
 }
 
 function press(region) {
+    before = { chosen, built, tour };
     stopTour();
-    before = { chosen, built };
     chosen = region;
     built = false;
     sound(region);
@@ -293,6 +294,8 @@ function unpress() {
     if (before) ({ chosen, built } = before);
     clearTimeout(soundingTimer);
     silent();
+    if (before?.tour) runTour(before.tour.order, before.tour.at);
+    before = null;
 }
 
 function toggleSet(i) {
@@ -305,6 +308,7 @@ function toggleSet(i) {
         player.play([notes[i]], { instrument: instrument() })
             .catch(() => notice("soundFailed", {}, () => { notice(null); warmUp(); }));
     }
+    stage.reveal(chosen);
     update();
 }
 
@@ -328,9 +332,12 @@ function startTour() {
         $("phrase-info").textContent = t("phraseEmpty", { max: MAX_PHRASE });
         return;
     }
-    const order = state.order === "phrase" ? phrase : playOrder(state.order, data);
     chosen = 0;
-    tour = { order, at: 0 };
+    runTour(state.order === "phrase" ? phrase : playOrder(state.order, data), 0);
+}
+
+function runTour(order, at) {
+    tour = { order, at };
     const beat = () => {
         const pause = 60000 / Number(state.bpm);
         sound(tour.order[tour.at], { hold: pause * 0.95 });
@@ -663,6 +670,8 @@ function pickLanguage(code) {
 /* ---------- events ---------- */
 
 function onKey(event) {
+    // Holding a key down repeats steps, zoom and moves, but does not flicker sets.
+    if (event.repeat && /^[a-kp1-9]$/i.test(event.key)) return;
     if (event.ctrlKey || event.metaKey || event.altKey || event.defaultPrevented) return;
     if (!$("shortcuts").checked || $("help-dialog").open || !data) return;
     const target = event.target;
@@ -715,7 +724,12 @@ function zoomButtons(k) {
     // Not "disabled": that would drop the keyboard focus.
     for (const id of ["zoom-out", "zoom-reset"]) $(id).setAttribute("aria-disabled", String(k === 1));
     $("zoom-in").setAttribute("aria-disabled", String(k >= MAX_ZOOM));
-    $("zoom-value").textContent = t("zoomValue", { k: k < 10 ? Math.round(k * 10) / 10 : Math.round(k) });
+    // Written with a delay, so that a screen reader hears one value per movement.
+    clearTimeout(zoomTimer);
+    zoomTimer = setTimeout(() => {
+        const text = t("zoomValue", { k: k < 10 ? Math.round(k * 10) / 10 : Math.round(k) });
+        if ($("zoom-value").textContent !== text) $("zoom-value").textContent = text;
+    }, 200);
 }
 
 function onMidi({ region, on, velocity }) {

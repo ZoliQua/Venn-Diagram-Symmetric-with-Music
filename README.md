@@ -104,7 +104,8 @@ The note number is the region number: bit 0 stands for set A, bit 1 for set B, a
 | Sets | Channels | Region |
 | --- | --- | --- |
 | up to 7 | any except 2 | note |
-| 8 | 1 and 2 | note, note + 128 |
+| 8 | 2 | note + 128 |
+| 8 | any other | note |
 | 11 | 1 to 16 | note + 128 × (channel − 1), up to 2047 |
 
 ## Credits

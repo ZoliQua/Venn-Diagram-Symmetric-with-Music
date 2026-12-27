@@ -630,7 +630,7 @@ Források: [Edwards 1989](#edwards1989), [Csanády 2026](#csanady2026).
 
 `venn-7s01-set-symmetric`
 
-Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 1., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 132523243616245465163142461425351536.
+Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 1., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 132523243616245465163142461425351536.
 
 A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk.
 
@@ -642,7 +642,7 @@ Források: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ru
 
 `venn-7s02-set-symmetric`
 
-Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 2., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 132524261624654515316541262535251326.
+Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 2., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 132524261624654515316541262535251326.
 
 A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk.
 
@@ -654,7 +654,7 @@ Források: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ru
 
 `venn-7s03-set-symmetric`
 
-Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 3., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 132546146424654153516541263235321326.
+Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 3., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 132546146424654153516541263235321326.
 
 A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk.
 
@@ -666,7 +666,7 @@ Források: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ru
 
 `venn-7s04-set-symmetric`
 
-Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 4., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 132565414654245415261362426321353136.
+Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 4., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 132565414654245415261362426321353136.
 
 A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk.
 
@@ -678,7 +678,7 @@ Források: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ru
 
 `venn-7s05-set-symmetric`
 
-Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 5., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 132642632313513613526541464542541526.
+Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 5., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 132642632313513613526541464542541526.
 
 A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk.
 
@@ -690,7 +690,7 @@ Források: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ru
 
 `venn-7s06-set-symmetric`
 
-Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 6., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 134526164626545615131516426213252136.
+Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 6., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 134526164626545615131516426213252136.
 
 A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk.
 
@@ -702,7 +702,7 @@ Források: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ru
 
 `venn-7s07-set-symmetric`
 
-Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 7., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 134542461426545653135316426212325136.
+Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 7., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 134542461426545653135316426212325136.
 
 A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk.
 
@@ -714,7 +714,7 @@ Források: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ru
 
 `venn-7s08-set-symmetric`
 
-Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 8., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 135246146246454153156541263253231326.
+Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 8., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 135246146246454153156541263253231326.
 
 A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk.
 
@@ -726,7 +726,7 @@ Források: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ru
 
 `venn-7s09-set-symmetric`
 
-Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 9., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 135324361642545616361642461412131536.
+Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 9., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 135324361642545616361642461412131536.
 
 A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk.
 
@@ -738,7 +738,7 @@ Források: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ru
 
 `venn-7s10-set-symmetric`
 
-Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 10., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 135325453616425426251613424614231536.
+Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 10., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 135325453616425426251613424614231536.
 
 A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk.
 
@@ -750,7 +750,7 @@ Források: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ru
 
 `venn-7s11-set-symmetric`
 
-Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 11., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 135325464536125426162513424316142536.
+Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 11., soronként számolva. A cikk ezt a kódot írja mellé, az utolsó számjegy nélkül; a kód sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 135325464536125426162513424316142536.
 
 A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk. A cikkben ez a kód 36 helyett csak 35 számjegyű. Az utolsó számjegyet, a 6-ost mi tettük hozzá: ezzel éppen azt a diagramot írja le, amelyhez az ábrán nem tartozik más kód.
 
@@ -762,7 +762,7 @@ Források: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ru
 
 `venn-7s12-set-symmetric`
 
-Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 12., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 136426232135161535256541462524251526.
+Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 12., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 136426232135161535256541462524251526.
 
 A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk.
 
@@ -774,7 +774,7 @@ Források: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ru
 
 `venn-7s13-set-symmetric`
 
-Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 13., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 143454261642453635153564162123252316.
+Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 13., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 143454261642453635153564162123252316.
 
 A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk.
 
@@ -786,7 +786,7 @@ Források: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ru
 
 `venn-7s14-set-symmetric`
 
-Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 14., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 143526164626461516361516141613252316. Mamakani és Ruskey M4 néven említi. Átmetszési szimmetriája (crosscut symmetry) van; ez a tulajdonság vezetett el később az első egyszerű, szimmetrikus, tizenegy halmazos diagramhoz.
+Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 14., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 143526164626461516361516141613252316. Mamakani és Ruskey M4 néven említi. Átmetszési szimmetriája (crosscut symmetry) van; ez a tulajdonság vezetett el később az első egyszerű, szimmetrikus, tizenegy halmazos diagramhoz.
 
 A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk.
 
@@ -798,7 +798,7 @@ Források: [Mamakani & Ruskey 2012](#mamakani2012newroz), [Mamakani, Myrvold & R
 
 `venn-7s15-set-symmetric`
 
-Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 15., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 143626351535161526362526141614252416.
+Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 15., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 143626351535161526362526141614252416.
 
 A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk.
 
@@ -810,7 +810,7 @@ Források: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ru
 
 `venn-7s16-set-symmetric`
 
-Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 16., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 146326354143161526365613431614254216.
+Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 16., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 146326354143161526365613431614254216.
 
 A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk.
 
@@ -822,7 +822,7 @@ Források: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ru
 
 `venn-7s17-set-symmetric`
 
-Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 17., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 152623251343642541261643263545154316.
+Pontosan 23 egyszerű, monoton, szimmetrikus Venn-diagram van hét halmazra, ha a tükörképeket és a kifordított változatokat nem számoljuk külön. Hatnak poláris szimmetriája is van; ez a többi 17 egyike. Mamakani, Myrvold és Ruskey (2012) 11. ábráján a 17., soronként számolva. A cikk ezt a kódot írja mellé, amely sorra veszi, mely görbéket metszi egy görbe, amíg körbeér: 152623251343642541261643263545154316.
 
 A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk.
 
@@ -884,7 +884,7 @@ Források: [Edwards 1989](#edwards1989), [Csanády 2026](#csanady2026).
 
 Az első egyszerű, szimmetrikus Venn-diagram tizenegy halmazra. Khalegh Mamakani és Frank Ruskey fedezte fel 2012 márciusában; az 1960-as évek óta nyitott kérdés volt, hogy létezik-e ilyen. A kurd és perzsa tavaszünnepről nevezték el: a szó jelentése „az új nap”, angolul pedig úgy hangzik, mint a „new rose”, azaz új rózsa. 2047 tartománya és 2046 metszéspontja van. A rajz a cikkükben közölt metszéssorozatból készült.
 
-Az elrendezés a miénk: az azonos mélységű metszéspontok egy körön vannak, olyan egyenletesen elosztva, ahogy a sorrendjük engedi.
+Az elrendezés a miénk: az azonos mélységű metszéspontok egy körön vannak, egyenletesen elosztva, amennyire a sorrendjük engedi.
 
 Ellenőrzés: Venn-diagram; 2047 tartományból 2047 van meg és összefüggő, 2046 metszéspont.
 

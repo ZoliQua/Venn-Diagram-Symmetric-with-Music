@@ -5,6 +5,7 @@
   "installCommand": "",
   "outputDirectory": "app",
   "trailingSlash": true,
+  "git": { "deploymentEnabled": false },
   "headers": [
     {
       "source": "/(.*)",

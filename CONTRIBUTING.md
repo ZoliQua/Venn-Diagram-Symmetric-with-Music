@@ -24,3 +24,13 @@ Texts of the app are in `app/js/i18n.js` and `content/diagrams.json`. Every text
 4. Run `python -m venn7.build_atlas` and commit the generated files too.
 
 You must have the right to publish the drawing under the MIT licence. A diagram that is not a Venn diagram may be added as long as it is labelled as such; the check does that by itself.
+
+## Deploy (maintainer)
+
+The site is deployed by hand from a clone, because the sounds are stored with Git LFS and must be real files:
+
+```bash
+git lfs pull
+head -c 40 app/sounds/bell/note_0.mp3 | grep -q git-lfs && echo "Stop: only LFS pointers"
+vercel deploy --prod
+```

@@ -4,7 +4,7 @@
 
 [![Ellenőrzések](https://github.com/ZoliQua/Venn-Diagram-Symmetric-with-Music/actions/workflows/checks.yml/badge.svg?branch=develop)](https://github.com/ZoliQua/Venn-Diagram-Symmetric-with-Music/actions/workflows/checks.yml)
 
-Webalkalmazás, amely hangszert csinál a Venn-diagramokból. Minden halmaz egy hang, minden tartomány egy akkord. 64 diagram van benne két–tizenegy halmazzal. Az app mindegyikről leírja, honnan származik, és megmutatja a geometria automatikus ellenőrzésének eredményét.
+Webalkalmazás, amely hangszert csinál a Venn-diagramokból. Minden halmaz egy hang, minden tartomány egy akkord. 68 diagram van benne két–tizenegy halmazzal. Az app mindegyikről leírja, honnan származik, és megmutatja a geometria automatikus ellenőrzésének eredményét.
 
 **[Az app megnyitása: venn-diagram-music.vercel.app](https://venn-diagram-music.vercel.app/)**
 
@@ -36,21 +36,47 @@ Webalkalmazás, amely hangszert csinál a Venn-diagramokból. Minden halmaz egy 
 | A többi szimmetrikus hetes diagram | mind a 17 egyszerű, monoton, poláris szimmetria nélküli (Mamakani, Myrvold és Ruskey) |
 | Newroz | az első egyszerű, szimmetrikus diagram 11 halmazra (Mamakani és Ruskey) |
 | Venn, Grünbaum és más klasszikusok | 2, 3, 4, 5 és 7 halmaz |
-| Edwards | fogaskerekes szerkesztés, 2–8 halmaz |
+| Edwards | fogaskerekes szerkesztés, 2–10 halmaz |
 | Anderson és Cleaver | téglalapok, 3–6 halmaz |
 | Bannier és Bodin | 5–8 halmaz |
+| Ruskey és Weston | álszimmetrikus diagramok 8 és 9 halmazra |
 | Háromszögek és poliominók | hat háromszög (Carroll); egybevágó poliominók 2–5 halmazzal (Thompson, Chow és Ruskey) |
 | Egyéb | további rajzok 4–8 halmazzal, egy Euler-diagram |
 
-[Az atlasz](docs/ATLAS.hu.md) mind a 64-et leírja a forrásokkal együtt. Ahol az eredetet nem sikerült igazolni, ott ez szerepel.
+[Az atlasz](docs/ATLAS.hu.md) mind a 68-at leírja a forrásokkal együtt. Ahol az eredetet nem sikerült igazolni, ott ez szerepel.
 
 A háromszögek, a poliominók, a 17 diagram és a Newroz közölt számokból, betűkből és metszéssorozatokból újrarajzolva készült, nem ábrák átrajzolásával. Az 1–17. szám a cikk 11. ábráján elfoglalt hely, nem név. A tesztek újra megkeresik az összes egyszerű, monoton, szimmetrikus hetes diagramot, pontosan 23-at találnak, és párosítják őket a hat elnevezett diagrammal és a 17 kinyomtatott kóddal. Az egyik kódból hiányzik az utolsó számjegy; az atlasz megírja, melyikből.
+
+### Nyolc, kilenc és tíz halmaz
+
+![Négy diagram: Ruskey és Weston nyolc és kilenc halmazzal, Edwards kilenc és tíz halmazzal](docs/images/eight-to-ten.jpg)
+
+Szimmetrikus Venn-diagramhoz, amelyben minden görbe az első elforgatott másolata, prímszámú halmaz kell: 2, 3, 5, 7, 11 és így tovább. Ezért a Victoriának és a Newroznak nincs nyolc-, kilenc- vagy tízhalmazos párja. A hiányt két másik ötlet tölti ki.
+
+| Diagram | Halmazok | Tartományok | Metszéspontok | Egyszerű | A minta ismétlődése |
+| --- | --- | --- | --- | --- | --- |
+| [Ruskey és Weston, nyolc halmaz](https://venn-diagram-music.vercel.app/?d=venn-8r-set-ruskey-weston) | 8 | 255 | 70 | nem | 2-szer, ha a színeket nem nézzük |
+| [Ruskey és Weston, kilenc halmaz](https://venn-diagram-music.vercel.app/?d=venn-9r-set-ruskey-weston) | 9 | 511 | 126 | nem | 3-szor, ha a színeket nem nézzük |
+| [Edwards, kilenc halmaz](https://venn-diagram-music.vercel.app/?d=venn-9g-set-edwards-computed) | 9 | 511 | 510 | igen | nincs |
+| [Edwards, tíz halmaz](https://venn-diagram-music.vercel.app/?d=venn-10g-set-edwards-computed) | 10 | 1023 | 1022 | igen | nincs |
+
+**Ruskey és Weston: majdnem szimmetrikus.** Frank Ruskey és Mark Weston a [More fun with symmetric Venn diagrams](https://webhome.cs.uvic.ca/~ruskey/Publications/PseudoSymmetric/PseudoSymmetric.html) című cikkben (2004) enyhít a szabályon. Ha a színeket nem nézzük, a kilenchalmazos rajz vonalai harmadfordulat után ugyanúgy állnak, a nyolchalmazoséi félfordulat után. A színek viszont helyet cserélnek, szeletről szeletre ugyanazon szabály szerint: amelyik görbe az egyik szeletben széles szirmot rajzol, a következőben már másik ívet. Ezt nevezik *álszimmetriának* (pseudo-symmetry). Nincs két egyforma alakú görbe.
+
+- Egy pontban sok görbe találkozik, néhol az összes. Ezért elég ilyen kevés metszéspont: a 70 és a 126 a C(8, 4) és a C(9, 4) binomiális együttható, ennél kevesebb monoton Venn-diagramban nem lehet ([Bultena és Ruskey 1998](https://doi.org/10.37236/1382)). Egy egyszerű diagramhoz 254, illetve 510 kell.
+- A cikk csak képen, a 6. és a 7. ábrán közli őket. Ezekről minden metszéspontnál a görbék sorrendjét olvastuk le, mást nem. A táblázat a `src/venn7/pseudo.py` fájlban van, és a program ebből rajzolja újra a diagramokat: minden metszéspont egy körön van, és egymásba ágyazott ívek kötik össze őket, így két görbe csak metszéspontban találkozhat.
+- A tesztek pusztán a táblázatból igazolják, hogy mind a 255, illetve 511 kombináció megvan, a rajzból pedig azt, hogy mindegyik egy darabban van, a minta ismétlődik, és nincs két egybevágó görbe.
+- Ha egy pontban sok görbe találkozik, kevesebb út vezet tartományból tartományba. Ahhoz, hogy egy útvonal minden tartományt érintsen, és közben egyszerre csak egy hang változzon, 254, illetve 510 lépés kellene, de a tartományok közti határokból legfeljebb 242, illetve 492 lehet egy ilyen út része. Ilyen útvonal tehát nincs, ezért a lejátszás kívülről befelé halad.
+
+**Edwards: bármennyi halmaz.** A. W. F. Edwards szerkesztésében minden új halmaz egy fogaskerék, kétszer annyi foggal, mint az előző. Az appban eddig nyolc halmazig volt meg; a kilencedik halmaznak 64, a tizediknek 128 foga van. A `src/venn7/edwards.py` képletből rajzolja őket. A képlet a miénk, az ötlet az övé, és ezt az app is kiírja.
+
+- Egyszerű Venn-diagramok: egy pontban csak két görbe találkozik.
+- A fogak nagyon finomak. Az arányokat úgy kerestük meg, hogy a legkisebb tartomány minél nagyobb legyen, de tíz halmaznál így is csak kb. 0,06 négyzetegység a rajz 10 000 négyzetegységéből. Nagyíts rá, vagy válaszd ki a tartományt a halmazbillentyűkkel.
 
 ### Az ellenőrzés
 
 Egy *n* halmazos Venn-diagramnak mind a 2<sup>n</sup> − 1 kombinációt tartalmaznia kell, mindegyiket egyetlen összefüggő tartományként. A `src/venn7/verify.py` a görbékből kiszámítja és megszámolja a tartományokat. Megszámolja a metszéspontokat is, összeveti őket az Euler-képlettel, és megvizsgálja a forgásszimmetriát, a tükörtengelyeket, a konvexitást, a monotonitást és a poláris szimmetriát.
 
-A 64 diagramból 53 szigorú értelemben is Venn-diagram. További nyolcban (Anderson és Cleaver téglalapjai és a poliominók) minden tartomány egy darabban megvan, de a görbék egy része közös határon fut. Három nem Venn-diagram, és az app ezt nem rejti el, hanem kiírja:
+A 68 diagramból 57 szigorú értelemben is Venn-diagram. További nyolcban (Anderson és Cleaver téglalapjai és a poliominók) minden tartomány egy darabban megvan, de a görbék egy része közös határon fut. Három nem Venn-diagram, és az app ezt nem rejti el, hanem kiírja:
 
 | Diagram | Eredmény |
 | --- | --- |
@@ -108,6 +134,8 @@ A MIDI-hang száma a tartomány száma: a 0. bit az A halmaz, az 1. bit a B halm
 | legfeljebb 7 | bármelyik, a 2. kivételével | hang |
 | 8 | 2. | hang + 128 |
 | 8 | bármelyik másik | hang |
+| 9 | 1–4. | hang + 128 × (csatorna − 1), legfeljebb 511 |
+| 10 | 1–8. | hang + 128 × (csatorna − 1), legfeljebb 1023 |
 | 11 | 1–16. | hang + 128 × (csatorna − 1), legfeljebb 2047 |
 
 ## Köszönet

@@ -837,6 +837,7 @@ Sources: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Rusk
 | Eightfold flower | not a Venn diagram: split regions | no | yes | n/a | not verified |
 | Bannier and Bodin, eight sets | Venn diagram | yes | no | no | verified |
 | Edwards, eight sets (computed) | Venn diagram | yes | no | yes | construction verified, drawing not |
+| Ruskey and Weston, eight sets | Venn diagram | no | no | yes | verified |
 
 ### Eightfold flower
 
@@ -869,6 +870,67 @@ A. W. F. Edwards described this family in New Scientist in 1989. This version is
 The formula is this project’s own rendering of the construction. The check confirms the result.
 
 Check: Venn diagram; 255 of 255 regions present and connected, 254 crossings.
+
+Sources: [Edwards 1989](#edwards1989), [Csanády 2026](#csanady2026).
+
+### Ruskey and Weston, eight sets
+
+`venn-8r-set-ruskey-weston`
+
+A symmetric Venn diagram with eight sets cannot exist, because eight is not a prime number. Frank Ruskey and Mark Weston came close in 2004: if you ignore the colours, this pattern of lines repeats twice around the centre. From each slice to the next the curves change places by the same rule, and no two of them have the same shape. They call this pseudo-symmetry. It is not a simple diagram: up to eight curves meet in one point, so 70 crossing points are enough for 255 regions. A monotone Venn diagram with eight sets cannot have fewer.
+
+We read the order of the curves at all 70 crossing points from Figure 6 of the paper and drew the diagram anew. The arcs and their proportions are ours. The check of the drawing says that it has no rotational symmetry, because it looks at the curves one by one.
+
+Check: Venn diagram; 255 of 255 regions present and connected, 70 crossings.
+
+Sources: [Ruskey & Weston 2004](#ruskeyweston2004), [Griggs, Killian & Savage 2004](#griggs2004), [Bultena & Ruskey 1998](#bultena1998).
+
+## 9 sets
+
+| Diagram | Check | Simple | Symmetric drawing | Monotone | Origin |
+| --- | --- | --- | --- | --- | --- |
+| Edwards, nine sets (computed) | Venn diagram | yes | no | yes | construction verified, drawing not |
+| Ruskey and Weston, nine sets | Venn diagram | no | no | yes | verified |
+
+### Edwards, nine sets (computed)
+
+`venn-9g-set-edwards-computed`
+
+Edwards’ construction does not end at eight sets: every further set is a cogwheel with twice as many teeth as the one before. The last of these nine sets has 64 teeth, and the drawing has 511 regions and 510 crossing points. No symmetric Venn diagram with nine sets exists, because nine is not a prime number, but this construction works for any number.
+
+The formula is this project’s own rendering of the construction, with proportions chosen so that the smallest region is as large as we could make it. The check confirms the result. The smallest regions need zoom.
+
+Check: Venn diagram; 511 of 511 regions present and connected, 510 crossings.
+
+Sources: [Edwards 1989](#edwards1989), [Csanády 2026](#csanady2026).
+
+### Ruskey and Weston, nine sets
+
+`venn-9r-set-ruskey-weston`
+
+A symmetric Venn diagram with nine sets cannot exist, because nine is not a prime number. Frank Ruskey and Mark Weston came close in 2004: if you ignore the colours, this pattern of lines repeats three times around the centre. From each slice to the next the curves change places by the same rule, and no two of them have the same shape. They call this pseudo-symmetry. It is not a simple diagram: up to nine curves meet in one point, so 126 crossing points are enough for 511 regions. A monotone Venn diagram with nine sets cannot have fewer.
+
+We read the order of the curves at all 126 crossing points from Figure 7 of the paper and drew the diagram anew. The arcs and their proportions are ours. The check of the drawing says that it has no rotational symmetry, because it looks at the curves one by one.
+
+Check: Venn diagram; 511 of 511 regions present and connected, 126 crossings.
+
+Sources: [Ruskey & Weston 2004](#ruskeyweston2004), [Griggs, Killian & Savage 2004](#griggs2004), [Bultena & Ruskey 1998](#bultena1998).
+
+## 10 sets
+
+| Diagram | Check | Simple | Symmetric drawing | Monotone | Origin |
+| --- | --- | --- | --- | --- | --- |
+| Edwards, ten sets (computed) | Venn diagram | yes | no | yes | construction verified, drawing not |
+
+### Edwards, ten sets (computed)
+
+`venn-10g-set-edwards-computed`
+
+Edwards’ construction does not end at eight sets: every further set is a cogwheel with twice as many teeth as the one before. The last of these ten sets has 128 teeth, and the drawing has 1023 regions and 1022 crossing points. No symmetric Venn diagram with ten sets exists, because ten is not a prime number, but this construction works for any number.
+
+The formula is this project’s own rendering of the construction, with proportions chosen so that the smallest region is as large as we could make it. The check confirms the result. The smallest regions need zoom.
+
+Check: Venn diagram; 1023 of 1023 regions present and connected, 1022 crossings.
 
 Sources: [Edwards 1989](#edwards1989), [Csanády 2026](#csanady2026).
 
@@ -914,3 +976,5 @@ Sources: [Mamakani & Ruskey 2012](#mamakani2012newroz).
 - <a id="carroll2007"></a>Carroll, J., Ruskey, F., & Weston, M. (2007). Which n-Venn diagrams can be drawn with convex k-gons? Discrete & Computational Geometry, 37, 619–628. <https://doi.org/10.1007/s00454-007-1311-1>
 - <a id="chowruskey2007"></a>Chow, S., & Ruskey, F. (2007). Minimum area Venn diagrams whose curves are polyominoes. Mathematics Magazine, 80, 91–103. <https://doi.org/10.1080/0025570X.2007.11953462>
 - <a id="mamakani2012newroz"></a>Mamakani, K., & Ruskey, F. (2012). A new rose: the first simple symmetric 11-Venn diagram. arXiv:1207.6452. <https://arxiv.org/abs/1207.6452>
+- <a id="ruskeyweston2004"></a>Ruskey, F., & Weston, M. (2004). More fun with symmetric Venn diagrams. In Third International Conference on FUN with Algorithms, Isola d’Elba, 235–246. Journal version: Theory of Computing Systems, 39 (2006), 413–423, doi:10.1007/s00224-005-1243-1. <https://webhome.cs.uvic.ca/~ruskey/Publications/PseudoSymmetric/PseudoSymmetric.html>
+- <a id="bultena1998"></a>Bultena, B., & Ruskey, F. (1998). Venn diagrams with few vertices. The Electronic Journal of Combinatorics, 5, R44. <https://doi.org/10.37236/1382>

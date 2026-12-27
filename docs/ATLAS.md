@@ -10,6 +10,7 @@ Every diagram in the app, where it comes from, and what the automatic check foun
 | --- | --- | --- | --- | --- | --- |
 | Two circles | Venn diagram | yes | yes | yes | verified |
 | Edwards, two sets | Venn diagram | yes | no | yes | verified |
+| Congruent polyominoes, two sets | all regions, shared borders | n/a | yes | yes | verified |
 
 ### Two circles
 
@@ -37,6 +38,18 @@ The same diagram, drawn differently: Two circles.
 
 Sources: [Edwards 1989](#edwards1989), [Bannier & Bodin 2017](#bannierbodin2017).
 
+### Congruent polyominoes, two sets
+
+`venn-2p-set-polyomino`
+
+Every curve is the outline of the same shape made of 2 squares, moved, turned or mirrored. Each of the 3 regions is exactly one square, so no smaller drawing of this kind exists. Mark Thompson found this example and posed the problem on a web page about recreational mathematics. It was published by Chow and Ruskey in 2007.
+
+The curves run along each other. Under the strict definition, where curves may meet only in finitely many points, this is not a Venn diagram. The letters of the squares were read from Figure 5 of the paper; the drawing is made from those letters.
+
+Check: all regions, shared borders; 3 of 3 regions present and connected.
+
+Sources: [Chow & Ruskey 2007](#chowruskey2007).
+
 ## 3 sets
 
 | Diagram | Check | Simple | Symmetric drawing | Monotone | Origin |
@@ -44,6 +57,7 @@ Sources: [Edwards 1989](#edwards1989), [Bannier & Bodin 2017](#bannierbodin2017)
 | Three circles | Venn diagram | yes | yes | yes | verified |
 | Edwards, three sets | Venn diagram | yes | no | yes | verified |
 | Rectangles, three sets | all regions, shared borders | n/a | no | yes | construction verified, drawing not |
+| Congruent polyominoes, three sets | all regions, shared borders | n/a | no | no | verified |
 
 ### Three circles
 
@@ -83,6 +97,18 @@ Check: all regions, shared borders; 7 of 7 regions present and connected.
 
 Sources: [Anderson & Cleaver 1965](#andersoncleaver1965), [Bannier & Bodin 2017](#bannierbodin2017).
 
+### Congruent polyominoes, three sets
+
+`venn-3p-set-polyomino`
+
+Every curve is the outline of the same shape made of 4 squares, moved, turned or mirrored. Each of the 7 regions is exactly one square, so no smaller drawing of this kind exists. Mark Thompson found this example and posed the problem on a web page about recreational mathematics. It was published by Chow and Ruskey in 2007.
+
+The curves run along each other. Under the strict definition, where curves may meet only in finitely many points, this is not a Venn diagram. The letters of the squares were read from Figure 5 of the paper; the drawing is made from those letters.
+
+Check: all regions, shared borders; 7 of 7 regions present and connected.
+
+Sources: [Chow & Ruskey 2007](#chowruskey2007).
+
 ## 4 sets
 
 | Diagram | Check | Simple | Symmetric drawing | Monotone | Origin |
@@ -92,6 +118,7 @@ Sources: [Anderson & Cleaver 1965](#andersoncleaver1965), [Bannier & Bodin 2017]
 | Rectangles, four sets | all regions, shared borders | n/a | no | yes | verified |
 | Four circles (Euler diagram) | not a Venn diagram: missing regions | no | yes | n/a | not verified |
 | Venn’s added curve, four sets | Venn diagram | yes | no | yes | verified |
+| Congruent polyominoes, four sets | all regions, shared borders | n/a | no | no | verified |
 
 ### Four ellipses
 
@@ -155,6 +182,18 @@ The same diagram, drawn differently: Four ellipses, Edwards, four sets.
 
 Sources: [Venn 1880](#venn1880), [Grünbaum 1984](#grunbaum1984).
 
+### Congruent polyominoes, four sets
+
+`venn-4p-set-polyomino`
+
+Every curve is the outline of the same shape made of 8 squares, moved, turned or mirrored. Each of the 15 regions is exactly one square, so no smaller drawing of this kind exists. Mark Thompson found this example and posed the problem on a web page about recreational mathematics. It was published by Chow and Ruskey in 2007.
+
+The curves run along each other. Under the strict definition, where curves may meet only in finitely many points, this is not a Venn diagram. The letters of the squares were read from Figure 5 of the paper; the drawing is made from those letters.
+
+Check: all regions, shared borders; 15 of 15 regions present and connected.
+
+Sources: [Chow & Ruskey 2007](#chowruskey2007).
+
 ## 5 sets
 
 | Diagram | Check | Simple | Symmetric drawing | Monotone | Origin |
@@ -166,6 +205,7 @@ Sources: [Venn 1880](#venn1880), [Grünbaum 1984](#grunbaum1984).
 | Bannier and Bodin, five sets | Venn diagram | yes | no | yes | verified |
 | Five wavy curves | Venn diagram | yes | no | yes | construction verified, drawing not |
 | Venn’s added curve, five sets | Venn diagram | yes | no | no | verified |
+| Congruent polyominoes, five sets | all regions, shared borders | n/a | no | no | verified |
 
 ### Symmetric five-set diagram
 
@@ -251,6 +291,18 @@ Check: Venn diagram; 31 of 31 regions present and connected, 30 crossings.
 
 Sources: [Venn 1880](#venn1880), [Grünbaum 1984](#grunbaum1984).
 
+### Congruent polyominoes, five sets
+
+`venn-5p-set-polyomino`
+
+Every curve is the outline of the same shape made of 16 squares, moved, turned or mirrored. Each of the 31 regions is exactly one square, so no smaller drawing of this kind exists. Stirling Chow and Frank Ruskey found this example with a computer search. The problem comes from Mark Thompson, who solved it for two, three and four sets. It was published by Chow and Ruskey in 2007.
+
+The curves run along each other. Under the strict definition, where curves may meet only in finitely many points, this is not a Venn diagram. The letters of the squares were read from Figure 5 of the paper; the drawing is made from those letters.
+
+Check: all regions, shared borders; 31 of 31 regions present and connected.
+
+Sources: [Chow & Ruskey 2007](#chowruskey2007).
+
 ## 6 sets
 
 | Diagram | Check | Simple | Symmetric drawing | Monotone | Origin |
@@ -259,6 +311,7 @@ Sources: [Venn 1880](#venn1880), [Grünbaum 1984](#grunbaum1984).
 | Edwards, six sets | Venn diagram | yes | no | yes | verified |
 | Anderson and Cleaver, six sets | all regions, shared borders | n/a | no | no | verified |
 | Bannier and Bodin, six sets | Venn diagram | yes | no | no | verified |
+| Six triangles | Venn diagram | yes | no | yes | verified |
 
 ### Six curves
 
@@ -306,6 +359,18 @@ Check: Venn diagram; 63 of 63 regions present and connected, 62 crossings.
 
 Sources: [Bannier & Bodin 2017](#bannierbodin2017).
 
+### Six triangles
+
+`venn-6c-set-carroll`
+
+In 1984 Branko Grünbaum asked whether six triangles can form a Venn diagram. This is the first example that Jeremy Carroll found. It is drawn from the table of corner coordinates in the survey by Ruskey and Weston. According to the survey there are exactly 126 different diagrams of six triangles. Carroll, Ruskey and Weston proved that seven triangles cannot form a Venn diagram.
+
+The smallest region covers about 0.003 percent of the drawing. Zoom in to see it, or choose a region with the set keys.
+
+Check: Venn diagram; 63 of 63 regions present and connected, 62 crossings.
+
+Sources: [Carroll 2000](#carroll2000), [Carroll, Ruskey & Weston 2007](#carroll2007), [Ruskey & Weston 2005](#ruskeyweston).
+
 ## 7 sets
 
 | Diagram | Check | Simple | Symmetric drawing | Monotone | Origin |
@@ -327,6 +392,23 @@ Sources: [Bannier & Bodin 2017](#bannierbodin2017).
 | Palmerston North, round drawing | Venn diagram | yes | no | yes | construction verified, drawing not |
 | Victoria, round drawing | Venn diagram | yes | no | yes | construction verified, drawing not |
 | Edwards, seven sets (computed) | Venn diagram | yes | no | yes | construction verified, drawing not |
+| Symmetric seven-set diagram, no. 1 | Venn diagram | yes | yes | yes | verified |
+| Symmetric seven-set diagram, no. 2 | Venn diagram | yes | yes | yes | verified |
+| Symmetric seven-set diagram, no. 3 | Venn diagram | yes | yes | yes | verified |
+| Symmetric seven-set diagram, no. 4 | Venn diagram | yes | yes | yes | verified |
+| Symmetric seven-set diagram, no. 5 | Venn diagram | yes | yes | yes | verified |
+| Symmetric seven-set diagram, no. 6 | Venn diagram | yes | yes | yes | verified |
+| Symmetric seven-set diagram, no. 7 | Venn diagram | yes | yes | yes | verified |
+| Symmetric seven-set diagram, no. 8 | Venn diagram | yes | yes | yes | verified |
+| Symmetric seven-set diagram, no. 9 | Venn diagram | yes | yes | yes | verified |
+| Symmetric seven-set diagram, no. 10 | Venn diagram | yes | yes | yes | verified |
+| Symmetric seven-set diagram, no. 11 | Venn diagram | yes | yes | yes | verified |
+| Symmetric seven-set diagram, no. 12 | Venn diagram | yes | yes | yes | verified |
+| Symmetric seven-set diagram, no. 13 | Venn diagram | yes | yes | yes | verified |
+| Symmetric seven-set diagram, no. 14 | Venn diagram | yes | yes | yes | verified |
+| Symmetric seven-set diagram, no. 15 | Venn diagram | yes | yes | yes | verified |
+| Symmetric seven-set diagram, no. 16 | Venn diagram | yes | yes | yes | verified |
+| Symmetric seven-set diagram, no. 17 | Venn diagram | yes | yes | yes | verified |
 
 ### Victoria
 
@@ -544,6 +626,210 @@ Check: Venn diagram; 127 of 127 regions present and connected, 126 crossings.
 
 Sources: [Edwards 1989](#edwards1989), [Csanády 2026](#csanady2026).
 
+### Symmetric seven-set diagram, no. 1
+
+`venn-7s01-set-symmetric`
+
+There are exactly 23 simple monotone symmetric Venn diagrams with seven sets. Six of them have polar symmetry; this is one of the other 17. It is number 1 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 132523243616245465163142461425351536.
+
+The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.
+
+Check: Venn diagram; 127 of 127 regions present and connected, 126 crossings.
+
+Sources: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ruskey 2010](#cao2010), [Ruskey & Weston 2005](#ruskeyweston).
+
+### Symmetric seven-set diagram, no. 2
+
+`venn-7s02-set-symmetric`
+
+There are exactly 23 simple monotone symmetric Venn diagrams with seven sets. Six of them have polar symmetry; this is one of the other 17. It is number 2 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 132524261624654515316541262535251326.
+
+The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.
+
+Check: Venn diagram; 127 of 127 regions present and connected, 126 crossings.
+
+Sources: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ruskey 2010](#cao2010), [Ruskey & Weston 2005](#ruskeyweston).
+
+### Symmetric seven-set diagram, no. 3
+
+`venn-7s03-set-symmetric`
+
+There are exactly 23 simple monotone symmetric Venn diagrams with seven sets. Six of them have polar symmetry; this is one of the other 17. It is number 3 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 132546146424654153516541263235321326.
+
+The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.
+
+Check: Venn diagram; 127 of 127 regions present and connected, 126 crossings.
+
+Sources: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ruskey 2010](#cao2010), [Ruskey & Weston 2005](#ruskeyweston).
+
+### Symmetric seven-set diagram, no. 4
+
+`venn-7s04-set-symmetric`
+
+There are exactly 23 simple monotone symmetric Venn diagrams with seven sets. Six of them have polar symmetry; this is one of the other 17. It is number 4 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 132565414654245415261362426321353136.
+
+The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.
+
+Check: Venn diagram; 127 of 127 regions present and connected, 126 crossings.
+
+Sources: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ruskey 2010](#cao2010), [Ruskey & Weston 2005](#ruskeyweston).
+
+### Symmetric seven-set diagram, no. 5
+
+`venn-7s05-set-symmetric`
+
+There are exactly 23 simple monotone symmetric Venn diagrams with seven sets. Six of them have polar symmetry; this is one of the other 17. It is number 5 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 132642632313513613526541464542541526.
+
+The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.
+
+Check: Venn diagram; 127 of 127 regions present and connected, 126 crossings.
+
+Sources: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ruskey 2010](#cao2010), [Ruskey & Weston 2005](#ruskeyweston).
+
+### Symmetric seven-set diagram, no. 6
+
+`venn-7s06-set-symmetric`
+
+There are exactly 23 simple monotone symmetric Venn diagrams with seven sets. Six of them have polar symmetry; this is one of the other 17. It is number 6 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 134526164626545615131516426213252136.
+
+The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.
+
+Check: Venn diagram; 127 of 127 regions present and connected, 126 crossings.
+
+Sources: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ruskey 2010](#cao2010), [Ruskey & Weston 2005](#ruskeyweston).
+
+### Symmetric seven-set diagram, no. 7
+
+`venn-7s07-set-symmetric`
+
+There are exactly 23 simple monotone symmetric Venn diagrams with seven sets. Six of them have polar symmetry; this is one of the other 17. It is number 7 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 134542461426545653135316426212325136.
+
+The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.
+
+Check: Venn diagram; 127 of 127 regions present and connected, 126 crossings.
+
+Sources: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ruskey 2010](#cao2010), [Ruskey & Weston 2005](#ruskeyweston).
+
+### Symmetric seven-set diagram, no. 8
+
+`venn-7s08-set-symmetric`
+
+There are exactly 23 simple monotone symmetric Venn diagrams with seven sets. Six of them have polar symmetry; this is one of the other 17. It is number 8 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 135246146246454153156541263253231326.
+
+The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.
+
+Check: Venn diagram; 127 of 127 regions present and connected, 126 crossings.
+
+Sources: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ruskey 2010](#cao2010), [Ruskey & Weston 2005](#ruskeyweston).
+
+### Symmetric seven-set diagram, no. 9
+
+`venn-7s09-set-symmetric`
+
+There are exactly 23 simple monotone symmetric Venn diagrams with seven sets. Six of them have polar symmetry; this is one of the other 17. It is number 9 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 135324361642545616361642461412131536.
+
+The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.
+
+Check: Venn diagram; 127 of 127 regions present and connected, 126 crossings.
+
+Sources: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ruskey 2010](#cao2010), [Ruskey & Weston 2005](#ruskeyweston).
+
+### Symmetric seven-set diagram, no. 10
+
+`venn-7s10-set-symmetric`
+
+There are exactly 23 simple monotone symmetric Venn diagrams with seven sets. Six of them have polar symmetry; this is one of the other 17. It is number 10 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 135325453616425426251613424614231536.
+
+The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.
+
+Check: Venn diagram; 127 of 127 regions present and connected, 126 crossings.
+
+Sources: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ruskey 2010](#cao2010), [Ruskey & Weston 2005](#ruskeyweston).
+
+### Symmetric seven-set diagram, no. 11
+
+`venn-7s11-set-symmetric`
+
+There are exactly 23 simple monotone symmetric Venn diagrams with seven sets. Six of them have polar symmetry; this is one of the other 17. It is number 11 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 135325464536125426162513424316142536.
+
+The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew. In the paper this code has only 35 of its 36 digits. The last digit, 6, is ours: with it the code belongs to the only diagram that no other code in the figure describes.
+
+Check: Venn diagram; 127 of 127 regions present and connected, 126 crossings.
+
+Sources: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ruskey 2010](#cao2010), [Ruskey & Weston 2005](#ruskeyweston).
+
+### Symmetric seven-set diagram, no. 12
+
+`venn-7s12-set-symmetric`
+
+There are exactly 23 simple monotone symmetric Venn diagrams with seven sets. Six of them have polar symmetry; this is one of the other 17. It is number 12 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 136426232135161535256541462524251526.
+
+The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.
+
+Check: Venn diagram; 127 of 127 regions present and connected, 126 crossings.
+
+Sources: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ruskey 2010](#cao2010), [Ruskey & Weston 2005](#ruskeyweston).
+
+### Symmetric seven-set diagram, no. 13
+
+`venn-7s13-set-symmetric`
+
+There are exactly 23 simple monotone symmetric Venn diagrams with seven sets. Six of them have polar symmetry; this is one of the other 17. It is number 13 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 143454261642453635153564162123252316.
+
+The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.
+
+Check: Venn diagram; 127 of 127 regions present and connected, 126 crossings.
+
+Sources: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ruskey 2010](#cao2010), [Ruskey & Weston 2005](#ruskeyweston).
+
+### Symmetric seven-set diagram, no. 14
+
+`venn-7s14-set-symmetric`
+
+There are exactly 23 simple monotone symmetric Venn diagrams with seven sets. Six of them have polar symmetry; this is one of the other 17. It is number 14 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 143526164626461516361516141613252316. Mamakani and Ruskey call it M4. It has crosscut symmetry, the property that later led to the first simple symmetric diagram with eleven sets.
+
+The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.
+
+Check: Venn diagram; 127 of 127 regions present and connected, 126 crossings.
+
+Sources: [Mamakani & Ruskey 2012](#mamakani2012newroz), [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ruskey 2010](#cao2010), [Ruskey & Weston 2005](#ruskeyweston).
+
+### Symmetric seven-set diagram, no. 15
+
+`venn-7s15-set-symmetric`
+
+There are exactly 23 simple monotone symmetric Venn diagrams with seven sets. Six of them have polar symmetry; this is one of the other 17. It is number 15 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 143626351535161526362526141614252416.
+
+The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.
+
+Check: Venn diagram; 127 of 127 regions present and connected, 126 crossings.
+
+Sources: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ruskey 2010](#cao2010), [Ruskey & Weston 2005](#ruskeyweston).
+
+### Symmetric seven-set diagram, no. 16
+
+`venn-7s16-set-symmetric`
+
+There are exactly 23 simple monotone symmetric Venn diagrams with seven sets. Six of them have polar symmetry; this is one of the other 17. It is number 16 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 146326354143161526365613431614254216.
+
+The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.
+
+Check: Venn diagram; 127 of 127 regions present and connected, 126 crossings.
+
+Sources: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ruskey 2010](#cao2010), [Ruskey & Weston 2005](#ruskeyweston).
+
+### Symmetric seven-set diagram, no. 17
+
+`venn-7s17-set-symmetric`
+
+There are exactly 23 simple monotone symmetric Venn diagrams with seven sets. Six of them have polar symmetry; this is one of the other 17. It is number 17 in Figure 11 of Mamakani, Myrvold and Ruskey (2012), counted row by row. The paper prints this code next to it, which lists the curves that one curve crosses on its way round: 152623251343642541261643263545154316.
+
+The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.
+
+Check: Venn diagram; 127 of 127 regions present and connected, 126 crossings.
+
+Sources: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ruskey 2010](#cao2010), [Ruskey & Weston 2005](#ruskeyweston).
+
 ## 8 sets
 
 | Diagram | Check | Simple | Symmetric drawing | Monotone | Origin |
@@ -586,6 +872,24 @@ Check: Venn diagram; 255 of 255 regions present and connected, 254 crossings.
 
 Sources: [Edwards 1989](#edwards1989), [Csanády 2026](#csanady2026).
 
+## 11 sets
+
+| Diagram | Check | Simple | Symmetric drawing | Monotone | Origin |
+| --- | --- | --- | --- | --- | --- |
+| Newroz | Venn diagram | yes | yes | yes | verified |
+
+### Newroz
+
+`venn-11-set-newroz`
+
+The first simple symmetric Venn diagram with eleven sets, discovered by Khalegh Mamakani and Frank Ruskey in March 2012. Whether one exists had been an open question since the 1960s. They named it after the Kurdish and Persian spring festival; the word means “the new day”, and it also sounds like “new rose”. It has 2047 regions and 2046 crossing points. The drawing is made from the crossing sequence printed in their paper.
+
+The layout is our own: crossings of the same depth lie on one circle and are spread as evenly as their order allows.
+
+Check: Venn diagram; 2047 of 2047 regions present and connected, 2046 crossings.
+
+Sources: [Mamakani & Ruskey 2012](#mamakani2012newroz).
+
 ## References
 
 - <a id="venn1880"></a>Venn, J. (1880). On the diagrammatic and mechanical representation of propositions and reasonings. The London, Edinburgh, and Dublin Philosophical Magazine, 5th series, 10, 1–18. <https://doi.org/10.1080/14786448008626877>
@@ -606,3 +910,7 @@ Sources: [Edwards 1989](#edwards1989), [Csanády 2026](#csanady2026).
 - <a id="ho2021"></a>Ho, N. (2021). Venn 7: Symmetric 7-Venn diagrams as a musical interface. Software, MIT licence. <https://github.com/nhthn/venn7>
 - <a id="dul2026"></a>Dul, Z. (2026). Venn Diagram Lab (formerly React Venn Diagram Analyzer). Software and SVG models, MIT licence. <https://github.com/ZoliQua/Venn-Diagram-Lab>
 - <a id="wagonwebb2008"></a>Wagon, S., & Webb, P. (2008). Venn symmetry and prime numbers: a seductive proof revisited. The American Mathematical Monthly, 115, 645–648. <https://doi.org/10.1080/00029890.2008.11920574>
+- <a id="carroll2000"></a>Carroll, J. (2000). Drawing Venn triangles. Technical Report HPL-2000-73, HP Labs. (The link leads to the page of the survey with the coordinates.) <https://www.combinatorics.org/files/Surveys/ds5/VennTriangleEJC.html>
+- <a id="carroll2007"></a>Carroll, J., Ruskey, F., & Weston, M. (2007). Which n-Venn diagrams can be drawn with convex k-gons? Discrete & Computational Geometry, 37, 619–628. <https://doi.org/10.1007/s00454-007-1311-1>
+- <a id="chowruskey2007"></a>Chow, S., & Ruskey, F. (2007). Minimum area Venn diagrams whose curves are polyominoes. Mathematics Magazine, 80, 91–103. <https://doi.org/10.1080/0025570X.2007.11953462>
+- <a id="mamakani2012newroz"></a>Mamakani, K., & Ruskey, F. (2012). A new rose: the first simple symmetric 11-Venn diagram. arXiv:1207.6452. <https://arxiv.org/abs/1207.6452>

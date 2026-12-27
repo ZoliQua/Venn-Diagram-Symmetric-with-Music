@@ -1,0 +1,809 @@
+{
+  "victoria": {
+    "title": {
+      "en": "Victoria",
+      "hu": "Victoria"
+    },
+    "family": "symmetric",
+    "year": 1998,
+    "origin": "verified",
+    "refs": [
+      "edwards1998",
+      "ruskeyweston",
+      "ho2021"
+    ],
+    "text": {
+      "en": "Named after the capital of British Columbia. Edwards’ computer program found it, but it was left out of the list he compiled by hand. Frank Ruskey rediscovered it with an independent program and named it. The curve is drawn from Nathan Ho’s matrix encoding with smooth splines.",
+      "hu": "Brit Columbia fővárosáról kapta a nevét. Edwards számítógépes programja megtalálta, de a kézzel összeállított listából kimaradt. Frank Ruskey egy független programmal újra felfedezte, és ő nevezte el. A görbe Nathan Ho mátrixkódolásából készült, sima spline-okkal."
+    }
+  },
+  "adelaide": {
+    "title": {
+      "en": "Adelaide",
+      "hu": "Adelaide"
+    },
+    "family": "symmetric",
+    "year": 1992,
+    "origin": "verified",
+    "refs": [
+      "edwards1998",
+      "ruskeyweston",
+      "ho2021"
+    ],
+    "text": {
+      "en": "Found by hand by A. W. F. Edwards at the University of Adelaide in November 1992 and printed in the university newspaper on 14 December 1992 as the Adelaide Rose Window. Branko Grünbaum had found the same diagram early in 1992 but did not publish it. The curve is drawn from Nathan Ho’s matrix encoding with smooth splines.",
+      "hu": "A. W. F. Edwards találta meg kézi kereséssel az Adelaide-i Egyetemen 1992 novemberében; az egyetem újságja 1992. december 14-én közölte „Adelaide Rose Window” néven. Branko Grünbaum 1992 elején már megtalálta ugyanezt a diagramot, de nem közölte. A görbe Nathan Ho mátrixkódolásából készült, sima spline-okkal."
+    }
+  },
+  "massey": {
+    "title": {
+      "en": "Massey",
+      "hu": "Massey"
+    },
+    "family": "symmetric",
+    "year": 1998,
+    "origin": "verified",
+    "refs": [
+      "edwards1998",
+      "ho2021"
+    ],
+    "text": {
+      "en": "Found by A. W. F. Edwards with a computer program that tried every order of the crossings. It is named after Massey University in New Zealand, where he was working. The curve is drawn from Nathan Ho’s matrix encoding with smooth splines.",
+      "hu": "A. W. F. Edwards találta meg egy számítógépes programmal, amely a metszéspontok minden sorrendjét végigpróbálta. Az új-zélandi Massey Egyetemről kapta a nevét, ahol akkor dolgozott. A görbe Nathan Ho mátrixkódolásából készült, sima spline-okkal."
+    }
+  },
+  "manawatu": {
+    "title": {
+      "en": "Manawatu",
+      "hu": "Manawatu"
+    },
+    "family": "symmetric",
+    "year": 1998,
+    "origin": "verified",
+    "refs": [
+      "edwards1998",
+      "ho2021"
+    ],
+    "text": {
+      "en": "Found by A. W. F. Edwards with the same program as Massey and Palmerston North, and named after the New Zealand province of the university. The curve is drawn from Nathan Ho’s matrix encoding with smooth splines.",
+      "hu": "A. W. F. Edwards találta meg ugyanazzal a programmal, mint a Masseyt és a Palmerston Northot. Az egyetem új-zélandi tartományáról nevezte el. A görbe Nathan Ho mátrixkódolásából készült, sima spline-okkal."
+    }
+  },
+  "palmerston_north": {
+    "title": {
+      "en": "Palmerston North",
+      "hu": "Palmerston North"
+    },
+    "family": "symmetric",
+    "year": 1998,
+    "origin": "verified",
+    "refs": [
+      "edwards1998",
+      "ho2021"
+    ],
+    "text": {
+      "en": "Found by A. W. F. Edwards with a computer program and named after the New Zealand town where Massey University stands. The curve is drawn from Nathan Ho’s matrix encoding with smooth splines.",
+      "hu": "A. W. F. Edwards találta meg számítógépes programmal; arról az új-zélandi városról nevezte el, ahol a Massey Egyetem áll. A görbe Nathan Ho mátrixkódolásából készült, sima spline-okkal."
+    }
+  },
+  "hamilton": {
+    "title": {
+      "en": "Hamilton",
+      "hu": "Hamilton"
+    },
+    "family": "symmetric",
+    "year": 1992,
+    "origin": "verified",
+    "refs": [
+      "edwards1998",
+      "ho2021"
+    ],
+    "text": {
+      "en": "The second symmetric diagram that A. W. F. Edwards found by hand, in December 1992. He named it after the New Zealand town in which he was working at the time. The curve is drawn from Nathan Ho’s matrix encoding with smooth splines.",
+      "hu": "A második szimmetrikus diagram, amelyet A. W. F. Edwards kézzel talált, 1992 decemberében. Arról az új-zélandi városról nevezte el, ahol akkor dolgozott. A görbe Nathan Ho mátrixkódolásából készült, sima spline-okkal."
+    }
+  },
+  "5": {
+    "title": {
+      "en": "Symmetric five-set diagram",
+      "hu": "Szimmetrikus ötös diagram"
+    },
+    "family": "symmetric",
+    "year": 1975,
+    "origin": "verified",
+    "refs": [
+      "grunbaum1975",
+      "edwards1998",
+      "ho2021"
+    ],
+    "text": {
+      "en": "Branko Grünbaum showed in 1975 that five congruent ellipses can form a Venn diagram with fivefold symmetry. This is the same diagram with peanut-shaped curves, which make the regions more even in size. The curve is drawn from Nathan Ho’s matrix encoding with smooth splines.",
+      "hu": "Branko Grünbaum 1975-ben mutatta meg, hogy öt egybevágó ellipszis ötszörös forgásszimmetriájú Venn-diagramot alkothat. Ez ugyanaz a diagram földimogyoró alakú görbékkel, amelyek kiegyenlítettebb méretű tartományokat adnak. A görbe Nathan Ho mátrixkódolásából készült, sima spline-okkal."
+    }
+  },
+  "venn-2-set": {
+    "title": {
+      "en": "Two circles",
+      "hu": "Két kör"
+    },
+    "family": "classic",
+    "year": 1880,
+    "origin": "verified",
+    "refs": [
+      "venn1880"
+    ],
+    "text": {
+      "en": "The standard diagram of two overlapping circles. John Venn used it in 1880 as the starting point of his method: draw every possible combination first, then mark what is empty.",
+      "hu": "A két egymásba metsző kör szokásos ábrája. John Venn 1880-ban ebből indult ki: előbb minden lehetséges kombinációt meg kell rajzolni, és csak utána jelölni, melyik üres."
+    }
+  },
+  "venn-3-set": {
+    "title": {
+      "en": "Three circles",
+      "hu": "Három kör"
+    },
+    "family": "classic",
+    "year": 1880,
+    "origin": "verified",
+    "refs": [
+      "venn1880",
+      "edwards1998"
+    ],
+    "text": {
+      "en": "The three-circle diagram from Venn’s 1880 paper. Circles stop working after three sets: Venn notes that no fourth circle can cross the other three in the required way.",
+      "hu": "Venn 1880-as cikkének háromkörös ábrája. Három halmaz fölött a körök már nem elegendők: Venn megjegyzi, hogy nincs olyan negyedik kör, amely a másik hármat a kívánt módon metszené."
+    }
+  },
+  "venn-4-set": {
+    "title": {
+      "en": "Four ellipses",
+      "hu": "Négy ellipszis"
+    },
+    "family": "classic",
+    "year": 1880,
+    "origin": "verified",
+    "refs": [
+      "venn1880"
+    ],
+    "text": {
+      "en": "For four terms Venn proposed “four equal ellipses”, the simplest figure he could find. This arrangement is still the usual four-set diagram.",
+      "hu": "Négy fogalomhoz Venn „négy egyenlő ellipszist” javasolt, mint a legegyszerűbb alakzatot. Ma is ez a megszokott négyhalmazos diagram."
+    }
+  },
+  "venn-4f-set": {
+    "title": {
+      "en": "Venn’s added curve, four sets",
+      "hu": "Venn hozzáadott görbéje, négy halmaz"
+    },
+    "family": "classic",
+    "year": 1880,
+    "origin": "verified",
+    "refs": [
+      "venn1880",
+      "grunbaum1984"
+    ],
+    "text": {
+      "en": "Three circles and a fourth curve that runs through every region once. Venn described this rule in 1880: each new figure must cross every existing compartment once and only once.",
+      "hu": "Három kör és egy negyedik görbe, amely minden tartományon egyszer halad át. A szabályt Venn 1880-ban írta le: minden új alakzatnak minden meglévő részt pontosan egyszer kell metszenie."
+    }
+  },
+  "venn-5f-set": {
+    "title": {
+      "en": "Venn’s added curve, five sets",
+      "hu": "Venn hozzáadott görbéje, öt halmaz"
+    },
+    "family": "classic",
+    "year": 1880,
+    "origin": "verified",
+    "refs": [
+      "venn1880",
+      "grunbaum1984"
+    ],
+    "text": {
+      "en": "The next step of Venn’s rule: a fifth, comb-shaped curve splits all regions of the four-set diagram. The rule can be repeated for any number of sets, which proves that Venn diagrams of every size exist.",
+      "hu": "Venn szabályának következő lépése: az ötödik, fésű alakú görbe a négyhalmazos diagram minden tartományát kettévágja. A szabály tetszőleges számú halmazig ismételhető, tehát minden méretben létezik Venn-diagram."
+    }
+  },
+  "venn-4e-set-euler": {
+    "title": {
+      "en": "Four circles (Euler diagram)",
+      "hu": "Négy kör (Euler-diagram)"
+    },
+    "family": "euler",
+    "year": null,
+    "origin": "unverified",
+    "refs": [
+      "venn1880",
+      "dul2026"
+    ],
+    "text": {
+      "en": "The usual first attempt at four sets, and a wrong one. Two combinations of opposite circles never occur without a third set, so two regions are missing. It is kept here as the counterexample: Venn already wrote that circles fail beyond three terms.",
+      "hu": "A szokásos első próbálkozás négy halmazzal, és hibás. A szemközti körök két kombinációja sosem fordul elő harmadik halmaz nélkül, ezért két tartomány hiányzik. Ellenpéldaként szerepel: már Venn leírta, hogy három fogalom fölött a körök nem működnek."
+    },
+    "note": {
+      "en": "Origin not verified: the figure is folklore and we have no first source for this drawing.",
+      "hu": "Az eredet nem igazolt: az ábra közismert, de ennek a rajznak nem ismerjük az első forrását."
+    }
+  },
+  "venn-2a-set-edwards": {
+    "title": {
+      "en": "Edwards, two sets",
+      "hu": "Edwards, két halmaz"
+    },
+    "family": "edwards",
+    "year": 1989,
+    "origin": "verified",
+    "refs": [
+      "edwards1989",
+      "bannierbodin2017"
+    ],
+    "text": {
+      "en": "A. W. F. Edwards described this family in New Scientist in 1989. The first two sets are half planes at right angles, here closed into rectangles.",
+      "hu": "A. W. F. Edwards 1989-ben a New Scientistben írta le ezt a családot. Az első két halmaz két egymásra merőleges félsík, itt téglalappá zárva."
+    },
+    "note": {
+      "en": "Corrected here: in the earlier drawing the frames of the first two sets ran side by side and cut off a sliver. The frame of set A was moved so that the two cross.",
+      "hu": "Itt javítva: a korábbi rajzon az első két halmaz kerete egymás mellett futott, és levágott egy keskeny csíkot. Az A halmaz kerete úgy került arrébb, hogy a kettő messe egymást."
+    }
+  },
+  "venn-3a-set-edwards": {
+    "title": {
+      "en": "Edwards, three sets",
+      "hu": "Edwards, három halmaz"
+    },
+    "family": "edwards",
+    "year": 1989,
+    "origin": "verified",
+    "refs": [
+      "edwards1989",
+      "bannierbodin2017"
+    ],
+    "text": {
+      "en": "A. W. F. Edwards described this family in New Scientist in 1989. The third set is a two-lobed curve that crosses both axes.",
+      "hu": "A. W. F. Edwards 1989-ben a New Scientistben írta le ezt a családot. A harmadik halmaz kétkaréjos görbe, amely mindkét tengelyt metszi."
+    },
+    "note": {
+      "en": "Corrected here: in the earlier drawing the frames of the first two sets ran side by side and cut off a sliver. The frame of set A was moved so that the two cross.",
+      "hu": "Itt javítva: a korábbi rajzon az első két halmaz kerete egymás mellett futott, és levágott egy keskeny csíkot. Az A halmaz kerete úgy került arrébb, hogy a kettő messe egymást."
+    }
+  },
+  "venn-4a-set-edwards": {
+    "title": {
+      "en": "Edwards, four sets",
+      "hu": "Edwards, négy halmaz"
+    },
+    "family": "edwards",
+    "year": 1989,
+    "origin": "verified",
+    "refs": [
+      "edwards1989",
+      "bannierbodin2017"
+    ],
+    "text": {
+      "en": "A. W. F. Edwards described this family in New Scientist in 1989. The fourth curve is a cogwheel with four teeth.",
+      "hu": "A. W. F. Edwards 1989-ben a New Scientistben írta le ezt a családot. A negyedik görbe négyfogú fogaskerék."
+    },
+    "note": {
+      "en": "Corrected here: in the earlier drawing the frames of the first two sets ran side by side and cut off a sliver. The frame of set A was moved so that the two cross.",
+      "hu": "Itt javítva: a korábbi rajzon az első két halmaz kerete egymás mellett futott, és levágott egy keskeny csíkot. Az A halmaz kerete úgy került arrébb, hogy a kettő messe egymást."
+    }
+  },
+  "venn-5a-set-edwards": {
+    "title": {
+      "en": "Edwards, five sets",
+      "hu": "Edwards, öt halmaz"
+    },
+    "family": "edwards",
+    "year": 1989,
+    "origin": "verified",
+    "refs": [
+      "edwards1989",
+      "bannierbodin2017"
+    ],
+    "text": {
+      "en": "A. W. F. Edwards described this family in New Scientist in 1989. The fifth curve has eight teeth, twice as many as the fourth.",
+      "hu": "A. W. F. Edwards 1989-ben a New Scientistben írta le ezt a családot. Az ötödik görbének nyolc foga van, kétszer annyi, mint a negyediknek."
+    },
+    "note": {
+      "en": "Corrected here: in the earlier drawing the frames of the first two sets ran side by side and cut off a sliver. The frame of set A was moved so that the two cross.",
+      "hu": "Itt javítva: a korábbi rajzon az első két halmaz kerete egymás mellett futott, és levágott egy keskeny csíkot. Az A halmaz kerete úgy került arrébb, hogy a kettő messe egymást."
+    }
+  },
+  "venn-6a-set-edwards": {
+    "title": {
+      "en": "Edwards, six sets",
+      "hu": "Edwards, hat halmaz"
+    },
+    "family": "edwards",
+    "year": 1989,
+    "origin": "verified",
+    "refs": [
+      "edwards1989",
+      "bannierbodin2017"
+    ],
+    "text": {
+      "en": "A. W. F. Edwards described this family in New Scientist in 1989. A circle joins the cogwheels as the sixth set.",
+      "hu": "A. W. F. Edwards 1989-ben a New Scientistben írta le ezt a családot. A fogaskerekekhez hatodik halmazként egy kör csatlakozik."
+    },
+    "note": {
+      "en": "Corrected here: in the earlier drawing the frames of the first two sets ran side by side and cut off a sliver. The frame of set A was moved so that the two cross.",
+      "hu": "Itt javítva: a korábbi rajzon az első két halmaz kerete egymás mellett futott, és levágott egy keskeny csíkot. Az A halmaz kerete úgy került arrébb, hogy a kettő messe egymást."
+    }
+  },
+  "venn-7a-set-edwards": {
+    "title": {
+      "en": "Edwards, seven sets (hand-drawn)",
+      "hu": "Edwards, hét halmaz (kézi rajz)"
+    },
+    "family": "edwards",
+    "year": 1989,
+    "origin": "partial",
+    "refs": [
+      "edwards1989"
+    ],
+    "text": {
+      "en": "A hand-drawn version of Edwards’ construction with a sixteen-toothed seventh curve.",
+      "hu": "Edwards szerkesztésének kézzel rajzolt változata, tizenhat fogú hetedik görbével."
+    },
+    "note": {
+      "en": "This drawing fails the check. The seventh curve misses the sixth one in many places, so 23 regions are cut into two or more pieces. The computed version next to it is correct.",
+      "hu": "Ez a rajz nem megy át az ellenőrzésen. A hetedik görbe sok helyen elkerüli a hatodikat, ezért 23 tartomány két vagy több darabra esik. A mellette lévő számított változat helyes."
+    }
+  },
+  "venn-7g-set-edwards-computed": {
+    "title": {
+      "en": "Edwards, seven sets (computed)",
+      "hu": "Edwards, hét halmaz (számított)"
+    },
+    "family": "edwards",
+    "year": 1989,
+    "origin": "partial",
+    "refs": [
+      "edwards1989",
+      "csanady2026"
+    ],
+    "text": {
+      "en": "A. W. F. Edwards described this family in New Scientist in 1989. This version is drawn from a formula: two half planes, a circle, and cosine waves around the circle that double their number of teeth at each step. Plane drawings of this kind with sine and cosine waves are discussed by Csanády (2026).",
+      "hu": "A. W. F. Edwards 1989-ben a New Scientistben írta le ezt a családot. Ez a változat képletből készült: két félsík, egy kör, és a kör körül futó koszinuszhullámok, amelyek fogszáma lépésenként megduplázódik. A szinusz- és koszinuszhullámokból rajzolt síkbeli változatokat Csanády (2026) tárgyalja."
+    },
+    "note": {
+      "en": "The formula is this project’s own rendering of the construction. The check confirms the result.",
+      "hu": "A képlet a szerkesztés saját megvalósítása ebben a projektben. Az eredményt az ellenőrzés igazolja."
+    }
+  },
+  "venn-8g-set-edwards-computed": {
+    "title": {
+      "en": "Edwards, eight sets (computed)",
+      "hu": "Edwards, nyolc halmaz (számított)"
+    },
+    "family": "edwards",
+    "year": 1989,
+    "origin": "partial",
+    "refs": [
+      "edwards1989",
+      "csanady2026"
+    ],
+    "text": {
+      "en": "A. W. F. Edwards described this family in New Scientist in 1989. This version is drawn from a formula: two half planes, a circle, and cosine waves around the circle that double their number of teeth at each step. Plane drawings of this kind with sine and cosine waves are discussed by Csanády (2026).",
+      "hu": "A. W. F. Edwards 1989-ben a New Scientistben írta le ezt a családot. Ez a változat képletből készült: két félsík, egy kör, és a kör körül futó koszinuszhullámok, amelyek fogszáma lépésenként megduplázódik. A szinusz- és koszinuszhullámokból rajzolt síkbeli változatokat Csanády (2026) tárgyalja."
+    },
+    "note": {
+      "en": "The formula is this project’s own rendering of the construction. The check confirms the result.",
+      "hu": "A képlet a szerkesztés saját megvalósítása ebben a projektben. Az eredményt az ellenőrzés igazolja."
+    }
+  },
+  "venn-3b-set-anderson": {
+    "title": {
+      "en": "Rectangles, three sets",
+      "hu": "Téglalapok, három halmaz"
+    },
+    "family": "rectangles",
+    "year": 1965,
+    "origin": "partial",
+    "refs": [
+      "andersoncleaver1965",
+      "bannierbodin2017"
+    ],
+    "text": {
+      "en": "Drawn in the style of Daniel E. Anderson and Frank L. Cleaver (1965): the three-set stage of their rectangle diagram. Bannier and Bodin trace the four-rectangle figure back to Lewis Carroll.",
+      "hu": "Daniel E. Anderson és Frank L. Cleaver (1965) stílusában: a téglalapos diagramjuk háromhalmazos fázisa. A négytéglalapos ábrát Bannier és Bodin Lewis Carrollig vezeti vissza."
+    },
+    "note": {
+      "en": "Some borders run along each other. A strict Venn diagram may only have finitely many crossing points, as Bannier and Bodin point out for this construction. A small shift of the curves would fix it.",
+      "hu": "Egyes határok egymáson futnak. A szigorú definíció szerint egy Venn-diagramnak csak véges sok metszéspontja lehet; erre ennél a szerkesztésnél Bannier és Bodin is felhívja a figyelmet. A görbék kis eltolása megoldaná."
+    }
+  },
+  "venn-4b-set-anderson": {
+    "title": {
+      "en": "Rectangles, four sets",
+      "hu": "Téglalapok, négy halmaz"
+    },
+    "family": "rectangles",
+    "year": 1965,
+    "origin": "verified",
+    "refs": [
+      "andersoncleaver1965",
+      "bannierbodin2017"
+    ],
+    "text": {
+      "en": "Drawn in the style of Daniel E. Anderson and Frank L. Cleaver (1965): which they call essentially the usual four-term diagram with rectangles instead of ellipses. Bannier and Bodin trace the four-rectangle figure back to Lewis Carroll.",
+      "hu": "Daniel E. Anderson és Frank L. Cleaver (1965) stílusában: amelyről azt írják, hogy lényegében a megszokott négyes diagram, ellipszisek helyett téglalapokkal. A négytéglalapos ábrát Bannier és Bodin Lewis Carrollig vezeti vissza."
+    },
+    "note": {
+      "en": "Some borders run along each other. A strict Venn diagram may only have finitely many crossing points, as Bannier and Bodin point out for this construction. A small shift of the curves would fix it.",
+      "hu": "Egyes határok egymáson futnak. A szigorú definíció szerint egy Venn-diagramnak csak véges sok metszéspontja lehet; erre ennél a szerkesztésnél Bannier és Bodin is felhívja a figyelmet. A görbék kis eltolása megoldaná."
+    }
+  },
+  "venn-5b-set-anderson": {
+    "title": {
+      "en": "Anderson and Cleaver, five sets",
+      "hu": "Anderson és Cleaver, öt halmaz"
+    },
+    "family": "rectangles",
+    "year": 1965,
+    "origin": "verified",
+    "refs": [
+      "andersoncleaver1965",
+      "bannierbodin2017"
+    ],
+    "text": {
+      "en": "Daniel E. Anderson and Frank L. Cleaver published this method in 1965. Every new set is a comb that splits all regions of the previous diagram, so it works for any number of sets.",
+      "hu": "Daniel E. Anderson és Frank L. Cleaver 1965-ben közölte ezt a módszert. Minden új halmaz egy fésű, amely az előző diagram összes tartományát kettéosztja, ezért tetszőleges számú halmazra működik."
+    },
+    "note": {
+      "en": "Some borders run along each other. A strict Venn diagram may only have finitely many crossing points, as Bannier and Bodin point out for this construction. A small shift of the curves would fix it.",
+      "hu": "Egyes határok egymáson futnak. A szigorú definíció szerint egy Venn-diagramnak csak véges sok metszéspontja lehet; erre ennél a szerkesztésnél Bannier és Bodin is felhívja a figyelmet. A görbék kis eltolása megoldaná."
+    }
+  },
+  "venn-6b-set-anderson": {
+    "title": {
+      "en": "Anderson and Cleaver, six sets",
+      "hu": "Anderson és Cleaver, hat halmaz"
+    },
+    "family": "rectangles",
+    "year": 1965,
+    "origin": "verified",
+    "refs": [
+      "andersoncleaver1965",
+      "bannierbodin2017"
+    ],
+    "text": {
+      "en": "Daniel E. Anderson and Frank L. Cleaver published this method in 1965. Every new set is a comb that splits all regions of the previous diagram, so it works for any number of sets.",
+      "hu": "Daniel E. Anderson és Frank L. Cleaver 1965-ben közölte ezt a módszert. Minden új halmaz egy fésű, amely az előző diagram összes tartományát kettéosztja, ezért tetszőleges számú halmazra működik."
+    },
+    "note": {
+      "en": "Some borders run along each other. A strict Venn diagram may only have finitely many crossing points, as Bannier and Bodin point out for this construction. A small shift of the curves would fix it.",
+      "hu": "Egyes határok egymáson futnak. A szigorú definíció szerint egy Venn-diagramnak csak véges sok metszéspontja lehet; erre ennél a szerkesztésnél Bannier és Bodin is felhívja a figyelmet. A görbék kis eltolása megoldaná."
+    }
+  },
+  "venn-5d-set-bannier": {
+    "title": {
+      "en": "Bannier and Bodin, five sets",
+      "hu": "Bannier és Bodin, öt halmaz"
+    },
+    "family": "rectangles",
+    "year": 2017,
+    "origin": "verified",
+    "refs": [
+      "bannierbodin2017"
+    ],
+    "text": {
+      "en": "Arnaud Bannier and Nicolas Bodin designed this grid in 2017 for teaching. Vertical and horizontal combs alternate, the regions fit in a grid, and their areas become more equal as sets are added. They prove with linear algebra that the result is a simple Venn diagram for any number of sets.",
+      "hu": "Arnaud Bannier és Nicolas Bodin 2017-ben, oktatási célra tervezte ezt a rácsot. Függőleges és vízszintes fésűk váltakoznak, a tartományok rácsba illeszkednek, és a területük egyre egyenletesebb, ahogy nő a halmazok száma. Lineáris algebrával bizonyítják, hogy az eredmény bármennyi halmazra egyszerű Venn-diagram."
+    }
+  },
+  "venn-6d-set-bannier": {
+    "title": {
+      "en": "Bannier and Bodin, six sets",
+      "hu": "Bannier és Bodin, hat halmaz"
+    },
+    "family": "rectangles",
+    "year": 2017,
+    "origin": "verified",
+    "refs": [
+      "bannierbodin2017"
+    ],
+    "text": {
+      "en": "Arnaud Bannier and Nicolas Bodin designed this grid in 2017 for teaching. Vertical and horizontal combs alternate, the regions fit in a grid, and their areas become more equal as sets are added. They prove with linear algebra that the result is a simple Venn diagram for any number of sets.",
+      "hu": "Arnaud Bannier és Nicolas Bodin 2017-ben, oktatási célra tervezte ezt a rácsot. Függőleges és vízszintes fésűk váltakoznak, a tartományok rácsba illeszkednek, és a területük egyre egyenletesebb, ahogy nő a halmazok száma. Lineáris algebrával bizonyítják, hogy az eredmény bármennyi halmazra egyszerű Venn-diagram."
+    }
+  },
+  "venn-7d-set-bannier": {
+    "title": {
+      "en": "Bannier and Bodin, seven sets",
+      "hu": "Bannier és Bodin, hét halmaz"
+    },
+    "family": "rectangles",
+    "year": 2017,
+    "origin": "verified",
+    "refs": [
+      "bannierbodin2017"
+    ],
+    "text": {
+      "en": "Arnaud Bannier and Nicolas Bodin designed this grid in 2017 for teaching. Vertical and horizontal combs alternate, the regions fit in a grid, and their areas become more equal as sets are added. They prove with linear algebra that the result is a simple Venn diagram for any number of sets.",
+      "hu": "Arnaud Bannier és Nicolas Bodin 2017-ben, oktatási célra tervezte ezt a rácsot. Függőleges és vízszintes fésűk váltakoznak, a tartományok rácsba illeszkednek, és a területük egyre egyenletesebb, ahogy nő a halmazok száma. Lineáris algebrával bizonyítják, hogy az eredmény bármennyi halmazra egyszerű Venn-diagram."
+    }
+  },
+  "venn-8d-set-bannier": {
+    "title": {
+      "en": "Bannier and Bodin, eight sets",
+      "hu": "Bannier és Bodin, nyolc halmaz"
+    },
+    "family": "rectangles",
+    "year": 2017,
+    "origin": "verified",
+    "refs": [
+      "bannierbodin2017"
+    ],
+    "text": {
+      "en": "Arnaud Bannier and Nicolas Bodin designed this grid in 2017 for teaching. Vertical and horizontal combs alternate, the regions fit in a grid, and their areas become more equal as sets are added. They prove with linear algebra that the result is a simple Venn diagram for any number of sets.",
+      "hu": "Arnaud Bannier és Nicolas Bodin 2017-ben, oktatási célra tervezte ezt a rácsot. Függőleges és vízszintes fésűk váltakoznak, a tartományok rácsba illeszkednek, és a területük egyre egyenletesebb, ahogy nő a halmazok száma. Lineáris algebrával bizonyítják, hogy az eredmény bármennyi halmazra egyszerű Venn-diagram."
+    }
+  },
+  "venn-5-set-grunbaum": {
+    "title": {
+      "en": "Grünbaum’s five ellipses",
+      "hu": "Grünbaum öt ellipszise"
+    },
+    "family": "classic",
+    "year": 1975,
+    "origin": "verified",
+    "refs": [
+      "grunbaum1975",
+      "edwards1998"
+    ],
+    "text": {
+      "en": "Five congruent ellipses, published by Branko Grünbaum in 1975. Venn had written that ellipses fail with five terms, at least in simple form. Edwards notes that removing any one ellipse leaves a figure that is not a Venn diagram.",
+      "hu": "Öt egybevágó ellipszis, Branko Grünbaum közölte 1975-ben. Venn még azt írta, hogy öt fogalomnál az ellipszisek nem működnek, legalábbis egyszerű formában. Edwards megjegyzi, hogy bármelyik ellipszist elvéve a maradék már nem Venn-diagram."
+    },
+    "note": {
+      "en": "The ellipses in this drawing are placed by eye, so the picture is only nearly symmetric.",
+      "hu": "Ezen a rajzon az ellipszisek szemre vannak elhelyezve, ezért a kép csak közelítőleg szimmetrikus."
+    }
+  },
+  "venn-5e-set": {
+    "title": {
+      "en": "Five wavy curves",
+      "hu": "Öt hullámos görbe"
+    },
+    "family": "classic",
+    "year": null,
+    "origin": "partial",
+    "refs": [
+      "grunbaum1975",
+      "dul2026"
+    ],
+    "text": {
+      "en": "A free-form drawing of five equal curves. The check shows that it is Grünbaum’s five-set diagram in another shape: one can be deformed into the other.",
+      "hu": "Öt egyforma görbe szabad rajza. Az ellenőrzés szerint ez Grünbaum ötös diagramja más alakban: az egyik a másikká deformálható."
+    },
+    "note": {
+      "en": "Origin of this drawing not verified.",
+      "hu": "Ennek a rajznak az eredete nem igazolt."
+    }
+  },
+  "venn-6-set": {
+    "title": {
+      "en": "Six curves",
+      "hu": "Hat görbe"
+    },
+    "family": "other",
+    "year": null,
+    "origin": "unverified",
+    "refs": [
+      "sumo",
+      "henderson1963"
+    ],
+    "text": {
+      "en": "Six smooth curves around a common centre. The curves cannot all be rotated copies of each other, because a symmetric Venn diagram needs a prime number of sets.",
+      "hu": "Hat sima görbe közös középpont körül. A görbék nem lehetnek mind egymás elforgatottjai, mert szimmetrikus Venn-diagram csak prím számú halmazra létezik."
+    },
+    "note": {
+      "en": "Origin not verified: the outline matches a figure on the web page of the SUMO software, which names no author, source or licence for it.",
+      "hu": "Az eredet nem igazolt: a körvonal megegyezik a SUMO program weboldalának egyik ábrájával, amelyhez az oldal sem szerzőt, sem forrást, sem licencet nem ad meg."
+    }
+  },
+  "venn-8-set": {
+    "title": {
+      "en": "Eightfold flower",
+      "hu": "Nyolcszirmú virág"
+    },
+    "family": "other",
+    "year": null,
+    "origin": "unverified",
+    "refs": [
+      "sumo",
+      "henderson1963",
+      "griggs2004"
+    ],
+    "text": {
+      "en": "Eight identical curves, each turned by 45 degrees. All 255 combinations occur, but it cannot be a Venn diagram: a symmetric one exists only when the number of sets is prime, and eight is not. Henderson gave the reason in 1963, and Griggs, Killian and Savage proved in 2004 that every prime works.",
+      "hu": "Nyolc egyforma görbe, egyenként 45 fokkal elforgatva. Mind a 255 kombináció előfordul, de Venn-diagram nem lehet: szimmetrikus csak prím számú halmazra létezik, és a nyolc nem prím. Az okot Henderson adta meg 1963-ban; Griggs, Killian és Savage 2004-ben bizonyította, hogy minden prímre létezik."
+    },
+    "note": {
+      "en": "The check finds 25 regions that are split into two or more pieces. Origin not verified: the outline matches a figure on the web page of the SUMO software, which names no author, source or licence for it.",
+      "hu": "Az ellenőrzés 25 olyan tartományt talál, amely két vagy több darabból áll. Az eredet nem igazolt: a körvonal megegyezik a SUMO program weboldalának egyik ábrájával, amelyhez az oldal sem szerzőt, sem forrást, sem licencet nem ad meg."
+    }
+  },
+  "venn-7-set-grunbaum": {
+    "title": {
+      "en": "Grünbaum’s seven-set diagram",
+      "hu": "Grünbaum hetes diagramja"
+    },
+    "family": "symmetric",
+    "year": 1992,
+    "origin": "verified",
+    "refs": [
+      "grunbaum1992",
+      "edwards1998",
+      "ruskeyweston"
+    ],
+    "text": {
+      "en": "Branko Grünbaum doubted in 1975 that a symmetric seven-set diagram exists. In 1992 he published two himself, found by trial and error. This one is not monotone: some regions have no neighbour one level further in or out.",
+      "hu": "Branko Grünbaum 1975-ben még kételkedett abban, hogy létezik szimmetrikus hetes diagram. 1992-ben ő maga közölt kettőt, próbálgatással találva. Ez nem monoton: egyes tartományoknak nincs eggyel beljebb vagy kijjebb eső szomszédjuk."
+    },
+    "note": {
+      "en": "The curves in this file are traced, so the picture is only nearly symmetric; its structure is exactly sevenfold.",
+      "hu": "A fájl görbéi átrajzoltak, ezért a kép csak közelítőleg szimmetrikus; a szerkezete pontosan hétszeres."
+    }
+  },
+  "venn-7c-set-adelaide": {
+    "title": {
+      "en": "Adelaide, deep-lobed drawing",
+      "hu": "Adelaide, mély karéjú rajz"
+    },
+    "family": "symmetric",
+    "year": 1992,
+    "origin": "partial",
+    "refs": [
+      "edwards1998",
+      "sumo"
+    ],
+    "text": {
+      "en": "The Adelaide diagram with deeper lobes. The check confirms that it can be deformed into the Adelaide of Edwards.",
+      "hu": "Az Adelaide diagram mélyebb karéjokkal. Az ellenőrzés igazolja, hogy Edwards Adelaide diagramjává deformálható."
+    },
+    "note": {
+      "en": "The outline matches a figure on the web page of the SUMO software, which credits Edwards (Adelaidean, 1992) and Grünbaum (1992) but states no licence.",
+      "hu": "A körvonal megegyezik a SUMO program weboldalának egyik ábrájával; az oldal Edwardsra (Adelaidean, 1992) és Grünbaumra (1992) hivatkozik, de licencet nem ad meg."
+    }
+  },
+  "venn-7e-set-victoria": {
+    "title": {
+      "en": "Victoria, round drawing",
+      "hu": "Victoria, kerek rajz"
+    },
+    "family": "symmetric",
+    "year": 1998,
+    "origin": "partial",
+    "refs": [
+      "edwards1998",
+      "cao2010",
+      "mamakani2012",
+      "dul2026"
+    ],
+    "text": {
+      "en": "A rounder drawing of the Victoria diagram from the SVG collection. The check confirms that it has exactly the structure of Victoria. There are 23 simple monotone symmetric seven-set diagrams, and Victoria is one of the six that also have polar symmetry.",
+      "hu": "A Victoria diagram kerekebb rajza az SVG-gyűjteményből. Az ellenőrzés igazolja, hogy szerkezete pontosan a Victoria diagramé. Összesen 23 egyszerű, monoton, szimmetrikus hetes diagram létezik; a Victoria egyike annak a hatnak, amely poláris szimmetriájú is."
+    },
+    "note": {
+      "en": "The curves are traced, so the picture is only nearly symmetric. Who made the traced drawing is not recorded.",
+      "hu": "A görbék átrajzoltak, ezért a kép csak közelítőleg szimmetrikus. Az átrajzolt ábra készítője nincs feljegyezve."
+    }
+  },
+  "venn-7e-set-adelaide": {
+    "title": {
+      "en": "Adelaide, round drawing",
+      "hu": "Adelaide, kerek rajz"
+    },
+    "family": "symmetric",
+    "year": 1992,
+    "origin": "partial",
+    "refs": [
+      "edwards1998",
+      "cao2010",
+      "mamakani2012",
+      "dul2026"
+    ],
+    "text": {
+      "en": "A rounder drawing of the Adelaide diagram from the SVG collection. The check confirms that it has exactly the structure of Adelaide. There are 23 simple monotone symmetric seven-set diagrams, and Adelaide is one of the six that also have polar symmetry.",
+      "hu": "A Adelaide diagram kerekebb rajza az SVG-gyűjteményből. Az ellenőrzés igazolja, hogy szerkezete pontosan a Adelaide diagramé. Összesen 23 egyszerű, monoton, szimmetrikus hetes diagram létezik; a Adelaide egyike annak a hatnak, amely poláris szimmetriájú is."
+    },
+    "note": {
+      "en": "The curves are traced, so the picture is only nearly symmetric. Who made the traced drawing is not recorded.",
+      "hu": "A görbék átrajzoltak, ezért a kép csak közelítőleg szimmetrikus. Az átrajzolt ábra készítője nincs feljegyezve."
+    }
+  },
+  "venn-7e-set-massey": {
+    "title": {
+      "en": "Massey, round drawing",
+      "hu": "Massey, kerek rajz"
+    },
+    "family": "symmetric",
+    "year": 1998,
+    "origin": "partial",
+    "refs": [
+      "edwards1998",
+      "cao2010",
+      "mamakani2012",
+      "dul2026"
+    ],
+    "text": {
+      "en": "A rounder drawing of the Massey diagram from the SVG collection. The check confirms that it has exactly the structure of Massey. There are 23 simple monotone symmetric seven-set diagrams, and Massey is one of the six that also have polar symmetry.",
+      "hu": "A Massey diagram kerekebb rajza az SVG-gyűjteményből. Az ellenőrzés igazolja, hogy szerkezete pontosan a Massey diagramé. Összesen 23 egyszerű, monoton, szimmetrikus hetes diagram létezik; a Massey egyike annak a hatnak, amely poláris szimmetriájú is."
+    },
+    "note": {
+      "en": "The curves are traced, so the picture is only nearly symmetric. Who made the traced drawing is not recorded.",
+      "hu": "A görbék átrajzoltak, ezért a kép csak közelítőleg szimmetrikus. Az átrajzolt ábra készítője nincs feljegyezve."
+    }
+  },
+  "venn-7e-set-manawatu": {
+    "title": {
+      "en": "Manawatu, round drawing",
+      "hu": "Manawatu, kerek rajz"
+    },
+    "family": "symmetric",
+    "year": 1998,
+    "origin": "partial",
+    "refs": [
+      "edwards1998",
+      "cao2010",
+      "mamakani2012",
+      "dul2026"
+    ],
+    "text": {
+      "en": "A rounder drawing of the Manawatu diagram from the SVG collection. The check confirms that it has exactly the structure of Manawatu. There are 23 simple monotone symmetric seven-set diagrams, and Manawatu is one of the six that also have polar symmetry.",
+      "hu": "A Manawatu diagram kerekebb rajza az SVG-gyűjteményből. Az ellenőrzés igazolja, hogy szerkezete pontosan a Manawatu diagramé. Összesen 23 egyszerű, monoton, szimmetrikus hetes diagram létezik; a Manawatu egyike annak a hatnak, amely poláris szimmetriájú is."
+    },
+    "note": {
+      "en": "The curves are traced, so the picture is only nearly symmetric. Who made the traced drawing is not recorded.",
+      "hu": "A görbék átrajzoltak, ezért a kép csak közelítőleg szimmetrikus. Az átrajzolt ábra készítője nincs feljegyezve."
+    }
+  },
+  "venn-7e-set-palmerston-north": {
+    "title": {
+      "en": "Palmerston North, round drawing",
+      "hu": "Palmerston North, kerek rajz"
+    },
+    "family": "symmetric",
+    "year": 1998,
+    "origin": "partial",
+    "refs": [
+      "edwards1998",
+      "cao2010",
+      "mamakani2012",
+      "dul2026"
+    ],
+    "text": {
+      "en": "A rounder drawing of the Palmerston North diagram from the SVG collection. The check confirms that it has exactly the structure of Palmerston North. There are 23 simple monotone symmetric seven-set diagrams, and Palmerston North is one of the six that also have polar symmetry.",
+      "hu": "A Palmerston North diagram kerekebb rajza az SVG-gyűjteményből. Az ellenőrzés igazolja, hogy szerkezete pontosan a Palmerston North diagramé. Összesen 23 egyszerű, monoton, szimmetrikus hetes diagram létezik; a Palmerston North egyike annak a hatnak, amely poláris szimmetriájú is."
+    },
+    "note": {
+      "en": "The curves are traced, so the picture is only nearly symmetric. Who made the traced drawing is not recorded.",
+      "hu": "A görbék átrajzoltak, ezért a kép csak közelítőleg szimmetrikus. Az átrajzolt ábra készítője nincs feljegyezve."
+    }
+  },
+  "venn-7e-set-hamilton": {
+    "title": {
+      "en": "Hamilton, round drawing",
+      "hu": "Hamilton, kerek rajz"
+    },
+    "family": "symmetric",
+    "year": 1992,
+    "origin": "partial",
+    "refs": [
+      "edwards1998",
+      "cao2010",
+      "mamakani2012",
+      "dul2026"
+    ],
+    "text": {
+      "en": "A rounder drawing of the Hamilton diagram from the SVG collection. The check confirms that it has exactly the structure of Hamilton. There are 23 simple monotone symmetric seven-set diagrams, and Hamilton is one of the six that also have polar symmetry.",
+      "hu": "A Hamilton diagram kerekebb rajza az SVG-gyűjteményből. Az ellenőrzés igazolja, hogy szerkezete pontosan a Hamilton diagramé. Összesen 23 egyszerű, monoton, szimmetrikus hetes diagram létezik; a Hamilton egyike annak a hatnak, amely poláris szimmetriájú is."
+    },
+    "note": {
+      "en": "The curves are traced, so the picture is only nearly symmetric. Who made the traced drawing is not recorded.",
+      "hu": "A görbék átrajzoltak, ezért a kép csak közelítőleg szimmetrikus. Az átrajzolt ábra készítője nincs feljegyezve."
+    }
+  }
+}

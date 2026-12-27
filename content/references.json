@@ -1,0 +1,87 @@
+{
+  "venn1880": {
+    "short": "Venn 1880",
+    "full": "Venn, J. (1880). On the diagrammatic and mechanical representation of propositions and reasonings. The London, Edinburgh, and Dublin Philosophical Magazine, 5th series, 10, 1–18.",
+    "url": "https://doi.org/10.1080/14786448008626877"
+  },
+  "henderson1963": {
+    "short": "Henderson 1963",
+    "full": "Henderson, D. W. (1963). Venn diagrams for more than four classes. The American Mathematical Monthly, 70, 424–426.",
+    "url": "https://doi.org/10.2307/2311865"
+  },
+  "andersoncleaver1965": {
+    "short": "Anderson & Cleaver 1965",
+    "full": "Anderson, D. E., & Cleaver, F. L. (1965). Venn-type diagrams for arguments of n terms. The Journal of Symbolic Logic, 30, 113–118.",
+    "url": "https://doi.org/10.2307/2270128"
+  },
+  "grunbaum1975": {
+    "short": "Grünbaum 1975",
+    "full": "Grünbaum, B. (1975). Venn diagrams and independent families of sets. Mathematics Magazine, 48, 12–23.",
+    "url": "https://doi.org/10.1080/0025570X.1975.11976431"
+  },
+  "grunbaum1984": {
+    "short": "Grünbaum 1984",
+    "full": "Grünbaum, B. (1984). The construction of Venn diagrams. The College Mathematics Journal, 15, 238–247.",
+    "url": "https://doi.org/10.2307/2686332"
+  },
+  "edwards1989": {
+    "short": "Edwards 1989",
+    "full": "Edwards, A. W. F. (1989). Venn diagrams for many sets. New Scientist, 121, 51–56. (The link leads to the index of the volume.)",
+    "url": "https://archive.org/details/sim_new-scientist_january-07-march-25-1989_121_index"
+  },
+  "grunbaum1992": {
+    "short": "Grünbaum 1992",
+    "full": "Grünbaum, B. (1992). Venn diagrams II. Geombinatorics, 2, 25–32. (The link leads to the contents of the volume.)",
+    "url": "https://geombina.uccs.edu/past-issues/volume-ii"
+  },
+  "edwards1998": {
+    "short": "Edwards 1998",
+    "full": "Edwards, A. W. F. (1998). Seven-set Venn diagrams with rotational and polar symmetry. Combinatorics, Probability and Computing, 7, 149–152.",
+    "url": "https://doi.org/10.1017/S0963548397003143"
+  },
+  "griggs2004": {
+    "short": "Griggs, Killian & Savage 2004",
+    "full": "Griggs, J., Killian, C. E., & Savage, C. D. (2004). Venn diagrams and symmetric chain decompositions in the Boolean lattice. The Electronic Journal of Combinatorics, 11, R2.",
+    "url": "https://doi.org/10.37236/1755"
+  },
+  "ruskeyweston": {
+    "short": "Ruskey & Weston 2005",
+    "full": "Ruskey, F., & Weston, M. (2005). Venn diagrams. The Electronic Journal of Combinatorics, Dynamic Survey DS5.",
+    "url": "https://doi.org/10.37236/26"
+  },
+  "cao2010": {
+    "short": "Cao, Mamakani & Ruskey 2010",
+    "full": "Cao, T., Mamakani, K., & Ruskey, F. (2010). Symmetric monotone Venn diagrams with seven curves. Lecture Notes in Computer Science, 331–342.",
+    "url": "https://doi.org/10.1007/978-3-642-13122-6_32"
+  },
+  "mamakani2012": {
+    "short": "Mamakani, Myrvold & Ruskey 2012",
+    "full": "Mamakani, K., Myrvold, W., & Ruskey, F. (2012). Generating simple convex Venn diagrams. Journal of Discrete Algorithms, 16, 270–286.",
+    "url": "https://doi.org/10.1016/j.jda.2012.04.013"
+  },
+  "bannierbodin2017": {
+    "short": "Bannier & Bodin 2017",
+    "full": "Bannier, A., & Bodin, N. (2017). A new drawing for simple Venn diagrams based on algebraic construction. Journal of Computational Geometry, 8(1), 153–173.",
+    "url": "https://doi.org/10.20382/jocg.v8i1a8"
+  },
+  "csanady2026": {
+    "short": "Csanády 2026",
+    "full": "Csanády, B. (2026). A new perspective on drawing Venn diagrams for data visualization. arXiv:2601.06980.",
+    "url": "https://arxiv.org/abs/2601.06980"
+  },
+  "sumo": {
+    "short": "SUMO",
+    "full": "SUMO software, German Cancer Research Center (DKFZ). Venn diagrams. Web page, no author or licence stated.",
+    "url": "https://angiogenesis.dkfz.de/oncoexpress/software/sumo/venn.htm"
+  },
+  "ho2021": {
+    "short": "Ho 2021",
+    "full": "Ho, N. (2021). Venn 7: Symmetric 7-Venn diagrams as a musical interface. Software, MIT licence.",
+    "url": "https://github.com/nhthn/venn7"
+  },
+  "dul2026": {
+    "short": "Dul 2026",
+    "full": "Dul, Z. (2026). React Venn Diagram Analyzer. Software and SVG models, MIT licence.",
+    "url": "https://github.com/ZoliQua/React-Venn-Diagram-Analyser"
+  }
+}

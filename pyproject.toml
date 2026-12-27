@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "venn7"
+version = "2.0.0"
+description = "Draw, verify and describe Venn diagrams with two to eight sets"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Nathan Ho" }, { name = "Zoltán Dul" }]
+requires-python = ">=3.11"
+dependencies = ["numpy>=2", "shapely>=2.1", "sympy>=1.13"]
+
+[project.optional-dependencies]
+plot = ["matplotlib"]
+# Fixed versions, so that every machine builds the same data files.
+dev = ["numpy==2.5.5", "shapely==2.2.0", "sympy==1.14.0", "pytest==9.2.0", "ruff==0.17.8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# Code of the original project, left as it was.
+"src/venn7/venn.py" = ["E501", "F841", "B007", "UP"]
+"src/venn7/bezier.py" = ["E501", "B007", "UP"]
+"src/venn7/svg_loader.py" = ["E501", "UP"]
+"test/test_venn.py" = ["E501"]

@@ -1,0 +1,78 @@
+"""The checker itself: it must accept real Venn diagrams and reject others."""
+
+import math
+
+import pytest
+import shapely.affinity
+from shapely.geometry import Point, box
+
+from venn7.build_atlas import same_content
+from venn7.edwards import edwards_curves
+from venn7.verify import isomorphic, verify
+
+
+def circles(n, distance):
+    return [
+        Point(distance * math.cos(2 * math.pi * i / n), distance * math.sin(2 * math.pi * i / n)).buffer(
+            20, quad_segs=64
+        )
+        for i in range(n)
+    ]
+
+
+def test_three_circles_are_a_simple_symmetric_venn_diagram():
+    report, *_ = verify(circles(3, 12))
+    assert report["status"] == "venn"
+    assert (report["simple"], report["symmetric"], report["convex"]) == (True, True, True)
+    assert (report["monotone"], report["polar"]) == (True, True)
+    assert (report["crossings"], report["mirrorAxes"], report["rotation"]) == (6, 3, 3)
+
+
+def test_four_circles_miss_two_regions():
+    report, *_ = verify(circles(4, 14))
+    assert report["status"] == "euler"
+    assert sorted(report["missing"]) == [0b0101, 0b1010]
+
+
+def test_a_region_in_two_pieces_is_not_a_venn_diagram():
+    # Two crossing bars: every combination exists, but each bar sticks out twice.
+    report, *_ = verify([box(-40, -10, 40, 10), box(-10, -40, 10, 40)])
+    assert report["status"] == "independent"
+    assert report["split"] == {"1": 2, "2": 2}
+
+
+def test_three_curves_through_one_point_are_not_simple():
+    # Half planes cut from boxes: all three borders pass through (0, 0).
+    base = box(0, -50, 100, 50)
+    report, *_ = verify([shapely.affinity.rotate(base, a, origin=(0, 0)) for a in (0, 60, 120)])
+    assert report["simple"] is False
+
+
+def test_shared_borders_are_reported():
+    report, *_ = verify([box(0, 0, 40, 40), box(20, 0, 60, 40)])
+    assert report["status"] == "shared"
+    # Whether crossings are simple cannot be told when borders coincide.
+    assert report["simple"] is None
+
+
+@pytest.mark.parametrize("n", range(3, 9))
+def test_edwards_construction(n):
+    report, *_ = verify(edwards_curves(n))
+    assert report["status"] == "venn"
+    assert report["simple"] and report["monotone"]
+    assert report["crossings"] == 2**n - 2
+
+
+def test_isomorphism():
+    three = verify(circles(3, 12))[2]
+    turned = verify([shapely.affinity.rotate(c, 25, origin=(0, 0)) for c in reversed(circles(3, 12))])[2]
+    bars = verify(circles(3, 25))[2]
+    assert isomorphic(three, turned, 3)
+    assert not isomorphic(three, bars, 3)
+
+
+def test_generated_files_may_differ_in_the_last_decimals_only():
+    assert same_content('{"k":3,"d":"M1.20 3"}', '{"k":3,"d":"M1.21 3"}')
+    assert not same_content('{"k":3}', '{"k":4}')
+    assert not same_content('"M1.2 3"', '"M1.9 3"')
+    assert not same_content('"yes 1.2"', '"no 1.2"')

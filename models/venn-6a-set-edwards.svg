@@ -2,9 +2,9 @@
 <!-- Created by Zoltan Dul in 2026 - free to use with MIT license. Part of React Venn Diagram Analyzer - https://github.com/ZoliQua/React-Venn-Diagram-Analyser - SVG Version: 3.0.0 -->
 <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
 	 x="0px" y="0px" viewBox="0 0 700 700" style="enable-background:new 0 0 700 700;" xml:space="preserve">
+<!-- The frames of A and B cross instead of running side by side; see CHANGELOG.md, version 2.0.0 -->
 <g id="Shapes">
-	<path id="ShapeA" style="opacity:0.2;fill:#FFF200;stroke:#010101;stroke-width:3;" d="M652.2,674.5H359.6c-6.6,0-12-5.4-12-12V122.9
-			c0-6.6,5.4-12,12-12h292.6c6.6,0,12,5.4,12,12v539.6C664.2,669.1,658.8,674.5,652.2,674.5z"/>
+	<path id="ShapeA" style="opacity:0.2;fill:#FFF200;stroke:#010101;stroke-width:3;" d="M666.8,660.5H359.6c-6.6,0-12-5.4-12-12V122.9c0-6.6,5.4-12,12-12H666.8c6.6,0,12,5.4,12,12V648.5C678.8,655.1,673.4,660.5,666.8,660.5z"/>
 	<path id="ShapeB" style="opacity:0.2;fill:#2E3192;stroke:#010101;stroke-width:3;" d="M652.8,674.5h-606c-6.6,0-12-5.4-12-12V419.4
 			c0-6.6,5.4-12,12-12h606c6.6,0,12,5.4,12,12v243.1C664.8,669.1,659.4,674.5,652.8,674.5z"/>
 	<path id="ShapeC" style="opacity:0.2;fill:#ED1C24;stroke:#0D9747;stroke-width:3;" d="M135.8,537.5C86.6,526.9,45.6,485.4,34,436.6

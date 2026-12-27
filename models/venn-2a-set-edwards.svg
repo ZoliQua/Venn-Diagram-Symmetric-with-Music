@@ -7,8 +7,9 @@
 	 y="0px"
 	 style="enable-background:new 0 0 700 700;"
 	 xml:space="preserve" viewBox="0 0 700 700">
+<!-- The frames of A and B cross instead of running side by side; see CHANGELOG.md, version 2.0.0 -->
 <g id="Shapes">
-	<path id="ShapeA" style="opacity:0.2;fill:#FFF200;stroke:#010101;stroke-width:3;" d="M653.2,674.5H362.8c-6.6,0-12-5.4-12-12V122.9  c0-6.6,5.4-12,12-12h290.3c6.6,0,12,5.4,12,12v539.6C665.2,669.1,659.8,674.5,653.2,674.5z"/>
+	<path id="ShapeA" style="opacity:0.2;fill:#FFF200;stroke:#010101;stroke-width:3;" d="M667.8,660.5H362.8c-6.6,0-12-5.4-12-12V122.9c0-6.6,5.4-12,12-12H667.8c6.6,0,12,5.4,12,12V648.5C679.8,655.1,674.4,660.5,667.8,660.5z"/>
 	<path id="ShapeB" style="opacity:0.2;fill:#2E3192;stroke:#010101;stroke-width:3;" d="M653.8,674.5h-606c-6.6,0-12-5.4-12-12V419.4  c0-6.6,5.4-12,12-12h606c6.6,0,12,5.4,12,12v243.1C665.8,669.1,660.4,674.5,653.8,674.5z"/>
 </g>
 <g id="Texts">

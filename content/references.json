@@ -108,5 +108,15 @@
     "short": "Mamakani & Ruskey 2012",
     "full": "Mamakani, K., & Ruskey, F. (2012). A new rose: the first simple symmetric 11-Venn diagram. arXiv:1207.6452.",
     "url": "https://arxiv.org/abs/1207.6452"
+  },
+  "ruskeyweston2004": {
+    "short": "Ruskey & Weston 2004",
+    "full": "Ruskey, F., & Weston, M. (2004). More fun with symmetric Venn diagrams. In Third International Conference on FUN with Algorithms, Isola d’Elba, 235–246. Journal version: Theory of Computing Systems, 39 (2006), 413–423, doi:10.1007/s00224-005-1243-1.",
+    "url": "https://webhome.cs.uvic.ca/~ruskey/Publications/PseudoSymmetric/PseudoSymmetric.html"
+  },
+  "bultena1998": {
+    "short": "Bultena & Ruskey 1998",
+    "full": "Bultena, B., & Ruskey, F. (1998). Venn diagrams with few vertices. The Electronic Journal of Combinatorics, 5, R44.",
+    "url": "https://doi.org/10.37236/1382"
   }
 }

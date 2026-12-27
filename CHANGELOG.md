@@ -2,6 +2,14 @@
 
 All notable changes since forking from [nhthn/venn7](https://github.com/nhthn/venn7).
 
+## 2.2.0 - 2026-12-28
+
+### Added
+
+- Four diagrams, 68 in total: the pseudo-symmetric ones of Ruskey and Weston with eight and nine sets, and Edwards' construction with nine and ten sets.
+- `venn7.pseudo`: the crossings of the two pseudo-symmetric diagrams, read from the figures of the paper, and a layout for diagrams in which many curves meet in one point.
+- A section on eight, nine and ten sets in both READMEs.
+
 ## 2.1.0 - 2026-12-27
 
 ### Added

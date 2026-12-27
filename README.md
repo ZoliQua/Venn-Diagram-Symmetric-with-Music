@@ -4,7 +4,7 @@
 
 [![Checks](https://github.com/ZoliQua/Venn-Diagram-Symmetric-with-Music/actions/workflows/checks.yml/badge.svg?branch=develop)](https://github.com/ZoliQua/Venn-Diagram-Symmetric-with-Music/actions/workflows/checks.yml)
 
-A web app that turns Venn diagrams into instruments. Every set is a note, every region is a chord. It contains 64 diagrams with two to eleven sets. For each of them the app says where it comes from and shows the result of an automatic check of its geometry.
+A web app that turns Venn diagrams into instruments. Every set is a note, every region is a chord. It contains 68 diagrams with two to eleven sets. For each of them the app says where it comes from and shows the result of an automatic check of its geometry.
 
 **[Open the app: venn-diagram-music.vercel.app](https://venn-diagram-music.vercel.app/)**
 
@@ -36,21 +36,47 @@ A web app that turns Venn diagrams into instruments. Every set is a note, every 
 | The other symmetric diagrams with seven sets | all 17 simple monotone ones without polar symmetry (Mamakani, Myrvold and Ruskey) |
 | Newroz | the first simple symmetric diagram with 11 sets (Mamakani and Ruskey) |
 | Venn, Grünbaum and other classics | 2, 3, 4, 5 and 7 sets |
-| Edwards | cogwheel construction, 2 to 8 sets |
+| Edwards | cogwheel construction, 2 to 10 sets |
 | Anderson and Cleaver | rectangles, 3 to 6 sets |
 | Bannier and Bodin | 5 to 8 sets |
+| Ruskey and Weston | pseudo-symmetric diagrams with 8 and 9 sets |
 | Triangles and polyominoes | six triangles (Carroll); congruent polyominoes with 2 to 5 sets (Thompson, Chow and Ruskey) |
 | Others | further drawings with 4 to 8 sets, one Euler diagram |
 
-[The atlas](docs/ATLAS.md) describes all 64 with their sources. Where an origin could not be verified, it says so.
+[The atlas](docs/ATLAS.md) describes all 68 with their sources. Where an origin could not be verified, it says so.
 
 The triangles, polyominoes, the 17 and Newroz are drawn anew from published numbers, letters and crossing sequences, not traced from a figure. The numbers 1 to 17 are places in Figure 11 of the paper, not names. The tests search for all simple monotone symmetric diagrams with seven sets again, find exactly 23, and match them with the six named diagrams and the 17 printed codes. One printed code lacks its last digit; the atlas says which.
+
+### Eight, nine and ten sets
+
+![Four diagrams: Ruskey and Weston with eight and nine sets, Edwards with nine and ten sets](docs/images/eight-to-ten.jpg)
+
+A symmetric Venn diagram, in which every curve is a turned copy of the first, needs a prime number of sets: 2, 3, 5, 7, 11 and so on. So there is no counterpart of Victoria or Newroz with eight, nine or ten sets. Two other ideas fill the gap.
+
+| Diagram | Sets | Regions | Crossing points | Simple | Rotation of the pattern |
+| --- | --- | --- | --- | --- | --- |
+| [Ruskey and Weston, eight sets](https://venn-diagram-music.vercel.app/?d=venn-8r-set-ruskey-weston) | 8 | 255 | 70 | no | 2 times, if colours are ignored |
+| [Ruskey and Weston, nine sets](https://venn-diagram-music.vercel.app/?d=venn-9r-set-ruskey-weston) | 9 | 511 | 126 | no | 3 times, if colours are ignored |
+| [Edwards, nine sets](https://venn-diagram-music.vercel.app/?d=venn-9g-set-edwards-computed) | 9 | 511 | 510 | yes | none |
+| [Edwards, ten sets](https://venn-diagram-music.vercel.app/?d=venn-10g-set-edwards-computed) | 10 | 1023 | 1022 | yes | none |
+
+**Ruskey and Weston: almost symmetric.** In [More fun with symmetric Venn diagrams](https://webhome.cs.uvic.ca/~ruskey/Publications/PseudoSymmetric/PseudoSymmetric.html) (2004) Frank Ruskey and Mark Weston relax the rule. If you ignore the colours, the pattern of lines with nine sets looks the same after a third of a turn, and the one with eight sets after half a turn. The colours change places, by the same rule from each slice to the next: a curve that made a wide petal in one slice makes another arc in the next. They call this *pseudo-symmetry*. No two curves have the same shape.
+
+- Many curves meet in one point, in some points all of them. That is why these diagrams need so few crossing points: 70 and 126 are the binomial coefficients C(8, 4) and C(9, 4), the smallest number for a monotone Venn diagram ([Bultena and Ruskey 1998](https://doi.org/10.37236/1382)). A simple diagram needs 254 and 510.
+- The paper shows them only as Figures 6 and 7. We read the order of the curves at every crossing point from these figures, and nothing else. `src/venn7/pseudo.py` holds this table and draws the diagrams anew: all crossing points lie on one circle, and nested arcs join them, so that two curves can only meet in a crossing point.
+- The tests confirm from the table alone that each of the 255 or 511 combinations appears, and from the drawing that each is one piece, that the pattern repeats and that no two curves are congruent.
+- Where many curves meet in one point, fewer regions touch along a line, so there are fewer ways from region to region. A path that visits every region and changes one note at a time would need 254 or 510 steps, but at most 242 or 492 of the borders between regions can be part of one. So there is no such path, and "Play through" goes from outside in.
+
+**Edwards: any number of sets.** In the construction of A. W. F. Edwards every new set is a cogwheel with twice as many teeth as the one before. The app had it up to eight sets; the ninth set has 64 teeth and the tenth 128. `src/venn7/edwards.py` draws them from a formula. The formula is ours, the idea is his, and the app says so.
+
+- They are simple Venn diagrams: only two curves meet in any point.
+- The teeth become very fine. The proportions were chosen by a search for a large smallest region, but with ten sets it still covers only about 0.06 of the 10,000 square units of the drawing. Zoom in, or choose the region with the set keys.
 
 ### How they are checked
 
 A Venn diagram with *n* sets must show all 2<sup>n</sup> − 1 combinations, each as one connected region. `src/venn7/verify.py` computes the regions from the curves and counts them. It also counts the crossings, compares them with Euler's formula, and tests rotational symmetry, mirror axes, convexity, monotonicity and polar symmetry.
 
-53 of the 64 diagrams are Venn diagrams in the strict sense. In eight more (Anderson and Cleaver's rectangles and the polyominoes) every region is there in one piece, but curves partly share a border. Three are not Venn diagrams, and the app says so instead of hiding them:
+57 of the 68 diagrams are Venn diagrams in the strict sense. In eight more (Anderson and Cleaver's rectangles and the polyominoes) every region is there in one piece, but curves partly share a border. Three are not Venn diagrams, and the app says so instead of hiding them:
 
 | Diagram | Result |
 | --- | --- |
@@ -106,6 +132,8 @@ The note number is the region number: bit 0 stands for set A, bit 1 for set B, a
 | up to 7 | any except 2 | note |
 | 8 | 2 | note + 128 |
 | 8 | any other | note |
+| 9 | 1 to 4 | note + 128 × (channel − 1), up to 511 |
+| 10 | 1 to 8 | note + 128 × (channel − 1), up to 1023 |
 | 11 | 1 to 16 | note + 128 × (channel − 1), up to 2047 |
 
 ## Credits

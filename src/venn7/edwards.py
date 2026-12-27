@@ -17,17 +17,26 @@ import shapely.geometry
 
 SAMPLES = 4096
 
+FINE = {
+    9: {"circle": 26.0, "tooth": 23.0, "shrink": 0.61, "samples": 8192},
+    10: {"circle": 26.8, "tooth": 22.2, "shrink": 0.59, "samples": 16384},
+}
+
 
 def _frame(x0, y0, x1, y1, radius=2.0):
     box = shapely.geometry.box(x0 + radius, y0 + radius, x1 - radius, y1 - radius)
     return box.buffer(radius, quad_segs=8)
 
 
-def edwards_curves(n, circle=28.0, tooth=19.0, shrink=0.62):
-    """Return n polygons of the construction (3 <= n)."""
+def edwards_curves(n, circle=28.0, tooth=19.0, shrink=0.62, samples=SAMPLES):
+    """Return n polygons of the construction (3 <= n).
+
+    With the default proportions ten sets do not give a Venn diagram. ``FINE`` has
+    values for nine and ten sets, found by a search for a large smallest region.
+    """
     if n < 3:
         raise ValueError("The construction starts at three sets")
-    angles = np.linspace(0, 2 * np.pi, SAMPLES, endpoint=False)
+    angles = np.linspace(0, 2 * np.pi, samples, endpoint=False)
 
     def polar(radius):
         return shapely.geometry.Polygon(

@@ -6,9 +6,10 @@
 Input:
   models/matrix-diagrams.json   the seven diagrams of the original venn7
   models/*.svg                  the SVG collection
-  src/venn7/edwards.py          two diagrams drawn from a formula
+  src/venn7/edwards.py          four diagrams drawn from a formula
   src/venn7/published.py        triangles and polyominoes, from published tables
   src/venn7/symmetric.py        symmetric diagrams, from published sequences
+  src/venn7/pseudo.py           pseudo-symmetric diagrams, from published figures
   content/*.json                texts, origins and references
 
 Output:
@@ -30,6 +31,7 @@ import shapely.ops
 
 import venn7.bezier
 import venn7.edwards
+import venn7.pseudo
 import venn7.published
 import venn7.svg_loader
 import venn7.symmetric
@@ -43,11 +45,18 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 SIMPLIFY = 0.01
 THUMB_SIMPLIFY = 0.35
 
-COMPUTED = {"venn-7g-set-edwards-computed": 7, "venn-8g-set-edwards-computed": 8}
+COMPUTED = {f"venn-{n}g-set-edwards-computed": n for n in (7, 8, 9, 10)}
 
 # Decimals of the coordinates. Diagrams with very small regions need more than two.
-DIGITS = {"venn-6c-set-carroll": 4, "venn-11-set-newroz": 3}
-THUMB_FINER = {"venn-11-set-newroz": 0.12}
+DIGITS = {
+    "venn-6c-set-carroll": 4, "venn-11-set-newroz": 3, "venn-8r-set-ruskey-weston": 3,
+    "venn-9r-set-ruskey-weston": 3, "venn-9g-set-edwards-computed": 3, "venn-10g-set-edwards-computed": 3,
+}
+THUMB_FINER = {
+    "venn-11-set-newroz": 0.12, "venn-9g-set-edwards-computed": 0.12, "venn-10g-set-edwards-computed": 0.12,
+}
+# Many curves meet in one point here. Thinning out each curve by itself would tear it apart.
+EXACT = {"venn-8r-set-ruskey-weston", "venn-9r-set-ruskey-weston"}
 
 
 def number(value, digits=2):
@@ -103,7 +112,7 @@ def load_svg_diagrams():
 
 def load_computed_diagrams():
     for name, n in COMPUTED.items():
-        yield name, venn7.edwards.edwards_curves(n), None
+        yield name, venn7.edwards.edwards_curves(n, **venn7.edwards.FINE.get(n, {})), None
 
 
 def turned_copies(base, n):
@@ -119,6 +128,8 @@ def load_published_diagrams():
         diagram = venn7.venn.VennDiagram(7, matrix, renderer_args={"extra_outer_spacing": 1})
         base = sample_bezier(diagram.get_spline().as_svg_path())
         yield f"venn-7s{position:02d}-set-symmetric", turned_copies(base, 7), None
+    for n in venn7.pseudo.CROSSINGS:
+        yield f"venn-{n}r-set-ruskey-weston", venn7.pseudo.pseudo_curves(n), None
     sequence = venn7.symmetric.newroz_sequence()
     yield "venn-11-set-newroz", venn7.symmetric.ring_curves(sequence, 11), None
 
@@ -222,7 +233,8 @@ def build():
     files, checks, graphs, thumbs, checked_faces = {}, {}, {}, {}, {}
 
     for name, curves, given_regions in load_all():
-        curves = [c.simplify(SIMPLIFY) if given_regions is None else c for c in curves]
+        if given_regions is None and name not in EXACT:
+            curves = [c.simplify(SIMPLIFY) for c in curves]
         report, faces, edges, cleaned = venn7.verify.verify(curves)
         n = report["n"]
         connected = report["status"] in ("venn", "shared")

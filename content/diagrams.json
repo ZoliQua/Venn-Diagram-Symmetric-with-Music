@@ -392,6 +392,48 @@
       "hu": "A képlet a szerkesztés saját megvalósítása ebben a projektben. Az eredményt az ellenőrzés igazolja."
     }
   },
+  "venn-9g-set-edwards-computed": {
+    "title": {
+      "en": "Edwards, nine sets (computed)",
+      "hu": "Edwards, kilenc halmaz (számított)"
+    },
+    "family": "edwards",
+    "year": 1989,
+    "origin": "partial",
+    "refs": [
+      "edwards1989",
+      "csanady2026"
+    ],
+    "text": {
+      "en": "Edwards’ construction does not end at eight sets: every further set is a cogwheel with twice as many teeth as the one before. The last of these nine sets has 64 teeth, and the drawing has 511 regions and 510 crossing points. No symmetric Venn diagram with nine sets exists, because nine is not a prime number, but this construction works for any number.",
+      "hu": "Edwards szerkesztése nem ér véget nyolc halmaznál: minden új halmaz egy fogaskerék, kétszer annyi foggal, mint az előző. A kilenc halmaz közül az utolsónak 64 foga van, a rajznak 511 tartománya és 510 metszéspontja. Kilenc halmazra nem létezik szimmetrikus Venn-diagram, mert a 9 nem prímszám, ez a szerkesztés viszont bármennyi halmazra működik."
+    },
+    "note": {
+      "en": "The formula is this project’s own rendering of the construction, with proportions chosen so that the smallest region is as large as we could make it. The check confirms the result. The smallest regions need zoom.",
+      "hu": "A képlet a szerkesztés saját megvalósítása ebben a projektben; az arányokat úgy választottuk, hogy a legkisebb tartomány minél nagyobb legyen. Az eredményt az ellenőrzés igazolja. A legkisebb tartományokhoz nagyítani kell."
+    }
+  },
+  "venn-10g-set-edwards-computed": {
+    "title": {
+      "en": "Edwards, ten sets (computed)",
+      "hu": "Edwards, tíz halmaz (számított)"
+    },
+    "family": "edwards",
+    "year": 1989,
+    "origin": "partial",
+    "refs": [
+      "edwards1989",
+      "csanady2026"
+    ],
+    "text": {
+      "en": "Edwards’ construction does not end at eight sets: every further set is a cogwheel with twice as many teeth as the one before. The last of these ten sets has 128 teeth, and the drawing has 1023 regions and 1022 crossing points. No symmetric Venn diagram with ten sets exists, because ten is not a prime number, but this construction works for any number.",
+      "hu": "Edwards szerkesztése nem ér véget nyolc halmaznál: minden új halmaz egy fogaskerék, kétszer annyi foggal, mint az előző. A tíz halmaz közül az utolsónak 128 foga van, a rajznak 1023 tartománya és 1022 metszéspontja. Tíz halmazra nem létezik szimmetrikus Venn-diagram, mert a 10 nem prímszám, ez a szerkesztés viszont bármennyi halmazra működik."
+    },
+    "note": {
+      "en": "The formula is this project’s own rendering of the construction, with proportions chosen so that the smallest region is as large as we could make it. The check confirms the result. The smallest regions need zoom.",
+      "hu": "A képlet a szerkesztés saját megvalósítása ebben a projektben; az arányokat úgy választottuk, hogy a legkisebb tartomány minél nagyobb legyen. Az eredményt az ellenőrzés igazolja. A legkisebb tartományokhoz nagyítani kell."
+    }
+  },
   "venn-3b-set-anderson": {
     "title": {
       "en": "Rectangles, three sets",
@@ -1283,6 +1325,50 @@
     "note": {
       "en": "The number is only the place in the figure, not a name. We listed all 23 diagrams with our own search, chose the one with this code, and drew it anew.",
       "hu": "A szám csak az ábrán elfoglalt hely, nem név. Saját kereséssel előállítottuk mind a 23 diagramot, kiválasztottuk azt, amelyiknek ez a kódja, és újrarajzoltuk."
+    }
+  },
+  "venn-8r-set-ruskey-weston": {
+    "title": {
+      "en": "Ruskey and Weston, eight sets",
+      "hu": "Ruskey és Weston, nyolc halmaz"
+    },
+    "family": "other",
+    "year": 2004,
+    "origin": "verified",
+    "refs": [
+      "ruskeyweston2004",
+      "griggs2004",
+      "bultena1998"
+    ],
+    "text": {
+      "en": "A symmetric Venn diagram with eight sets cannot exist, because eight is not a prime number. Frank Ruskey and Mark Weston came close in 2004: if you ignore the colours, this pattern of lines repeats twice around the centre. From each slice to the next the curves change places by the same rule, and no two of them have the same shape. They call this pseudo-symmetry. It is not a simple diagram: up to eight curves meet in one point, so 70 crossing points are enough for 255 regions. A monotone Venn diagram with eight sets cannot have fewer.",
+      "hu": "Nyolc halmazra nem létezhet szimmetrikus Venn-diagram, mert a 8 nem prímszám. Frank Ruskey és Mark Weston 2004-ben mégis közel jutott hozzá: ha a színeket nem nézzük, a vonalak mintája kétszer ismétlődik a középpont körül. A görbék szeletről szeletre ugyanazon szabály szerint cserélnek helyet, és nincs köztük két egyforma alakú. Ezt nevezik álszimmetriának (pseudo-symmetry). A diagram nem egyszerű: egy pontban akár nyolc görbe is találkozik, ezért 255 tartományhoz elég 70 metszéspont. Monoton Venn-diagramnak nyolc halmazra ennél kevesebb nem is lehet."
+    },
+    "note": {
+      "en": "We read the order of the curves at all 70 crossing points from Figure 6 of the paper and drew the diagram anew. The arcs and their proportions are ours. The check of the drawing says that it has no rotational symmetry, because it looks at the curves one by one.",
+      "hu": "A cikk 6. ábrájáról mind a 70 metszéspontnál leolvastuk a görbék sorrendjét, és a diagramot újrarajzoltuk. Az ívek és az arányaik a mieink. A rajz ellenőrzése azért nem talál forgásszimmetriát, mert a görbéket egyenként nézi."
+    }
+  },
+  "venn-9r-set-ruskey-weston": {
+    "title": {
+      "en": "Ruskey and Weston, nine sets",
+      "hu": "Ruskey és Weston, kilenc halmaz"
+    },
+    "family": "other",
+    "year": 2004,
+    "origin": "verified",
+    "refs": [
+      "ruskeyweston2004",
+      "griggs2004",
+      "bultena1998"
+    ],
+    "text": {
+      "en": "A symmetric Venn diagram with nine sets cannot exist, because nine is not a prime number. Frank Ruskey and Mark Weston came close in 2004: if you ignore the colours, this pattern of lines repeats three times around the centre. From each slice to the next the curves change places by the same rule, and no two of them have the same shape. They call this pseudo-symmetry. It is not a simple diagram: up to nine curves meet in one point, so 126 crossing points are enough for 511 regions. A monotone Venn diagram with nine sets cannot have fewer.",
+      "hu": "Kilenc halmazra nem létezhet szimmetrikus Venn-diagram, mert a 9 nem prímszám. Frank Ruskey és Mark Weston 2004-ben mégis közel jutott hozzá: ha a színeket nem nézzük, a vonalak mintája háromszor ismétlődik a középpont körül. A görbék szeletről szeletre ugyanazon szabály szerint cserélnek helyet, és nincs köztük két egyforma alakú. Ezt nevezik álszimmetriának (pseudo-symmetry). A diagram nem egyszerű: egy pontban akár kilenc görbe is találkozik, ezért 511 tartományhoz elég 126 metszéspont. Monoton Venn-diagramnak kilenc halmazra ennél kevesebb nem is lehet."
+    },
+    "note": {
+      "en": "We read the order of the curves at all 126 crossing points from Figure 7 of the paper and drew the diagram anew. The arcs and their proportions are ours. The check of the drawing says that it has no rotational symmetry, because it looks at the curves one by one.",
+      "hu": "A cikk 7. ábrájáról mind a 126 metszéspontnál leolvastuk a görbék sorrendjét, és a diagramot újrarajzoltuk. Az ívek és az arányaik a mieink. A rajz ellenőrzése azért nem talál forgásszimmetriát, mert a görbéket egyenként nézi."
     }
   },
   "venn-11-set-newroz": {

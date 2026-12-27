@@ -837,6 +837,7 @@ Források: [Mamakani, Myrvold & Ruskey 2012](#mamakani2012), [Cao, Mamakani & Ru
 | Nyolcszirmú virág | nem Venn-diagram: szétesett tartományok | nem | igen | nem értelmezett | nem igazolt |
 | Bannier és Bodin, nyolc halmaz | Venn-diagram | igen | nem | nem | igazolt |
 | Edwards, nyolc halmaz (számított) | Venn-diagram | igen | nem | igen | a szerkesztés igazolt, a rajz nem |
+| Ruskey és Weston, nyolc halmaz | Venn-diagram | nem | nem | igen | igazolt |
 
 ### Nyolcszirmú virág
 
@@ -869,6 +870,67 @@ A. W. F. Edwards 1989-ben a New Scientistben írta le ezt a családot. Ez a vál
 A képlet a szerkesztés saját megvalósítása ebben a projektben. Az eredményt az ellenőrzés igazolja.
 
 Ellenőrzés: Venn-diagram; 255 tartományból 255 van meg és összefüggő, 254 metszéspont.
+
+Források: [Edwards 1989](#edwards1989), [Csanády 2026](#csanady2026).
+
+### Ruskey és Weston, nyolc halmaz
+
+`venn-8r-set-ruskey-weston`
+
+Nyolc halmazra nem létezhet szimmetrikus Venn-diagram, mert a 8 nem prímszám. Frank Ruskey és Mark Weston 2004-ben mégis közel jutott hozzá: ha a színeket nem nézzük, a vonalak mintája kétszer ismétlődik a középpont körül. A görbék szeletről szeletre ugyanazon szabály szerint cserélnek helyet, és nincs köztük két egyforma alakú. Ezt nevezik álszimmetriának (pseudo-symmetry). A diagram nem egyszerű: egy pontban akár nyolc görbe is találkozik, ezért 255 tartományhoz elég 70 metszéspont. Monoton Venn-diagramnak nyolc halmazra ennél kevesebb nem is lehet.
+
+A cikk 6. ábrájáról mind a 70 metszéspontnál leolvastuk a görbék sorrendjét, és a diagramot újrarajzoltuk. Az ívek és az arányaik a mieink. A rajz ellenőrzése azért nem talál forgásszimmetriát, mert a görbéket egyenként nézi.
+
+Ellenőrzés: Venn-diagram; 255 tartományból 255 van meg és összefüggő, 70 metszéspont.
+
+Források: [Ruskey & Weston 2004](#ruskeyweston2004), [Griggs, Killian & Savage 2004](#griggs2004), [Bultena & Ruskey 1998](#bultena1998).
+
+## 9 halmaz
+
+| Diagram | Ellenőrzés | Egyszerű | Szimmetrikus rajz | Monoton | Eredet |
+| --- | --- | --- | --- | --- | --- |
+| Edwards, kilenc halmaz (számított) | Venn-diagram | igen | nem | igen | a szerkesztés igazolt, a rajz nem |
+| Ruskey és Weston, kilenc halmaz | Venn-diagram | nem | nem | igen | igazolt |
+
+### Edwards, kilenc halmaz (számított)
+
+`venn-9g-set-edwards-computed`
+
+Edwards szerkesztése nem ér véget nyolc halmaznál: minden új halmaz egy fogaskerék, kétszer annyi foggal, mint az előző. A kilenc halmaz közül az utolsónak 64 foga van, a rajznak 511 tartománya és 510 metszéspontja. Kilenc halmazra nem létezik szimmetrikus Venn-diagram, mert a 9 nem prímszám, ez a szerkesztés viszont bármennyi halmazra működik.
+
+A képlet a szerkesztés saját megvalósítása ebben a projektben; az arányokat úgy választottuk, hogy a legkisebb tartomány minél nagyobb legyen. Az eredményt az ellenőrzés igazolja. A legkisebb tartományokhoz nagyítani kell.
+
+Ellenőrzés: Venn-diagram; 511 tartományból 511 van meg és összefüggő, 510 metszéspont.
+
+Források: [Edwards 1989](#edwards1989), [Csanády 2026](#csanady2026).
+
+### Ruskey és Weston, kilenc halmaz
+
+`venn-9r-set-ruskey-weston`
+
+Kilenc halmazra nem létezhet szimmetrikus Venn-diagram, mert a 9 nem prímszám. Frank Ruskey és Mark Weston 2004-ben mégis közel jutott hozzá: ha a színeket nem nézzük, a vonalak mintája háromszor ismétlődik a középpont körül. A görbék szeletről szeletre ugyanazon szabály szerint cserélnek helyet, és nincs köztük két egyforma alakú. Ezt nevezik álszimmetriának (pseudo-symmetry). A diagram nem egyszerű: egy pontban akár kilenc görbe is találkozik, ezért 511 tartományhoz elég 126 metszéspont. Monoton Venn-diagramnak kilenc halmazra ennél kevesebb nem is lehet.
+
+A cikk 7. ábrájáról mind a 126 metszéspontnál leolvastuk a görbék sorrendjét, és a diagramot újrarajzoltuk. Az ívek és az arányaik a mieink. A rajz ellenőrzése azért nem talál forgásszimmetriát, mert a görbéket egyenként nézi.
+
+Ellenőrzés: Venn-diagram; 511 tartományból 511 van meg és összefüggő, 126 metszéspont.
+
+Források: [Ruskey & Weston 2004](#ruskeyweston2004), [Griggs, Killian & Savage 2004](#griggs2004), [Bultena & Ruskey 1998](#bultena1998).
+
+## 10 halmaz
+
+| Diagram | Ellenőrzés | Egyszerű | Szimmetrikus rajz | Monoton | Eredet |
+| --- | --- | --- | --- | --- | --- |
+| Edwards, tíz halmaz (számított) | Venn-diagram | igen | nem | igen | a szerkesztés igazolt, a rajz nem |
+
+### Edwards, tíz halmaz (számított)
+
+`venn-10g-set-edwards-computed`
+
+Edwards szerkesztése nem ér véget nyolc halmaznál: minden új halmaz egy fogaskerék, kétszer annyi foggal, mint az előző. A tíz halmaz közül az utolsónak 128 foga van, a rajznak 1023 tartománya és 1022 metszéspontja. Tíz halmazra nem létezik szimmetrikus Venn-diagram, mert a 10 nem prímszám, ez a szerkesztés viszont bármennyi halmazra működik.
+
+A képlet a szerkesztés saját megvalósítása ebben a projektben; az arányokat úgy választottuk, hogy a legkisebb tartomány minél nagyobb legyen. Az eredményt az ellenőrzés igazolja. A legkisebb tartományokhoz nagyítani kell.
+
+Ellenőrzés: Venn-diagram; 1023 tartományból 1023 van meg és összefüggő, 1022 metszéspont.
 
 Források: [Edwards 1989](#edwards1989), [Csanády 2026](#csanady2026).
 
@@ -914,3 +976,5 @@ Források: [Mamakani & Ruskey 2012](#mamakani2012newroz).
 - <a id="carroll2007"></a>Carroll, J., Ruskey, F., & Weston, M. (2007). Which n-Venn diagrams can be drawn with convex k-gons? Discrete & Computational Geometry, 37, 619–628. <https://doi.org/10.1007/s00454-007-1311-1>
 - <a id="chowruskey2007"></a>Chow, S., & Ruskey, F. (2007). Minimum area Venn diagrams whose curves are polyominoes. Mathematics Magazine, 80, 91–103. <https://doi.org/10.1080/0025570X.2007.11953462>
 - <a id="mamakani2012newroz"></a>Mamakani, K., & Ruskey, F. (2012). A new rose: the first simple symmetric 11-Venn diagram. arXiv:1207.6452. <https://arxiv.org/abs/1207.6452>
+- <a id="ruskeyweston2004"></a>Ruskey, F., & Weston, M. (2004). More fun with symmetric Venn diagrams. In Third International Conference on FUN with Algorithms, Isola d’Elba, 235–246. Journal version: Theory of Computing Systems, 39 (2006), 413–423, doi:10.1007/s00224-005-1243-1. <https://webhome.cs.uvic.ca/~ruskey/Publications/PseudoSymmetric/PseudoSymmetric.html>
+- <a id="bultena1998"></a>Bultena, B., & Ruskey, F. (1998). Venn diagrams with few vertices. The Electronic Journal of Combinatorics, 5, R44. <https://doi.org/10.37236/1382>

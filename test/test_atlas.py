@@ -57,7 +57,7 @@ def test_redrawn_originals_are_the_diagrams_they_are_named_after():
 def test_every_model_has_a_check_and_a_description(checks, content):
     assert set(checks) == set(content)
     assert {p.stem for p in (ROOT / "models").glob("*.svg")} <= set(checks)
-    assert len(checks) == 64
+    assert len(checks) == 68
 
 
 def test_new_diagrams_are_not_redrawings_of_others():

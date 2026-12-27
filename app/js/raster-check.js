@@ -37,7 +37,7 @@ export function countAreas(masks, width, height, least, wide = false) {
     return areas;
 }
 
-// Eleven curves have narrower regions and need more pixels.
+// More than eight curves have narrower regions and need more pixels.
 export function rasterCheck(curves, size = curves.length > 8 ? 2700 : 1800) {
     const canvas = document.createElement("canvas");
     canvas.width = canvas.height = size;

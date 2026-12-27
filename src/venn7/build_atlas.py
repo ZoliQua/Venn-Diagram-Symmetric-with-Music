@@ -293,21 +293,63 @@ def atlas_page(entries, references, language):
 
 
 NUMBER = re.compile(r"-?\d+(?:\.\d+)?")
+POLYGONS = re.compile(r"(?:M[-\d. L]+Z)+")
+# Libraries round differently on each platform. A border may move by this much.
+TOLERANCE = 0.05
 
 
-def same_content(a, b, tolerance=0.05):
-    """Equal except for tiny differences in decimals, as between two platforms.
+def _parse_polygons(path):
+    rings = [
+        shapely.geometry.Polygon([tuple(map(float, p.split())) for p in part.strip("MZ").split("L")])
+        for part in path.replace("Z", "Z|").split("|")
+        if part
+    ]
+    shape = shapely.geometry.Polygon()
+    for ring in rings:
+        shape = shape.symmetric_difference(ring.buffer(0))
+    return shape
 
-    Whole numbers, such as counts and region numbers, must match exactly.
-    """
-    if a == b:
-        return True
-    if NUMBER.sub("0", a) != NUMBER.sub("0", b):
+
+def same_path(a, b, tolerance):
+    """True if two drawn paths look the same, whatever their points are."""
+    if NUMBER.sub("0", a) == NUMBER.sub("0", b):
+        numbers = zip(NUMBER.findall(a), NUMBER.findall(b), strict=True)
+        if all(abs(float(x) - float(y)) <= tolerance for x, y in numbers):
+            return True
+    if not (POLYGONS.fullmatch(a) and POLYGONS.fullmatch(b)):
         return False
-    return all(
-        x == y or (("." in x or "." in y) and abs(float(x) - float(y)) <= tolerance)
-        for x, y in zip(NUMBER.findall(a), NUMBER.findall(b), strict=True)
-    )
+    a, b = _parse_polygons(a), _parse_polygons(b)
+    # What is left of the difference after shrinking it is wider than allowed.
+    return a.symmetric_difference(b).buffer(-tolerance).is_empty
+
+
+def same_content(a, b, tolerance=TOLERANCE, key=None):
+    """Compare generated data; counts, regions and texts must match exactly."""
+    if type(a) is not type(b) and not (isinstance(a, int | float) and isinstance(b, int | float)):
+        return False
+    if isinstance(a, dict):
+        return a.keys() == b.keys() and all(same_content(a[k], b[k], tolerance, k) for k in a)
+    if isinstance(a, list):
+        return len(a) == len(b) and all(
+            same_content(x, y, tolerance, key) for x, y in zip(a, b, strict=True)
+        )
+    if isinstance(a, float) or isinstance(b, float):
+        # The largest circle in a region can have several equally good places.
+        return abs(a - b) <= (1.0 if key == "spots" else tolerance)
+    if isinstance(a, str) and a != b:
+        return key in ("curves", "regions", "thumb") and same_path(
+            a, b, 2 * THUMB_SIMPLIFY if key == "thumb" else tolerance
+        )
+    return a == b
+
+
+def is_current(path, text):
+    if not path.exists():
+        return False
+    old = path.read_text("utf-8")
+    if old == text:
+        return True
+    return path.suffix == ".json" and same_content(json.loads(old), json.loads(text))
 
 
 def main(argv):
@@ -315,7 +357,7 @@ def main(argv):
     if "--check" in argv:
         stale = [
             p for p, text in files.items()
-            if not (ROOT / p).exists() or not same_content((ROOT / p).read_text("utf-8"), text)
+            if not is_current(ROOT / p, text)
         ]
         if stale:
             print("Stale generated files, run python -m venn7.build_atlas:")

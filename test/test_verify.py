@@ -72,7 +72,10 @@ def test_isomorphism():
 
 
 def test_generated_files_may_differ_in_the_last_decimals_only():
-    assert same_content('{"k":3,"d":"M1.20 3"}', '{"k":3,"d":"M1.21 3"}')
-    assert not same_content('{"k":3}', '{"k":4}')
-    assert not same_content('"M1.2 3"', '"M1.9 3"')
-    assert not same_content('"yes 1.2"', '"no 1.2"')
+    square = "M0 0L10 0L10 10L0 10Z"
+    assert same_content({"regions": [square]}, {"regions": ["M10 0L10 10L0 10.01L0 0L5 0.01Z"]})
+    assert not same_content({"regions": [square]}, {"regions": ["M0 0L10 0L10 10L0 9Z"]})
+    assert not same_content({"regions": [square]}, {"regions": [""]})
+    assert not same_content({"walk": [1, 3]}, {"walk": [1, 2]})
+    assert not same_content({"text": "one"}, {"text": "two"})
+    assert not same_content({"simple": True}, {"simple": False})
